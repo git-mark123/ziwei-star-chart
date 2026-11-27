@@ -1,0 +1,15 @@
+# 运行时零依赖，以下仅为本地开发产物
+node_modules/
+package-lock.json
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+_wheels/
+__pycache__/
+*.pyc
+dist/
+build/
+.wrangler/
+_tmp/

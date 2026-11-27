@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>木雁山人 · 紫微斗数排盘 | 星轨云海</title>
+<meta name="description" content="开源紫微斗数排盘工具：十四主星、十二宫、十干四化、大限流年与杂曜，按传统安星诀逐颗落位。零依赖纯前端，仅供传统术数文化研究与教学使用。" />
+<meta name="author" content="木雁山人" />
+<meta name="theme-color" content="#08121e" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},6000);</script>
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
+
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="./" aria-label="木雁山人 · 紫微斗数排盘">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="17" fill="none" stroke="#c9a96b" stroke-width="1" opacity=".85"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#c9a96b" stroke-width=".6" opacity=".5"/><circle cx="20" cy="20" r="3.2" fill="#e6cd96"/><path d="M20 3 L20 9 M20 31 L20 37 M3 20 L9 20 M31 20 L37 20" stroke="#c9a96b" stroke-width=".8"/><path d="M8 8 L12.5 12.5 M32 8 L27.5 12.5 M8 32 L12.5 27.5 M32 32 L27.5 27.5" stroke="#c9a96b" stroke-width=".5" opacity=".6"/></svg></span>
+    <span><b>木雁山人</b><small>ZI WEI DOU SHU · 紫微斗数排盘</small></span>
+  </a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="展开导航" aria-expanded="false" data-zh="菜单" data-en="Menu">菜单</button>
+  <nav class="main" id="main-nav">
+    <a href="#chart" class="on" data-zh="排盘" data-en="Chart">排盘</a>
+    <a href="#guide" data-zh="读盘" data-en="Guide">读盘</a>
+    <a href="#about" data-zh="关于" data-en="About">关于</a>
+    <a href="https://github.com/git-mark123/ziwei-star-chart" id="gh-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </nav>
+  <button class="lang-toggle" id="lang-toggle" type="button" aria-label="切换语言">EN</button>
+</div><div class="read-progress" id="read-progress" aria-hidden="true"></div></header>
+
+<main id="main">
+
+  <!-- ===================== 首屏 ===================== -->
+  <section class="hero">
+    <canvas id="hero-astro" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">ZI WEI DOU SHU / 紫微斗数 · 星轨云海</p>
+      <h1><span data-zh="排一张盘，" data-en="Cast a chart, ">排一张盘，</span><em data-zh="看清星曜的排布" data-en="see where the stars sit">看清星曜的排布</em></h1>
+      <p class="lead" data-zh="十四主星、十二宫、十干四化、大限流年与三十八颗杂曜，按传统安星诀逐颗落位。" data-en="Fourteen major stars, twelve palaces, ten-stem transformations, decade cycles and thirty-eight minor stars — each placed by the classical rules.">十四主星、十二宫、十干四化、大限流年与三十八颗杂曜，按传统安星诀逐颗落位。</p>
+      <p class="sub" data-zh="一张盘是一套坐标，不是一句判词。这里只做排盘演算与术语释义：星在哪个宫、受哪颗四化引动、大限走到哪里，都摊开给你自己看。看与不看，取舍在人。" data-en="A chart is a coordinate system, not a verdict. This tool computes the chart and explains the terminology — nothing more. Read it or leave it; the choice stays with you.">一张盘是一套坐标，不是一句判词。这里只做排盘演算与术语释义：星在哪个宫、受哪颗四化引动、大限走到哪里，都摊开给你自己看。看与不看，取舍在人。</p>
+      <div class="hero-stats">
+        <div class="stat"><b>14</b><span data-zh="主星" data-en="MAJOR STARS">主星</span></div>
+        <div class="stat"><b>12</b><span data-zh="宫位" data-en="PALACES">宫位</span></div>
+        <div class="stat"><b>38</b><span data-zh="杂曜" data-en="MINOR STARS">杂曜</span></div>
+        <div class="stat"><b>10</b><span data-zh="天干四化" data-en="TRANSFORMS">天干四化</span></div>
+      </div>
+      <div class="btns"><a class="btn primary" href="#chart" data-zh="开始排盘" data-en="Start casting">开始排盘</a><a class="btn ghost" href="#guide" data-zh="先学读盘" data-en="How to read">先学读盘</a></div>
+    </div>
+    <div class="vseal" aria-hidden="true">木雁山人<i></i></div>
+  </section>
+
+  <!-- ===================== 工作台 ===================== -->
+  <section class="workbench" id="chart"><div class="wrap">
+    <div class="sec-head"><h2 data-zh="排盘工作台" data-en="The workbench">排盘工作台</h2><span class="more" data-zh="纯前端 · 数据不出本机" data-en="Client-side only · your data stays local">纯前端 · 数据不出本机</span></div>
+
+    <div class="workbench-grid">
+
+      <!-- 输入面板 -->
+      <aside class="panel form-panel" aria-label="出生资料">
+        <h3 class="panel-title" data-zh="出生资料" data-en="Birth data">出生资料</h3>
+
+        <div class="seg" id="cal-seg" role="group" aria-label="历法">
+          <button type="button" class="on" data-cal="solar" data-zh="公历" data-en="Solar">公历</button>
+          <button type="button" data-cal="lunar" data-zh="夏历" data-en="Lunar">夏历</button>
+        </div>
+
+        <div class="field-row">
+          <label class="field"><span data-zh="年" data-en="Year">年</span><input type="number" id="in-year" value="2000" min="1900" max="2100" inputmode="numeric" /></label>
+          <label class="field"><span data-zh="月" data-en="Month">月</span><input type="number" id="in-month" value="8" min="1" max="12" inputmode="numeric" /></label>
+          <label class="field"><span data-zh="日" data-en="Day">日</span><input type="number" id="in-day" value="16" min="1" max="31" inputmode="numeric" /></label>
+        </div>
+        <label class="check" id="leap-wrap" hidden><input type="checkbox" id="in-leap" /><span data-zh="闰月（该年有闰时勾选）" data-en="Leap month">闰月（该年有闰时勾选）</span></label>
+
+        <label class="field"><span data-zh="出生时刻" data-en="Birth time">出生时刻</span><input type="time" id="in-time" value="04:00" /></label>
+        <div class="shichen-readout"><span class="shichen-name" id="shichen-name">寅时</span><span class="shichen-range" id="shichen-range">03:00–05:00</span><span class="shichen-note" data-zh="由时刻自动判定" data-en="auto from time">由时刻自动判定</span></div>
+
+        <div class="field-label" data-zh="性别" data-en="Gender">性别</div>
+        <div class="seg" id="gender-seg" role="group" aria-label="性别">
+          <button type="button" class="on" data-g="男" data-zh="男" data-en="Male">男</button>
+          <button type="button" data-g="女" data-zh="女" data-en="Female">女</button>
+        </div>
+
+        <details class="advanced"><summary data-zh="高级选项" data-en="Advanced">高级选项</summary>
+          <label class="field"><span data-zh="出生地经度（°E，平太阳时修正）" data-en="Longitude (°E)">出生地经度（°E，平太阳时修正）</span><input type="number" id="in-long" placeholder="留空则不修正" min="-180" max="180" step="0.1" /></label>
+          <label class="field"><span data-zh="显式指定时辰（不确定时刻时用）" data-en="Override shichen">显式指定时辰（不确定时刻时用）</span><select id="in-shichen"><option value="" data-zh="跟随时刻" data-en="Follow time">跟随时刻</option></select></label>
+          <p class="hint" data-zh="经度修正按标准经线 120°E 每度 4 分钟折算，不含均时差。晚子时（23:00 后）归当日子时，不进位。" data-en="Longitude correction uses the 120°E standard meridian at 4 min/degree (equation of time excluded). Late Zi (after 23:00) stays on the same day.">经度修正按标准经线 120°E 每度 4 分钟折算，不含均时差。晚子时（23:00 后）归当日子时，不进位。</p>
+        </details>
+
+        <button class="btn primary btn-cast" id="btn-cast" type="button" data-zh="排 盘" data-en="CAST CHART">排 盘</button>
+
+        <div class="samples"><p class="samples-title" data-zh="示例盘" data-en="Sample charts">示例盘</p>
+          <button type="button" class="sample" data-sample="0">庚辰 · 七月十七 · 寅时 · 男</button>
+          <button type="button" class="sample" data-sample="1">甲子 · 正月初一 · 子时 · 女</button>
+          <button type="button" class="sample" data-sample="2">丙辰 · 八月十六 · 申时 · 男</button>
+        </div>
+        <p class="form-foot" data-zh="所有计算在浏览器内完成，不上传、不记录。" data-en="Everything runs in your browser. Nothing is uploaded or stored.">所有计算在浏览器内完成，不上传、不记录。</p>
+      </aside>
+
+      <!-- 命盘 -->
+      <div class="chart-area">
+        <div class="chart-toolbar">
+          <div class="flow-ctrl">
+            <button type="button" class="mini" id="flow-prev" aria-label="上一年">‹</button>
+            <label class="flow-year"><span data-zh="流年" data-en="Flow year">流年</span><input type="number" id="flow-year" min="1900" max="2100" value="2026" /></label>
+            <button type="button" class="mini" id="flow-next" aria-label="下一年">›</button>
+            <button type="button" class="mini wide" id="flow-reset" data-zh="本命" data-en="Natal">本命</button>
+            <span class="flow-tag" id="flow-tag">—</span>
+          </div>
+          <div class="tool-btns">
+            <button type="button" class="mini" id="btn-json" data-zh="导出 JSON" data-en="JSON">导出 JSON</button>
+            <button type="button" class="mini" id="btn-png" data-zh="存为图片" data-en="PNG">存为图片</button>
+            <button type="button" class="mini" id="btn-share" data-zh="复制链接" data-en="Share">复制链接</button>
+            <button type="button" class="mini" id="btn-print" data-zh="打印" data-en="Print">打印</button>
+          </div>
+        </div>
+
+        <div class="chart-frame" id="chart-frame">
+          <div class="chart-grid" id="chart-grid"></div>
+          <svg class="chart-lines" id="chart-lines" aria-hidden="true"></svg>
+        </div>
+
+        <div class="chart-legend">
+          <span><i class="lg lg-zhu"></i><span data-zh="主星" data-en="Major">主星</span></span>
+          <span><i class="lg lg-fu"></i><span data-zh="辅佐煞曜" data-en="Minor">辅佐煞曜</span></span>
+          <span><i class="lg lg-za"></i><span data-zh="杂曜" data-en="Others">杂曜</span></span>
+          <span><i class="lg lg-lu"></i>化禄</span><span><i class="lg lg-quan"></i>化权</span><span><i class="lg lg-ke"></i>化科</span><span><i class="lg lg-ji"></i>化忌</span>
+        </div>
+        <p class="chart-tip" data-zh="点击任一宫位查看三方四正，点击星名查看术语释义。" data-en="Click a palace for its trine; click a star for its glossary entry.">点击任一宫位查看三方四正，点击星名查看术语释义。</p>
+      </div>
+
+      <!-- 详情面板 -->
+      <aside class="panel detail-panel" id="detail-panel" aria-label="宫位与星曜详情" aria-live="polite">
+        <div class="detail-empty" id="detail-empty">
+          <div class="detail-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3 data-zh="从一张盘开始" data-en="Start with a chart">从一张盘开始</h3>
+          <p data-zh="左侧填入出生资料，或点一个示例盘。宫位与星曜的详细释义会出现在这里。" data-en="Enter birth data on the left, or pick a sample. Palace and star notes appear here.">左侧填入出生资料，或点一个示例盘。宫位与星曜的详细释义会出现在这里。</p>
+        </div>
+        <div class="detail-body" id="detail-body" hidden></div>
+      </aside>
+
+    </div>
+  </div></section>
+
+  <!-- ===================== 读盘指引 ===================== -->
+  <section class="block" id="guide"><div class="wrap">
+    <div class="sec-head"><h2 data-zh="怎么读一张盘" data-en="How to read a chart">怎么读一张盘</h2><span class="more" data-zh="术语科普 · 不作断语" data-en="Glossary · no verdicts">术语科普 · 不作断语</span></div>
+    <p class="sec-note" data-zh="紫微斗数把星曜排进十二个宫位，先看坐标，再谈星情。下面三件事是最基础的读法。" data-en="Zi Wei Dou Shu places stars into twelve palaces. Start with coordinates, then star temperament. Three basics below.">紫微斗数把星曜排进十二个宫位，先看坐标，再谈星情。下面三件事是最基础的读法。</p>
+    <div class="grid">
+      <div class="card reveal"><span class="card-idx">01</span><h3 data-zh="先定坐标：命宫与身宫" data-en="Fix the coordinates">先定坐标：命宫与身宫</h3><p data-zh="寅宫起正月顺数生月，从该宫起子时，逆数生时安命宫、顺数生时安身宫。十二宫由命宫逆行排布，整张盘由此展开。" data-en="From Yin, count months forward; from that palace, count the birth hour backward for the Soul palace and forward for the Body palace. The twelve palaces then run counterclockwise.">寅宫起正月顺数生月，从该宫起子时，逆数生时安命宫、顺数生时安身宫。十二宫由命宫逆行排布，整张盘由此展开。</p></div>
+      <div class="card reveal"><span class="card-idx">02</span><h3 data-zh="再看星群：主星与四化" data-en="Read the star groups">再看星群：主星与四化</h3><p data-zh="紫微、天府两系共十四主星，按五行局与生日定位；生年天干引出禄、权、科、忌四化。星情要看所落宫位与三方四正，不单独下判词。" data-en="Fourteen major stars are placed by the five-elements class and lunar day; the year stem adds four transformations. Star temperament always depends on its palace and trine.">紫微、天府两系共十四主星，按五行局与生日定位；生年天干引出禄、权、科、忌四化。星情要看所落宫位与三方四正，不单独下判词。</p></div>
+      <div class="card reveal"><span class="card-idx">03</span><h3 data-zh="最后看推移：大限与流年" data-en="Then the cycles">最后看推移：大限与流年</h3><p data-zh="大限十年一宫，阳男阴女顺行、阴男阳女逆行，起运岁数由五行局定；小限一年一宫，流年按当年干支落宫并带一组流年四化。" data-en="Decade cycles move one palace every ten years (clockwise for yang males / yin females), starting at the five-elements class number. Annual cycles bring their own stem transformations.">大限十年一宫，阳男阴女顺行、阴男阳女逆行，起运岁数由五行局定；小限一年一宫，流年按当年干支落宫并带一组流年四化。</p></div>
+    </div>
+
+    <div class="glossary" id="glossary"></div>
+  </div></section>
+
+  <!-- ===================== 关于 ===================== -->
+  <section class="block" id="about"><div class="wrap narrow">
+    <div class="sec-head"><h2 data-zh="关于本项目" data-en="About this project">关于本项目</h2></div>
+    <div class="notice">
+      <p><b data-zh="定位" data-en="Scope">定位</b>：<span data-zh="这是一件传统术数文化的排盘与教学工具。它只做两件事——按口诀把星曜排进宫位，以及解释这些术语从哪里来。不提供吉凶断言、命运预测、性格定论，也不提供任何操作建议或效果承诺。盘面是一套坐标，不是一句判词。" data-en="A charting and teaching tool for traditional Chinese astrology as cultural heritage. It computes star placement and explains the terminology. It offers no fortune predictions, no character verdicts and no remedies. A chart is a coordinate system, not a verdict.">这是一件传统术数文化的排盘与教学工具。它只做两件事——按口诀把星曜排进宫位，以及解释这些术语从哪里来。不提供吉凶断言、命运预测、性格定论，也不提供任何操作建议或效果承诺。盘面是一套坐标，不是一句判词。</span></p>
+    </div>
+    <div class="about-cols">
+      <div><h3 data-zh="算法依据" data-en="Algorithm">算法依据</h3><p data-zh="全书／中州派通行安星诀：五虎遁定宫干、纳音定五行局、安紫微诸星诀、十干四化、大限小限与三组十二神。夏历正月初一分年，闰月按当月入算。逐宫结果与开源排盘库 iztro 的五组基准盘交叉校验，647 项零差异。详见 docs/ALGORITHM.md。" data-en="Classical placement rules across the Quanshu / Zhongzhou lineage. Results are cross-checked against five reference charts from the open-source iztro library: 647 assertions, zero differences. See docs/ALGORITHM.md.">全书／中州派通行安星诀：五虎遁定宫干、纳音定五行局、安紫微诸星诀、十干四化、大限小限与三组十二神。夏历正月初一分年，闰月按当月入算。逐宫结果与开源排盘库 iztro 的五组基准盘交叉校验，647 项零差异。详见 docs/ALGORITHM.md。</p></div>
+      <div><h3 data-zh="技术实现" data-en="Build">技术实现</h3><p data-zh="零依赖、零构建、纯静态：原生 HTML + CSS + JavaScript，可直接双击 index.html 打开，也可托管到任意静态站点。夏历数据覆盖 1900–2100 年。所有计算在浏览器本地完成，不联网、不上传、不存储。" data-en="Zero dependencies, zero build, fully static: plain HTML, CSS and JavaScript. Open index.html directly or host it anywhere. Lunar data covers 1900–2100. All computation stays in your browser.">零依赖、零构建、纯静态：原生 HTML + CSS + JavaScript，可直接双击 index.html 打开，也可托管到任意静态站点。夏历数据覆盖 1900–2100 年。所有计算在浏览器本地完成，不联网、不上传、不存储。</p></div>
+    </div>
+    <div class="about-cols">
+      <div><h3 data-zh="风格出处" data-en="Design">风格出处</h3><p>「星轨云海」视觉主题沿用自 <a href="https://muyanshanren.pages.dev/" target="_blank" rel="noopener noreferrer">木雁山人 · 紫微斗数与风水笔记</a>：深墨蓝夜空、暖金星轨、朱砂印章与宋体标题，零外部字体、零框架。</p></div>
+      <div><h3 data-zh="开源与署名" data-en="Open source">开源与署名</h3><p>MIT 许可，署名 <b>木雁山人</b>。欢迎提 Issue 与 PR 补充星曜、校验数据或改进界面；请一并附上口诀出处或可核查依据。</p></div>
+    </div>
+  </div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><div class="foot-brand"><span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="17" fill="none" stroke="#c9a96b" stroke-width="1"/><circle cx="20" cy="20" r="3" fill="#e6cd96"/><path d="M20 3 L20 9 M20 31 L20 37 M3 20 L9 20 M31 20 L37 20" stroke="#c9a96b" stroke-width=".8"/></svg></span><b>木雁山人</b></div>
+      <h4>紫微斗数排盘 · 星轨云海</h4><p data-zh="一件开源的传统术数文化排盘工具。只排盘、只释义，不替人下断语，不把话说满。" data-en="An open-source charting tool for traditional astrology as cultural heritage. Coordinates and glossary only — no verdicts.">一件开源的传统术数文化排盘工具。只排盘、只释义，不替人下断语，不把话说满。</p></div>
+    <div><h4 data-zh="项目" data-en="Project">项目</h4><ul>
+      <li><a href="#chart" data-zh="排盘工作台" data-en="Chart workbench">排盘工作台</a></li>
+      <li><a href="#guide" data-zh="读盘指引" data-en="Reading guide">读盘指引</a></li>
+      <li><a href="docs/ALGORITHM.md">docs/ALGORITHM.md</a></li>
+      <li><a href="tests/test.js">tests/test.js</a></li>
+    </ul></div>
+    <div><h4 data-zh="署名" data-en="Credit">署名</h4><ul>
+      <li>木雁山人</li>
+      <li><a href="https://muyanshanren.pages.dev/" target="_blank" rel="noopener noreferrer" data-zh="官网 · 星轨云海" data-en="Site · Star-trail theme">官网 · 星轨云海</a></li>
+      <li><a href="https://www.zhihu.com/people/50-3-96-56-29" target="_blank" rel="noopener noreferrer">知乎 @木雁山人</a></li>
+      <li>MIT License</li>
+    </ul></div>
+    <div><h4 data-zh="声明" data-en="Disclaimer">声明</h4><p data-zh="仅供传统术数文化研究与教学使用。不构成任何人生决策依据，不预测祸福，不承诺任何效果。" data-en="For cultural and educational study only. Not a basis for decisions; no predictions and no promises.">仅供传统术数文化研究与教学使用。不构成任何人生决策依据，不预测祸福，不承诺任何效果。</p></div>
+  </div>
+  <div class="copyright"><span>© 2026 木雁山人 · MIT License · <span data-zh="星轨云海主题" data-en="Star-trail & sea-of-clouds theme">星轨云海主题</span></span><span data-zh="零依赖 · 纯前端 · 数据不出本机" data-en="Zero dependency · client-side · private by design">零依赖 · 纯前端 · 数据不出本机</span></div>
+</div></footer>
+
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/lunar.js"></script>
+<script src="js/ziwei.js"></script>
+<script src="js/stars-info.js"></script>
+<script src="assets/app.js"></script>
+</body></html>

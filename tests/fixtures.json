@@ -1,0 +1,2453 @@
+[
+  {
+    "label": "庚辰年七月十七·寅时·男",
+    "solar": {
+      "year": 2000,
+      "month": 8,
+      "day": 16
+    },
+    "shichen": 2,
+    "gender": "男",
+    "meta": {
+      "lunarDate": "二〇〇〇年七月十七",
+      "chineseDate": "庚辰 甲申 丙午 庚寅",
+      "zodiac": "龙",
+      "fiveElementsClass": "木三局",
+      "soulPalace": "午",
+      "bodyPalace": "戌",
+      "soul": "破军",
+      "body": "文昌"
+    },
+    "palaces": [
+      {
+        "branch": "寅",
+        "stem": "戊",
+        "name": "财帛",
+        "major": [
+          {
+            "name": "武曲",
+            "mutagen": "权"
+          },
+          {
+            "name": "天相",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "天马",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "解神",
+          "三台",
+          "天寿",
+          "天巫",
+          "天厨",
+          "阴煞",
+          "天哭"
+        ],
+        "changsheng": "临官",
+        "boshi": "飞廉",
+        "jiangqian": "岁驿",
+        "suiqian": "吊客",
+        "decadal": [
+          83,
+          92
+        ],
+        "ages": [
+          5,
+          17,
+          29,
+          41,
+          53,
+          65
+        ]
+      },
+      {
+        "branch": "卯",
+        "stem": "己",
+        "name": "子女",
+        "major": [
+          {
+            "name": "太阳",
+            "mutagen": "禄"
+          },
+          {
+            "name": "天梁",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "天刑"
+        ],
+        "changsheng": "帝旺",
+        "boshi": "喜神",
+        "jiangqian": "息神",
+        "suiqian": "病符",
+        "decadal": [
+          93,
+          102
+        ],
+        "ages": [
+          6,
+          18,
+          30,
+          42,
+          54,
+          66
+        ]
+      },
+      {
+        "branch": "辰",
+        "stem": "庚",
+        "name": "夫妻",
+        "major": [
+          {
+            "name": "七杀",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "右弼",
+            "mutagen": ""
+          },
+          {
+            "name": "火星",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "封诰",
+          "华盖"
+        ],
+        "changsheng": "衰",
+        "boshi": "病符",
+        "jiangqian": "华盖",
+        "suiqian": "岁建",
+        "decadal": [
+          103,
+          112
+        ],
+        "ages": [
+          7,
+          19,
+          31,
+          43,
+          55,
+          67
+        ]
+      },
+      {
+        "branch": "巳",
+        "stem": "辛",
+        "name": "兄弟",
+        "major": [
+          {
+            "name": "天机",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "天喜",
+          "天空",
+          "孤辰"
+        ],
+        "changsheng": "病",
+        "boshi": "大耗",
+        "jiangqian": "劫煞",
+        "suiqian": "晦气",
+        "decadal": [
+          113,
+          122
+        ],
+        "ages": [
+          8,
+          20,
+          32,
+          44,
+          56,
+          68
+        ]
+      },
+      {
+        "branch": "午",
+        "stem": "壬",
+        "name": "命宫",
+        "major": [
+          {
+            "name": "紫微",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "文曲",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "凤阁",
+          "天福",
+          "截路",
+          "蜚廉",
+          "年解"
+        ],
+        "changsheng": "死",
+        "boshi": "伏兵",
+        "jiangqian": "灾煞",
+        "suiqian": "丧门",
+        "decadal": [
+          3,
+          12
+        ],
+        "ages": [
+          9,
+          21,
+          33,
+          45,
+          57,
+          69
+        ]
+      },
+      {
+        "branch": "未",
+        "stem": "癸",
+        "name": "父母",
+        "major": [],
+        "minor": [
+          {
+            "name": "天钺",
+            "mutagen": ""
+          },
+          {
+            "name": "陀罗",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天姚",
+          "空亡"
+        ],
+        "changsheng": "墓",
+        "boshi": "官府",
+        "jiangqian": "天煞",
+        "suiqian": "贯索",
+        "decadal": [
+          13,
+          22
+        ],
+        "ages": [
+          10,
+          22,
+          34,
+          46,
+          58,
+          70
+        ]
+      },
+      {
+        "branch": "申",
+        "stem": "甲",
+        "name": "福德",
+        "major": [
+          {
+            "name": "破军",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "文昌",
+            "mutagen": ""
+          },
+          {
+            "name": "禄存",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "龙池",
+          "台辅",
+          "旬空"
+        ],
+        "changsheng": "绝",
+        "boshi": "博士",
+        "jiangqian": "指背",
+        "suiqian": "官符",
+        "decadal": [
+          23,
+          32
+        ],
+        "ages": [
+          11,
+          23,
+          35,
+          47,
+          59,
+          71
+        ]
+      },
+      {
+        "branch": "酉",
+        "stem": "乙",
+        "name": "田宅",
+        "major": [],
+        "minor": [
+          {
+            "name": "地空",
+            "mutagen": ""
+          },
+          {
+            "name": "擎羊",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "咸池",
+          "天贵",
+          "月德"
+        ],
+        "changsheng": "胎",
+        "boshi": "力士",
+        "jiangqian": "咸池",
+        "suiqian": "小耗",
+        "decadal": [
+          33,
+          42
+        ],
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ]
+      },
+      {
+        "branch": "戌",
+        "stem": "丙",
+        "name": "官禄",
+        "major": [
+          {
+            "name": "廉贞",
+            "mutagen": ""
+          },
+          {
+            "name": "天府",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "左辅",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天才",
+          "天虚"
+        ],
+        "changsheng": "养",
+        "boshi": "青龙",
+        "jiangqian": "月煞",
+        "suiqian": "大耗",
+        "decadal": [
+          43,
+          52
+        ],
+        "ages": [
+          1,
+          13,
+          25,
+          37,
+          49,
+          61
+        ]
+      },
+      {
+        "branch": "亥",
+        "stem": "丁",
+        "name": "仆役",
+        "major": [
+          {
+            "name": "太阴",
+            "mutagen": "科"
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "红鸾",
+          "恩光",
+          "天官",
+          "天月",
+          "天伤"
+        ],
+        "changsheng": "长生",
+        "boshi": "小耗",
+        "jiangqian": "亡神",
+        "suiqian": "龙德",
+        "decadal": [
+          53,
+          62
+        ],
+        "ages": [
+          2,
+          14,
+          26,
+          38,
+          50,
+          62
+        ]
+      },
+      {
+        "branch": "子",
+        "stem": "戊",
+        "name": "迁移",
+        "major": [
+          {
+            "name": "贪狼",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "铃星",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "八座"
+        ],
+        "changsheng": "沐浴",
+        "boshi": "将军",
+        "jiangqian": "将星",
+        "suiqian": "白虎",
+        "decadal": [
+          63,
+          72
+        ],
+        "ages": [
+          3,
+          15,
+          27,
+          39,
+          51,
+          63
+        ]
+      },
+      {
+        "branch": "丑",
+        "stem": "己",
+        "name": "疾厄",
+        "major": [
+          {
+            "name": "天同",
+            "mutagen": "忌"
+          },
+          {
+            "name": "巨门",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "天魁",
+            "mutagen": ""
+          },
+          {
+            "name": "地劫",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天德",
+          "寡宿",
+          "破碎",
+          "天使"
+        ],
+        "changsheng": "冠带",
+        "boshi": "奏书",
+        "jiangqian": "攀鞍",
+        "suiqian": "天德",
+        "decadal": [
+          73,
+          82
+        ],
+        "ages": [
+          4,
+          16,
+          28,
+          40,
+          52,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "label": "甲子年正月初一·早子时·女",
+    "solar": {
+      "year": 1984,
+      "month": 2,
+      "day": 2
+    },
+    "shichen": 0,
+    "gender": "女",
+    "meta": {
+      "lunarDate": "一九八四年正月初一",
+      "chineseDate": "甲子 丙寅 丙寅 戊子",
+      "zodiac": "鼠",
+      "fiveElementsClass": "火六局",
+      "soulPalace": "寅",
+      "bodyPalace": "寅",
+      "soul": "禄存",
+      "body": "火星"
+    },
+    "palaces": [
+      {
+        "branch": "寅",
+        "stem": "丙",
+        "name": "命宫",
+        "major": [],
+        "minor": [
+          {
+            "name": "禄存",
+            "mutagen": ""
+          },
+          {
+            "name": "天马",
+            "mutagen": ""
+          },
+          {
+            "name": "火星",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天才",
+          "天寿",
+          "封诰",
+          "孤辰",
+          "阴煞"
+        ],
+        "changsheng": "长生",
+        "boshi": "博士",
+        "jiangqian": "岁驿",
+        "suiqian": "丧门",
+        "decadal": [
+          6,
+          15
+        ],
+        "ages": [
+          9,
+          21,
+          33,
+          45,
+          57,
+          69
+        ]
+      },
+      {
+        "branch": "卯",
+        "stem": "丁",
+        "name": "父母",
+        "major": [],
+        "minor": [
+          {
+            "name": "擎羊",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "红鸾",
+          "天贵"
+        ],
+        "changsheng": "养",
+        "boshi": "官府",
+        "jiangqian": "息神",
+        "suiqian": "贯索",
+        "decadal": [
+          116,
+          125
+        ],
+        "ages": [
+          8,
+          20,
+          32,
+          44,
+          56,
+          68
+        ]
+      },
+      {
+        "branch": "辰",
+        "stem": "戊",
+        "name": "福德",
+        "major": [
+          {
+            "name": "天同",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "左辅",
+            "mutagen": ""
+          },
+          {
+            "name": "文曲",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "三台",
+          "龙池",
+          "华盖"
+        ],
+        "changsheng": "胎",
+        "boshi": "伏兵",
+        "jiangqian": "华盖",
+        "suiqian": "官符",
+        "decadal": [
+          106,
+          115
+        ],
+        "ages": [
+          7,
+          19,
+          31,
+          43,
+          55,
+          67
+        ]
+      },
+      {
+        "branch": "巳",
+        "stem": "己",
+        "name": "田宅",
+        "major": [
+          {
+            "name": "武曲",
+            "mutagen": "科"
+          },
+          {
+            "name": "破军",
+            "mutagen": "权"
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "天巫",
+          "天厨",
+          "月德",
+          "破碎"
+        ],
+        "changsheng": "绝",
+        "boshi": "大耗",
+        "jiangqian": "劫煞",
+        "suiqian": "小耗",
+        "decadal": [
+          96,
+          105
+        ],
+        "ages": [
+          6,
+          18,
+          30,
+          42,
+          54,
+          66
+        ]
+      },
+      {
+        "branch": "午",
+        "stem": "庚",
+        "name": "官禄",
+        "major": [
+          {
+            "name": "太阳",
+            "mutagen": "忌"
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "台辅",
+          "天哭",
+          "天虚"
+        ],
+        "changsheng": "墓",
+        "boshi": "病符",
+        "jiangqian": "灾煞",
+        "suiqian": "大耗",
+        "decadal": [
+          86,
+          95
+        ],
+        "ages": [
+          5,
+          17,
+          29,
+          41,
+          53,
+          65
+        ]
+      },
+      {
+        "branch": "未",
+        "stem": "辛",
+        "name": "仆役",
+        "major": [
+          {
+            "name": "天府",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "天钺",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天官",
+          "天伤"
+        ],
+        "changsheng": "死",
+        "boshi": "喜神",
+        "jiangqian": "天煞",
+        "suiqian": "龙德",
+        "decadal": [
+          76,
+          85
+        ],
+        "ages": [
+          4,
+          16,
+          28,
+          40,
+          52,
+          64
+        ]
+      },
+      {
+        "branch": "申",
+        "stem": "壬",
+        "name": "迁移",
+        "major": [
+          {
+            "name": "天机",
+            "mutagen": ""
+          },
+          {
+            "name": "太阴",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "解神",
+          "截路",
+          "蜚廉"
+        ],
+        "changsheng": "病",
+        "boshi": "飞廉",
+        "jiangqian": "指背",
+        "suiqian": "白虎",
+        "decadal": [
+          66,
+          75
+        ],
+        "ages": [
+          3,
+          15,
+          27,
+          39,
+          51,
+          63
+        ]
+      },
+      {
+        "branch": "酉",
+        "stem": "癸",
+        "name": "疾厄",
+        "major": [
+          {
+            "name": "紫微",
+            "mutagen": ""
+          },
+          {
+            "name": "贪狼",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "天喜",
+          "咸池",
+          "恩光",
+          "天福",
+          "天德",
+          "空亡",
+          "天刑",
+          "天使"
+        ],
+        "changsheng": "衰",
+        "boshi": "奏书",
+        "jiangqian": "咸池",
+        "suiqian": "天德",
+        "decadal": [
+          56,
+          65
+        ],
+        "ages": [
+          2,
+          14,
+          26,
+          38,
+          50,
+          62
+        ]
+      },
+      {
+        "branch": "戌",
+        "stem": "甲",
+        "name": "财帛",
+        "major": [
+          {
+            "name": "巨门",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "右弼",
+            "mutagen": ""
+          },
+          {
+            "name": "文昌",
+            "mutagen": ""
+          },
+          {
+            "name": "铃星",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "八座",
+          "凤阁",
+          "天月",
+          "旬空",
+          "寡宿",
+          "年解"
+        ],
+        "changsheng": "帝旺",
+        "boshi": "将军",
+        "jiangqian": "月煞",
+        "suiqian": "吊客",
+        "decadal": [
+          46,
+          55
+        ],
+        "ages": [
+          1,
+          13,
+          25,
+          37,
+          49,
+          61
+        ]
+      },
+      {
+        "branch": "亥",
+        "stem": "乙",
+        "name": "子女",
+        "major": [
+          {
+            "name": "天相",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "地空",
+            "mutagen": ""
+          },
+          {
+            "name": "地劫",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [],
+        "changsheng": "临官",
+        "boshi": "小耗",
+        "jiangqian": "亡神",
+        "suiqian": "病符",
+        "decadal": [
+          36,
+          45
+        ],
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ]
+      },
+      {
+        "branch": "子",
+        "stem": "丙",
+        "name": "夫妻",
+        "major": [
+          {
+            "name": "天梁",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [],
+        "changsheng": "冠带",
+        "boshi": "青龙",
+        "jiangqian": "将星",
+        "suiqian": "岁建",
+        "decadal": [
+          26,
+          35
+        ],
+        "ages": [
+          11,
+          23,
+          35,
+          47,
+          59,
+          71
+        ]
+      },
+      {
+        "branch": "丑",
+        "stem": "丁",
+        "name": "兄弟",
+        "major": [
+          {
+            "name": "廉贞",
+            "mutagen": "禄"
+          },
+          {
+            "name": "七杀",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "天魁",
+            "mutagen": ""
+          },
+          {
+            "name": "陀罗",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天姚",
+          "天空"
+        ],
+        "changsheng": "沐浴",
+        "boshi": "力士",
+        "jiangqian": "攀鞍",
+        "suiqian": "晦气",
+        "decadal": [
+          16,
+          25
+        ],
+        "ages": [
+          10,
+          22,
+          34,
+          46,
+          58,
+          70
+        ]
+      }
+    ]
+  },
+  {
+    "label": "甲辰年正月初一·午时·男",
+    "solar": {
+      "year": 2024,
+      "month": 2,
+      "day": 10
+    },
+    "shichen": 6,
+    "gender": "男",
+    "meta": {
+      "lunarDate": "二〇二四年正月初一",
+      "chineseDate": "甲辰 丙寅 甲辰 庚午",
+      "zodiac": "龙",
+      "fiveElementsClass": "金四局",
+      "soulPalace": "申",
+      "bodyPalace": "申",
+      "soul": "廉贞",
+      "body": "文昌"
+    },
+    "palaces": [
+      {
+        "branch": "寅",
+        "stem": "丙",
+        "name": "迁移",
+        "major": [],
+        "minor": [
+          {
+            "name": "禄存",
+            "mutagen": ""
+          },
+          {
+            "name": "天马",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "旬空",
+          "阴煞",
+          "天哭"
+        ],
+        "changsheng": "绝",
+        "boshi": "博士",
+        "jiangqian": "岁驿",
+        "suiqian": "吊客",
+        "decadal": [
+          64,
+          73
+        ],
+        "ages": [
+          5,
+          17,
+          29,
+          41,
+          53,
+          65
+        ]
+      },
+      {
+        "branch": "卯",
+        "stem": "丁",
+        "name": "疾厄",
+        "major": [
+          {
+            "name": "廉贞",
+            "mutagen": "禄"
+          },
+          {
+            "name": "破军",
+            "mutagen": "权"
+          }
+        ],
+        "minor": [
+          {
+            "name": "擎羊",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "恩光",
+          "天使"
+        ],
+        "changsheng": "胎",
+        "boshi": "力士",
+        "jiangqian": "息神",
+        "suiqian": "病符",
+        "decadal": [
+          74,
+          83
+        ],
+        "ages": [
+          6,
+          18,
+          30,
+          42,
+          54,
+          66
+        ]
+      },
+      {
+        "branch": "辰",
+        "stem": "戊",
+        "name": "财帛",
+        "major": [],
+        "minor": [
+          {
+            "name": "左辅",
+            "mutagen": ""
+          },
+          {
+            "name": "文昌",
+            "mutagen": ""
+          },
+          {
+            "name": "铃星",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "三台",
+          "华盖"
+        ],
+        "changsheng": "养",
+        "boshi": "青龙",
+        "jiangqian": "华盖",
+        "suiqian": "岁建",
+        "decadal": [
+          84,
+          93
+        ],
+        "ages": [
+          7,
+          19,
+          31,
+          43,
+          55,
+          67
+        ]
+      },
+      {
+        "branch": "巳",
+        "stem": "己",
+        "name": "子女",
+        "major": [
+          {
+            "name": "天府",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "地空",
+            "mutagen": ""
+          },
+          {
+            "name": "地劫",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天喜",
+          "天巫",
+          "天厨",
+          "天空",
+          "孤辰"
+        ],
+        "changsheng": "长生",
+        "boshi": "小耗",
+        "jiangqian": "劫煞",
+        "suiqian": "晦气",
+        "decadal": [
+          94,
+          103
+        ],
+        "ages": [
+          8,
+          20,
+          32,
+          44,
+          56,
+          68
+        ]
+      },
+      {
+        "branch": "午",
+        "stem": "庚",
+        "name": "夫妻",
+        "major": [
+          {
+            "name": "天同",
+            "mutagen": ""
+          },
+          {
+            "name": "太阴",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "凤阁",
+          "蜚廉",
+          "年解"
+        ],
+        "changsheng": "沐浴",
+        "boshi": "将军",
+        "jiangqian": "灾煞",
+        "suiqian": "丧门",
+        "decadal": [
+          104,
+          113
+        ],
+        "ages": [
+          9,
+          21,
+          33,
+          45,
+          57,
+          69
+        ]
+      },
+      {
+        "branch": "未",
+        "stem": "辛",
+        "name": "兄弟",
+        "major": [
+          {
+            "name": "武曲",
+            "mutagen": "科"
+          },
+          {
+            "name": "贪狼",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "天钺",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天官"
+        ],
+        "changsheng": "冠带",
+        "boshi": "奏书",
+        "jiangqian": "天煞",
+        "suiqian": "贯索",
+        "decadal": [
+          114,
+          123
+        ],
+        "ages": [
+          10,
+          22,
+          34,
+          46,
+          58,
+          70
+        ]
+      },
+      {
+        "branch": "申",
+        "stem": "壬",
+        "name": "命宫",
+        "major": [
+          {
+            "name": "太阳",
+            "mutagen": "忌"
+          },
+          {
+            "name": "巨门",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "火星",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "解神",
+          "龙池",
+          "封诰",
+          "截路"
+        ],
+        "changsheng": "临官",
+        "boshi": "飞廉",
+        "jiangqian": "指背",
+        "suiqian": "官符",
+        "decadal": [
+          4,
+          13
+        ],
+        "ages": [
+          11,
+          23,
+          35,
+          47,
+          59,
+          71
+        ]
+      },
+      {
+        "branch": "酉",
+        "stem": "癸",
+        "name": "父母",
+        "major": [
+          {
+            "name": "天相",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "咸池",
+          "天贵",
+          "天福",
+          "月德",
+          "空亡",
+          "天刑"
+        ],
+        "changsheng": "帝旺",
+        "boshi": "喜神",
+        "jiangqian": "咸池",
+        "suiqian": "小耗",
+        "decadal": [
+          14,
+          23
+        ],
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ]
+      },
+      {
+        "branch": "戌",
+        "stem": "甲",
+        "name": "福德",
+        "major": [
+          {
+            "name": "天机",
+            "mutagen": ""
+          },
+          {
+            "name": "天梁",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "右弼",
+            "mutagen": ""
+          },
+          {
+            "name": "文曲",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "八座",
+          "天月",
+          "天虚"
+        ],
+        "changsheng": "衰",
+        "boshi": "病符",
+        "jiangqian": "月煞",
+        "suiqian": "大耗",
+        "decadal": [
+          24,
+          33
+        ],
+        "ages": [
+          1,
+          13,
+          25,
+          37,
+          49,
+          61
+        ]
+      },
+      {
+        "branch": "亥",
+        "stem": "乙",
+        "name": "田宅",
+        "major": [
+          {
+            "name": "紫微",
+            "mutagen": ""
+          },
+          {
+            "name": "七杀",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "红鸾"
+        ],
+        "changsheng": "病",
+        "boshi": "大耗",
+        "jiangqian": "亡神",
+        "suiqian": "龙德",
+        "decadal": [
+          34,
+          43
+        ],
+        "ages": [
+          2,
+          14,
+          26,
+          38,
+          50,
+          62
+        ]
+      },
+      {
+        "branch": "子",
+        "stem": "丙",
+        "name": "官禄",
+        "major": [],
+        "minor": [],
+        "adjective": [
+          "天才",
+          "天寿",
+          "台辅"
+        ],
+        "changsheng": "死",
+        "boshi": "伏兵",
+        "jiangqian": "将星",
+        "suiqian": "白虎",
+        "decadal": [
+          44,
+          53
+        ],
+        "ages": [
+          3,
+          15,
+          27,
+          39,
+          51,
+          63
+        ]
+      },
+      {
+        "branch": "丑",
+        "stem": "丁",
+        "name": "仆役",
+        "major": [],
+        "minor": [
+          {
+            "name": "天魁",
+            "mutagen": ""
+          },
+          {
+            "name": "陀罗",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天姚",
+          "天德",
+          "寡宿",
+          "破碎",
+          "天伤"
+        ],
+        "changsheng": "墓",
+        "boshi": "官府",
+        "jiangqian": "攀鞍",
+        "suiqian": "天德",
+        "decadal": [
+          54,
+          63
+        ],
+        "ages": [
+          4,
+          16,
+          28,
+          40,
+          52,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "label": "庚午年五月廿三·亥时·女",
+    "solar": {
+      "year": 1990,
+      "month": 6,
+      "day": 15
+    },
+    "shichen": 11,
+    "gender": "女",
+    "meta": {
+      "lunarDate": "一九九〇年五月廿三",
+      "chineseDate": "庚午 壬午 辛亥 己亥",
+      "zodiac": "马",
+      "fiveElementsClass": "木三局",
+      "soulPalace": "未",
+      "bodyPalace": "巳",
+      "soul": "武曲",
+      "body": "火星"
+    },
+    "palaces": [
+      {
+        "branch": "寅",
+        "stem": "戊",
+        "name": "疾厄",
+        "major": [
+          {
+            "name": "七杀",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "铃星",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天厨",
+          "蜚廉",
+          "天使"
+        ],
+        "changsheng": "绝",
+        "boshi": "飞廉",
+        "jiangqian": "指背",
+        "suiqian": "白虎",
+        "decadal": [
+          53,
+          62
+        ],
+        "ages": [
+          3,
+          15,
+          27,
+          39,
+          51,
+          63
+        ]
+      },
+      {
+        "branch": "卯",
+        "stem": "己",
+        "name": "财帛",
+        "major": [
+          {
+            "name": "天同",
+            "mutagen": "忌"
+          }
+        ],
+        "minor": [
+          {
+            "name": "文曲",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天喜",
+          "咸池",
+          "天德"
+        ],
+        "changsheng": "墓",
+        "boshi": "奏书",
+        "jiangqian": "咸池",
+        "suiqian": "天德",
+        "decadal": [
+          43,
+          52
+        ],
+        "ages": [
+          2,
+          14,
+          26,
+          38,
+          50,
+          62
+        ]
+      },
+      {
+        "branch": "辰",
+        "stem": "庚",
+        "name": "子女",
+        "major": [
+          {
+            "name": "武曲",
+            "mutagen": "权"
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "凤阁",
+          "寡宿",
+          "年解"
+        ],
+        "changsheng": "死",
+        "boshi": "将军",
+        "jiangqian": "月煞",
+        "suiqian": "吊客",
+        "decadal": [
+          33,
+          42
+        ],
+        "ages": [
+          1,
+          13,
+          25,
+          37,
+          49,
+          61
+        ]
+      },
+      {
+        "branch": "巳",
+        "stem": "辛",
+        "name": "夫妻",
+        "major": [
+          {
+            "name": "太阳",
+            "mutagen": "禄"
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "天姚",
+          "台辅",
+          "天巫",
+          "破碎"
+        ],
+        "changsheng": "病",
+        "boshi": "小耗",
+        "jiangqian": "亡神",
+        "suiqian": "病符",
+        "decadal": [
+          23,
+          32
+        ],
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ]
+      },
+      {
+        "branch": "午",
+        "stem": "壬",
+        "name": "兄弟",
+        "major": [
+          {
+            "name": "破军",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "右弼",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "三台",
+          "天福",
+          "截路",
+          "阴煞"
+        ],
+        "changsheng": "衰",
+        "boshi": "青龙",
+        "jiangqian": "将星",
+        "suiqian": "岁建",
+        "decadal": [
+          13,
+          22
+        ],
+        "ages": [
+          11,
+          23,
+          35,
+          47,
+          59,
+          71
+        ]
+      },
+      {
+        "branch": "未",
+        "stem": "癸",
+        "name": "命宫",
+        "major": [
+          {
+            "name": "天机",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "天钺",
+            "mutagen": ""
+          },
+          {
+            "name": "陀罗",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天月",
+          "天空",
+          "空亡"
+        ],
+        "changsheng": "帝旺",
+        "boshi": "力士",
+        "jiangqian": "攀鞍",
+        "suiqian": "晦气",
+        "decadal": [
+          3,
+          12
+        ],
+        "ages": [
+          10,
+          22,
+          34,
+          46,
+          58,
+          70
+        ]
+      },
+      {
+        "branch": "申",
+        "stem": "甲",
+        "name": "父母",
+        "major": [
+          {
+            "name": "紫微",
+            "mutagen": ""
+          },
+          {
+            "name": "天府",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "左辅",
+            "mutagen": ""
+          },
+          {
+            "name": "禄存",
+            "mutagen": ""
+          },
+          {
+            "name": "天马",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "八座",
+          "恩光",
+          "孤辰"
+        ],
+        "changsheng": "临官",
+        "boshi": "博士",
+        "jiangqian": "岁驿",
+        "suiqian": "丧门",
+        "decadal": [
+          113,
+          122
+        ],
+        "ages": [
+          9,
+          21,
+          33,
+          45,
+          57,
+          69
+        ]
+      },
+      {
+        "branch": "酉",
+        "stem": "乙",
+        "name": "福德",
+        "major": [
+          {
+            "name": "太阴",
+            "mutagen": "科"
+          }
+        ],
+        "minor": [
+          {
+            "name": "擎羊",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "红鸾"
+        ],
+        "changsheng": "冠带",
+        "boshi": "官府",
+        "jiangqian": "息神",
+        "suiqian": "贯索",
+        "decadal": [
+          103,
+          112
+        ],
+        "ages": [
+          8,
+          20,
+          32,
+          44,
+          56,
+          68
+        ]
+      },
+      {
+        "branch": "戌",
+        "stem": "丙",
+        "name": "田宅",
+        "major": [
+          {
+            "name": "贪狼",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "地劫",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "龙池",
+          "华盖",
+          "旬空"
+        ],
+        "changsheng": "沐浴",
+        "boshi": "伏兵",
+        "jiangqian": "华盖",
+        "suiqian": "官符",
+        "decadal": [
+          93,
+          102
+        ],
+        "ages": [
+          7,
+          19,
+          31,
+          43,
+          55,
+          67
+        ]
+      },
+      {
+        "branch": "亥",
+        "stem": "丁",
+        "name": "官禄",
+        "major": [
+          {
+            "name": "巨门",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "文昌",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天寿",
+          "天官",
+          "月德"
+        ],
+        "changsheng": "长生",
+        "boshi": "大耗",
+        "jiangqian": "劫煞",
+        "suiqian": "小耗",
+        "decadal": [
+          83,
+          92
+        ],
+        "ages": [
+          6,
+          18,
+          30,
+          42,
+          54,
+          66
+        ]
+      },
+      {
+        "branch": "子",
+        "stem": "戊",
+        "name": "仆役",
+        "major": [
+          {
+            "name": "廉贞",
+            "mutagen": ""
+          },
+          {
+            "name": "天相",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "地空",
+            "mutagen": ""
+          },
+          {
+            "name": "火星",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "解神",
+          "天贵",
+          "天哭",
+          "天虚",
+          "天伤"
+        ],
+        "changsheng": "养",
+        "boshi": "病符",
+        "jiangqian": "灾煞",
+        "suiqian": "大耗",
+        "decadal": [
+          73,
+          82
+        ],
+        "ages": [
+          5,
+          17,
+          29,
+          41,
+          53,
+          65
+        ]
+      },
+      {
+        "branch": "丑",
+        "stem": "己",
+        "name": "迁移",
+        "major": [
+          {
+            "name": "天梁",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "天魁",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天才",
+          "封诰",
+          "天刑"
+        ],
+        "changsheng": "胎",
+        "boshi": "喜神",
+        "jiangqian": "天煞",
+        "suiqian": "龙德",
+        "decadal": [
+          63,
+          72
+        ],
+        "ages": [
+          4,
+          16,
+          28,
+          40,
+          52,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "label": "丙辰年八月十六·申时·男",
+    "solar": {
+      "year": 1976,
+      "month": 9,
+      "day": 9
+    },
+    "shichen": 8,
+    "gender": "男",
+    "meta": {
+      "lunarDate": "一九七六年八月十六",
+      "chineseDate": "丙辰 丁酉 甲子 壬申",
+      "zodiac": "龙",
+      "fiveElementsClass": "土五局",
+      "soulPalace": "丑",
+      "bodyPalace": "巳",
+      "soul": "巨门",
+      "body": "文昌"
+    },
+    "palaces": [
+      {
+        "branch": "寅",
+        "stem": "庚",
+        "name": "父母",
+        "major": [],
+        "minor": [
+          {
+            "name": "文昌",
+            "mutagen": "科"
+          },
+          {
+            "name": "天马",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "解神",
+          "三台",
+          "天贵",
+          "台辅",
+          "天哭"
+        ],
+        "changsheng": "病",
+        "boshi": "大耗",
+        "jiangqian": "岁驿",
+        "suiqian": "吊客",
+        "decadal": [
+          15,
+          24
+        ],
+        "ages": [
+          5,
+          17,
+          29,
+          41,
+          53,
+          65
+        ]
+      },
+      {
+        "branch": "卯",
+        "stem": "辛",
+        "name": "福德",
+        "major": [],
+        "minor": [
+          {
+            "name": "右弼",
+            "mutagen": ""
+          },
+          {
+            "name": "地空",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [],
+        "changsheng": "死",
+        "boshi": "伏兵",
+        "jiangqian": "息神",
+        "suiqian": "病符",
+        "decadal": [
+          25,
+          34
+        ],
+        "ages": [
+          6,
+          18,
+          30,
+          42,
+          54,
+          66
+        ]
+      },
+      {
+        "branch": "辰",
+        "stem": "壬",
+        "name": "田宅",
+        "major": [
+          {
+            "name": "天同",
+            "mutagen": "禄"
+          }
+        ],
+        "minor": [
+          {
+            "name": "陀罗",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "恩光",
+          "华盖",
+          "截路",
+          "天刑"
+        ],
+        "changsheng": "墓",
+        "boshi": "官府",
+        "jiangqian": "华盖",
+        "suiqian": "岁建",
+        "decadal": [
+          35,
+          44
+        ],
+        "ages": [
+          7,
+          19,
+          31,
+          43,
+          55,
+          67
+        ]
+      },
+      {
+        "branch": "巳",
+        "stem": "癸",
+        "name": "官禄",
+        "major": [
+          {
+            "name": "武曲",
+            "mutagen": ""
+          },
+          {
+            "name": "破军",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "禄存",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天喜",
+          "天才",
+          "天官",
+          "天空",
+          "空亡",
+          "孤辰"
+        ],
+        "changsheng": "绝",
+        "boshi": "博士",
+        "jiangqian": "劫煞",
+        "suiqian": "晦气",
+        "decadal": [
+          45,
+          54
+        ],
+        "ages": [
+          8,
+          20,
+          32,
+          44,
+          56,
+          68
+        ]
+      },
+      {
+        "branch": "午",
+        "stem": "甲",
+        "name": "仆役",
+        "major": [
+          {
+            "name": "太阳",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "铃星",
+            "mutagen": ""
+          },
+          {
+            "name": "擎羊",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "凤阁",
+          "蜚廉",
+          "天伤",
+          "年解"
+        ],
+        "changsheng": "胎",
+        "boshi": "力士",
+        "jiangqian": "灾煞",
+        "suiqian": "丧门",
+        "decadal": [
+          55,
+          64
+        ],
+        "ages": [
+          9,
+          21,
+          33,
+          45,
+          57,
+          69
+        ]
+      },
+      {
+        "branch": "未",
+        "stem": "乙",
+        "name": "迁移",
+        "major": [
+          {
+            "name": "天府",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "地劫",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "天月"
+        ],
+        "changsheng": "养",
+        "boshi": "青龙",
+        "jiangqian": "天煞",
+        "suiqian": "贯索",
+        "decadal": [
+          65,
+          74
+        ],
+        "ages": [
+          10,
+          22,
+          34,
+          46,
+          58,
+          70
+        ]
+      },
+      {
+        "branch": "申",
+        "stem": "丙",
+        "name": "疾厄",
+        "major": [
+          {
+            "name": "天机",
+            "mutagen": "权"
+          },
+          {
+            "name": "太阴",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "天姚",
+          "龙池",
+          "天使"
+        ],
+        "changsheng": "长生",
+        "boshi": "小耗",
+        "jiangqian": "指背",
+        "suiqian": "官符",
+        "decadal": [
+          75,
+          84
+        ],
+        "ages": [
+          11,
+          23,
+          35,
+          47,
+          59,
+          71
+        ]
+      },
+      {
+        "branch": "酉",
+        "stem": "丁",
+        "name": "财帛",
+        "major": [
+          {
+            "name": "紫微",
+            "mutagen": ""
+          },
+          {
+            "name": "贪狼",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "天钺",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "咸池",
+          "天寿",
+          "月德"
+        ],
+        "changsheng": "沐浴",
+        "boshi": "将军",
+        "jiangqian": "咸池",
+        "suiqian": "小耗",
+        "decadal": [
+          85,
+          94
+        ],
+        "ages": [
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ]
+      },
+      {
+        "branch": "戌",
+        "stem": "戊",
+        "name": "子女",
+        "major": [
+          {
+            "name": "巨门",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "火星",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "封诰",
+          "天虚"
+        ],
+        "changsheng": "冠带",
+        "boshi": "奏书",
+        "jiangqian": "月煞",
+        "suiqian": "大耗",
+        "decadal": [
+          95,
+          104
+        ],
+        "ages": [
+          1,
+          13,
+          25,
+          37,
+          49,
+          61
+        ]
+      },
+      {
+        "branch": "亥",
+        "stem": "己",
+        "name": "夫妻",
+        "major": [
+          {
+            "name": "天相",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "左辅",
+            "mutagen": ""
+          },
+          {
+            "name": "天魁",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "红鸾",
+          "天巫"
+        ],
+        "changsheng": "临官",
+        "boshi": "飞廉",
+        "jiangqian": "亡神",
+        "suiqian": "龙德",
+        "decadal": [
+          105,
+          114
+        ],
+        "ages": [
+          2,
+          14,
+          26,
+          38,
+          50,
+          62
+        ]
+      },
+      {
+        "branch": "子",
+        "stem": "庚",
+        "name": "兄弟",
+        "major": [
+          {
+            "name": "天梁",
+            "mutagen": ""
+          }
+        ],
+        "minor": [
+          {
+            "name": "文曲",
+            "mutagen": ""
+          }
+        ],
+        "adjective": [
+          "八座",
+          "天福",
+          "天厨",
+          "旬空",
+          "阴煞"
+        ],
+        "changsheng": "帝旺",
+        "boshi": "喜神",
+        "jiangqian": "将星",
+        "suiqian": "白虎",
+        "decadal": [
+          115,
+          124
+        ],
+        "ages": [
+          3,
+          15,
+          27,
+          39,
+          51,
+          63
+        ]
+      },
+      {
+        "branch": "丑",
+        "stem": "辛",
+        "name": "命宫",
+        "major": [
+          {
+            "name": "廉贞",
+            "mutagen": "忌"
+          },
+          {
+            "name": "七杀",
+            "mutagen": ""
+          }
+        ],
+        "minor": [],
+        "adjective": [
+          "天德",
+          "寡宿",
+          "破碎"
+        ],
+        "changsheng": "衰",
+        "boshi": "病符",
+        "jiangqian": "攀鞍",
+        "suiqian": "天德",
+        "decadal": [
+          5,
+          14
+        ],
+        "ages": [
+          4,
+          16,
+          28,
+          40,
+          52,
+          64
+        ]
+      }
+    ]
+  }
+]

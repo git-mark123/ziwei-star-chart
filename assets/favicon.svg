@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="8" fill="#08121e"/>
+<circle cx="32" cy="32" r="26" fill="none" stroke="#c9a96b" stroke-width="1" opacity=".75"/>
+<circle cx="32" cy="32" r="21" fill="none" stroke="#c9a96b" stroke-width=".5" opacity=".4"/>
+<g stroke="#c9a96b" stroke-width="1" opacity=".8">
+<path d="M32 5 L32 10 M32 54 L32 59 M5 32 L10 32 M54 32 L59 32"/>
+<path d="M13 13 L16.5 16.5 M51 13 L47.5 16.5 M13 51 L16.5 47.5 M51 51 L47.5 47.5" opacity=".45"/>
+</g>
+<circle cx="32" cy="32" r="15" fill="rgba(201,169,107,.08)"/>
+<text x="32" y="44" font-size="31" text-anchor="middle" fill="#e6cd96" font-family="Songti SC,STSong,SimSun,serif">木</text>
+<circle cx="32" cy="6" r="1.6" fill="#e6cd96"/>
+</svg>

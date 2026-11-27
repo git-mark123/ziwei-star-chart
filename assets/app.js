@@ -1,0 +1,608 @@
+/* =============================================================================
+ * app.js — 紫微斗数排盘 · 界面与交互
+ * -----------------------------------------------------------------------------
+ * 零依赖。依赖 Lunar / Ziwei / StarsInfo（按序由 index.html 引入）。
+ * 星轨动画沿用「星轨云海」主题的金线旋转星球绘制。
+ *
+ * 署名：木雁山人   SPDX-License-Identifier: MIT
+ * ========================================================================== */
+(function () {
+  'use strict';
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const B = Lunar.BRANCHES;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ------------------------------------------------------------ 状态 */
+  const SAMPLES = [
+    { c: 'solar', y: 2000, m: 8, d: 16, time: '04:00', g: '男', label: '庚辰 · 七月十七 · 寅时 · 男' },
+    { c: 'solar', y: 1984, m: 2, d: 2, time: '00:30', g: '女', label: '甲子 · 正月初一 · 子时 · 女' },
+    { c: 'solar', y: 1976, m: 9, d: 9, time: '16:00', g: '男', label: '丙辰 · 八月十六 · 申时 · 男' }
+  ];
+  const state = { cal: 'solar', gender: '男', chart: null, flowYear: null, selected: null, detail: null };
+
+  /* ============================================================ 星轨动画 */
+  /* 沿用官网 assets/app.js 的金线旋转星球，封装为可多实例 */
+  function startAstro(canvas, opts) {
+    if (!canvas) return;
+    opts = opts || {};
+    const ctx = canvas.getContext('2d');
+    let W = 400, H = 400, cx = 200, cy = 200, R = 200, dpr = 1;
+    const COL = { line: '#c9a96b', bright: '#e6cd96' };
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = r.width || 400; H = r.height || 400;
+      R = Math.min(W, H) / 2; cx = W / 2; cy = H / 2;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    const stars = [];
+    for (let i = 0; i < (opts.starCount || 72); i++) {
+      stars.push({
+        ang: Math.random() * Math.PI * 2, r: Math.sqrt(Math.random()) * 0.92,
+        size: 0.6 + Math.random() * 1.7, base: 0.22 + Math.random() * 0.5,
+        amp: 0.15 + Math.random() * 0.35, spd: 0.6 + Math.random() * 1.8,
+        phase: Math.random() * Math.PI * 2, spark: Math.random() < 0.18
+      });
+    }
+    const planets = [
+      { rf: 0.30, ang: 0.4, spd: 0.34, size: 4.2, glow: 14 },
+      { rf: 0.46, ang: 2.1, spd: -0.22, size: 3.0, glow: 10 },
+      { rf: 0.46, ang: 4.0, spd: -0.22, size: 2.2, glow: 8 },
+      { rf: 0.62, ang: 1.0, spd: 0.15, size: 5.4, glow: 18 },
+      { rf: 0.62, ang: 3.6, spd: 0.15, size: 2.6, glow: 9 },
+      { rf: 0.78, ang: 5.2, spd: -0.10, size: 3.6, glow: 12 }
+    ];
+    function spark(x, y, s, op) {
+      ctx.globalAlpha = op; ctx.strokeStyle = COL.bright; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(x - s, y); ctx.lineTo(x + s, y);
+      ctx.moveTo(x, y - s); ctx.lineTo(x, y + s); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.05);
+      g.addColorStop(0, 'rgba(201,169,107,0.16)');
+      g.addColorStop(0.55, 'rgba(201,169,107,0.05)');
+      g.addColorStop(1, 'rgba(201,169,107,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.05, 0, Math.PI * 2); ctx.fill();
+      const rings = [0.30, 0.46, 0.62, 0.78];
+      ctx.lineWidth = 1;
+      rings.forEach((rr, i) => {
+        ctx.beginPath(); ctx.arc(cx, cy, R * rr, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(201,169,107,' + (0.32 - i * 0.05) + ')'; ctx.stroke();
+      });
+      const tickRot = t * 0.05;
+      ctx.strokeStyle = 'rgba(230,205,150,0.5)';
+      for (let k = 0; k < 12; k++) {
+        const a = tickRot + k * Math.PI / 6;
+        const r1 = R * 0.78, r2 = (k % 3 === 0) ? R * 0.84 : R * 0.815;
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+        ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); ctx.stroke();
+      }
+      const spokeRot = -t * 0.12;
+      ctx.strokeStyle = 'rgba(201,169,107,0.16)'; ctx.lineWidth = 0.8;
+      for (let s = 0; s < 8; s++) {
+        const sa = spokeRot + s * Math.PI / 4;
+        ctx.beginPath(); ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(sa) * R * 0.62, cy + Math.sin(sa) * R * 0.62); ctx.stroke();
+      }
+      stars.forEach(st => {
+        const rr = R * st.r, x = cx + Math.cos(st.ang) * rr, y = cy + Math.sin(st.ang) * rr;
+        let op = st.base + st.amp * Math.sin(t * st.spd + st.phase);
+        op = Math.max(0, Math.min(1, op));
+        if (st.spark) spark(x, y, st.size * 2.4, op);
+        else { ctx.globalAlpha = op; ctx.fillStyle = COL.bright; ctx.beginPath(); ctx.arc(x, y, st.size, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+      });
+      planets.forEach(pl => {
+        const a = pl.ang + t * pl.spd, x = cx + Math.cos(a) * R * pl.rf, y = cy + Math.sin(a) * R * pl.rf;
+        const gg = ctx.createRadialGradient(x, y, 0, x, y, pl.glow);
+        gg.addColorStop(0, 'rgba(230,205,150,0.55)'); gg.addColorStop(1, 'rgba(230,205,150,0)');
+        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, pl.glow, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = COL.bright; ctx.beginPath(); ctx.arc(x, y, pl.size, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(201,169,107,0.9)'; ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.arc(x, y, pl.size, 0, Math.PI * 2); ctx.stroke();
+      });
+      const coreR = R * 0.085;
+      const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 4);
+      cg.addColorStop(0, 'rgba(230,205,150,0.9)'); cg.addColorStop(0.4, 'rgba(201,169,107,0.35)');
+      cg.addColorStop(1, 'rgba(201,169,107,0)');
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, coreR * 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = COL.bright; ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(201,169,107,0.5)'; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.14, 0, Math.PI * 2); ctx.stroke();
+      for (let c = 0; c < 4; c++) {
+        const ca = t * 0.18 + c * Math.PI / 2;
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(ca) * R * 0.14, cy + Math.sin(ca) * R * 0.14);
+        ctx.lineTo(cx + Math.cos(ca) * R * 0.17, cy + Math.sin(ca) * R * 0.17); ctx.stroke();
+      }
+    }
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    resize();
+    if ('ResizeObserver' in window) new ResizeObserver(() => { resize(); if (reduce) draw(0); }).observe(canvas);
+    else window.addEventListener('resize', () => { resize(); if (reduce) draw(0); });
+    if (reduce) { draw(0); return; }
+    let running = false, raf = 0, t0 = 0, elapsed = 0;
+    function loop(now) { if (!running) return; draw((now - t0) / 1000); raf = requestAnimationFrame(loop); }
+    function play() { if (!running) { running = true; t0 = performance.now() - elapsed * 1000; raf = requestAnimationFrame(loop); } }
+    function pause() { if (running) { running = false; cancelAnimationFrame(raf); elapsed = (performance.now() - t0) / 1000; } }
+    play();
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else play(); });
+  }
+
+  /* ============================================================ 表单 */
+  function initForm() {
+    const sel = $('#in-shichen');
+    B.forEach((b, i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = b + '时 · ' + Lunar.SHICHEN[i].range;
+      sel.appendChild(o);
+    });
+
+    $$('#cal-seg button').forEach(btn => btn.addEventListener('click', () => {
+      $$('#cal-seg button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on'); state.cal = btn.dataset.cal;
+      $('#leap-wrap').hidden = state.cal !== 'lunar';
+      $('#in-month').max = state.cal === 'lunar' ? 12 : 12;
+      $('#in-day').max = state.cal === 'lunar' ? 30 : 31;
+      updateShichen();
+    }));
+    $$('#gender-seg button').forEach(btn => btn.addEventListener('click', () => {
+      $$('#gender-seg button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on'); state.gender = btn.dataset.g;
+    }));
+    ['#in-time', '#in-long', '#in-shichen'].forEach(id => $(id).addEventListener('input', updateShichen));
+    $('#btn-cast').addEventListener('click', () => doCast(true));
+    $$('.sample').forEach(btn => btn.addEventListener('click', () => {
+      const s = SAMPLES[+btn.dataset.sample];
+      setCal(s.c); $('#in-year').value = s.y; $('#in-month').value = s.m; $('#in-day').value = s.d;
+      $('#in-time').value = s.time; $('#in-leap').checked = false;
+      setGender(s.g); $('#in-long').value = ''; $('#in-shichen').value = '';
+      updateShichen(); doCast(true);
+    }));
+    $$('.field input').forEach(el => el.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); doCast(true); }
+    }));
+  }
+  function setCal(c) {
+    state.cal = c;
+    $$('#cal-seg button').forEach(b => b.classList.toggle('on', b.dataset.cal === c));
+    $('#leap-wrap').hidden = c !== 'lunar';
+  }
+  function setGender(g) {
+    state.gender = g;
+    $$('#gender-seg button').forEach(b => b.classList.toggle('on', b.dataset.g === g));
+  }
+  function currentShichen() {
+    const t = ($('#in-time').value || '12:00').split(':');
+    let h = +t[0] + (+t[1] || 0) / 60;
+    const lv = $('#in-long').value;
+    if (lv !== '') h += (Number(lv) - 120) * 4 / 60;
+    return { idx: Lunar.hourToShichen(Math.floor(Lunar.mod(h, 24))), hour: h };
+  }
+  function updateShichen() {
+    const ov = $('#in-shichen').value;
+    const idx = ov === '' ? currentShichen().idx : +ov;
+    $('#shichen-name').textContent = B[idx] + '时';
+    $('#shichen-range').textContent = Lunar.SHICHEN[idx].range;
+    $('.shichen-note').textContent = ov === '' ? '由时刻自动判定' : '已手动覆盖';
+  }
+  function readForm() {
+    const t = ($('#in-time').value || '12:00').split(':');
+    const ov = $('#in-shichen').value;
+    const lv = $('#in-long').value;
+    const o = {
+      calendar: state.cal,
+      year: +$('#in-year').value, month: +$('#in-month').value, day: +$('#in-day').value,
+      isLeap: $('#in-leap').checked,
+      hour: +t[0], minute: +(t[1] || 0),
+      gender: state.gender
+    };
+    if (ov !== '') o.shichen = +ov;
+    if (lv !== '') o.longitude = Number(lv);
+    return o;
+  }
+
+  /* ============================================================ 排盘渲染 */
+  function doCast(scroll) {
+    try {
+      const input = readForm();
+      state.chart = Ziwei.compute(input);
+      state.selected = null; state.detail = null;
+      render();
+      if (scroll && window.innerWidth < 720) $('#chart').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      toast('日期超出范围或格式有误：' + (e && e.message ? e.message : e));
+      console.error(e);
+    }
+  }
+  function currentFlow() {
+    return state.flowYear ? Ziwei.flow(state.chart, state.flowYear) : null;
+  }
+  function starMutagens(star, flow) {
+    const out = (star.mutagens || []).slice();
+    if (flow) {
+      flow.sihua.forEach(x => { if (x.star === star.name) out.push({ scope: 'flow', label: x.label }); });
+      flow.decadalSihua.forEach(x => { if (x.star === star.name) out.push({ scope: 'decadal', label: x.label }); });
+    }
+    return out;
+  }
+  function starHTML(star, cls, flow) {
+    const ms = starMutagens(star, flow).map(m =>
+      '<sup class="mutagen" data-h="' + m.label + '" data-scope="' + (m.scope || 'origin') + '">' + m.label + '</sup>').join('');
+    return '<span class="star ' + cls + '" data-star="' + esc(star.name) + '">' + esc(star.name) + ms + '</span>';
+  }
+  function palaceHTML(p, chart, flow) {
+    const cls = [
+      'palace',
+      p.isSoulPalace ? 'is-soul' : '',
+      p.isBodyPalace ? 'is-body' : '',
+      state.selected === p.index ? 'is-selected' : '',
+      flow && flow.palace && flow.palace.index === p.index ? 'is-flow' : '',
+      flow && flow.decadalPalace && flow.decadalPalace.index === p.index ? 'is-decadal' : ''
+    ].filter(Boolean).join(' ');
+    const majors = p.majorStars.map(s => starHTML(s, 'star-major', flow)).join('');
+    const minors = p.minorStars.map(s => starHTML(s, 'star-minor', flow)).join('');
+    const adjs = p.adjectiveStars.map(s => starHTML(s, 'star-adj', flow)).join('');
+    const flags = [
+      p.isSoulPalace ? '<span class="flag-soul">命</span>' : '',
+      p.isBodyPalace ? '<span class="flag-body">身</span>' : '',
+      flow && flow.palace && flow.palace.index === p.index ? '<span class="flag-flow">流年</span>' : ''
+    ].join('');
+    return '<div class="' + cls + '" data-branch="' + p.branch + '" data-index="' + p.index + '" role="button" tabindex="0" ' +
+      'aria-label="' + p.branch + '宫 · ' + p.name + '">' +
+      '<div class="palace-head"><span class="palace-name">' + p.name + '</span><span class="palace-gz">' + p.stem + p.branch + '</span></div>' +
+      '<div class="palace-major">' + majors + '</div>' +
+      '<div class="palace-minor">' + minors + '</div>' +
+      '<div class="palace-adj">' + adjs + '</div>' +
+      '<div class="palace-foot"><span class="dec">' + (p.decadal ? p.decadal.range[0] + '–' + p.decadal.range[1] : '') + '</span>' +
+      '<span>' + (p.changsheng12 || '') + '</span></div>' +
+      '<div class="palace-flags">' + flags + '</div>' +
+      '</div>';
+  }
+  function centerHTML(chart, flow) {
+    const m = chart.meta;
+    return '<div class="center-palace">' +
+      '<canvas id="center-astro" width="320" height="320" aria-hidden="true"></canvas>' +
+      '<div class="center-inner">' +
+      '<div class="center-title">紫微斗数 · 命盘</div>' +
+      '<div class="center-ju">' + esc(m.fiveElementsClass) + '</div>' +
+      '<div class="center-pillars"><b>' + esc(m.yearGanZhi) + '</b>年 · ' + esc(m.zodiac) + '<br/>' +
+      esc(m.fourPillars.year) + '　' + esc(m.fourPillars.month) + '<br/>' +
+      esc(m.fourPillars.day) + '　' + esc(m.fourPillars.hour) + '</div>' +
+      '<div class="center-meta">' +
+      '命宫在<b>' + esc(m.soulPalace) + '</b>　身宫在<b>' + esc(m.bodyPalace) + '</b><br/>' +
+      '命主<b>' + esc(m.soul) + '</b>　身主<b>' + esc(m.body) + '</b><br/>' +
+      '纳音<b>' + esc(m.naYin || '') + '</b>　' + esc(m.shichenName) + '<br/>' +
+      (flow ? '流年<b>' + esc(flow.ganZhi) + '</b>　虚岁<b>' + flow.age + '</b>' : '本命盘') +
+      '</div></div><div class="center-seal">木雁山人</div></div>';
+  }
+  function render() {
+    if (!state.chart) return;
+    const chart = state.chart, flow = currentFlow();
+    const grid = $('#chart-grid');
+    const order = [5, 6, 7, 8, 4, 9, 3, 10, 2, 1, 0, 11]; /* 巳午未申 / 辰酉 / 卯戌 / 寅丑子亥 */
+    let html = '';
+    order.forEach((i, n) => {
+      if (n === 4) html += centerHTML(chart, flow); /* 第 2 行第 2 列前插入中宫（grid-area 定位） */
+      html += palaceHTML(chart.palaces[i], chart, flow);
+    });
+    grid.innerHTML = html;
+
+    /* 事件：宫位 / 星曜 */
+    $$('.palace', grid).forEach(el => {
+      el.addEventListener('click', e => {
+        const star = e.target.closest('[data-star]');
+        if (star) { showStar(star.dataset.star, +el.dataset.index); e.stopPropagation(); return; }
+        selectPalace(+el.dataset.index);
+      });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPalace(+el.dataset.index); } });
+    });
+    startAstro($('#center-astro'), { starCount: 60 });
+
+    /* 流年标记 */
+    $('#flow-tag').textContent = flow
+      ? flow.ganZhi + ' · 虚岁 ' + flow.age + ' · 流年命宫 ' + flow.palace.name + '（' + flow.branch + '）'
+      : '本命盘';
+    $('#flow-reset').classList.toggle('on', !flow);
+    $$('.mini.wide').forEach(() => {});
+    drawTrine();
+    if (state.detail) renderDetail();
+    renderGlossaryOnce();
+  }
+
+  /* ============================================================ 三方四正连线 */
+  function drawTrine() {
+    const svg = $('#chart-lines');
+    if (state.selected == null || !state.chart) { svg.innerHTML = ''; return; }
+    const sr = svg.getBoundingClientRect();
+    const list = Ziwei.surrounding(state.chart, state.selected);
+    const pts = list.map(b => {
+      const el = $('.palace[data-branch="' + B[b] + '"]', $('#chart-grid'));
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2, b: b };
+    }).filter(Boolean);
+    if (pts.length < 4) { svg.innerHTML = ''; return; }
+    const W = sr.width, H = sr.height;
+    let out = '';
+    for (let i = 1; i < pts.length; i++) {
+      out += '<line x1="' + pts[0].x + '" y1="' + pts[0].y + '" x2="' + pts[i].x + '" y2="' + pts[i].y +
+        '" stroke="rgba(230,205,150,.65)" stroke-width="1" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line>';
+    }
+    pts.forEach((p, i) => {
+      out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (i === 0 ? 5 : 3.5) + '" fill="' +
+        (i === 0 ? '#e6cd96' : 'rgba(230,205,150,.35)') + '" stroke="#c9a96b" stroke-width="1"/>';
+      out += '<text x="' + p.x + '" y="' + (p.y - 10) + '" text-anchor="middle" fill="#e6cd96" font-size="10" font-family="serif">' + B[p.b] + '</text>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = out;
+  }
+
+  /* ============================================================ 详情面板 */
+  function selectPalace(idx) {
+    state.selected = idx; state.detail = { type: 'palace', idx: idx };
+    $$('.palace').forEach(el => el.classList.toggle('is-selected', +el.dataset.index === idx));
+    drawTrine(); renderDetail();
+  }
+  function showStar(name, palaceIdx) {
+    state.selected = palaceIdx; state.detail = { type: 'star', name: name, idx: palaceIdx };
+    drawTrine(); renderDetail();
+  }
+  function renderDetail() {
+    const empty = $('#detail-empty'), body = $('#detail-body');
+    if (!state.detail || !state.chart) { empty.hidden = false; body.hidden = true; return; }
+    empty.hidden = true; body.hidden = false;
+    const chart = state.chart, flow = currentFlow();
+    const p = chart.palaces[state.detail.idx];
+    if (state.detail.type === 'star') {
+      const info = StarsInfo.get(state.detail.name);
+      const star = [].concat(p.majorStars, p.minorStars, p.adjectiveStars).find(s => s.name === state.detail.name);
+      const ms = star ? starMutagens(star, flow) : [];
+      body.innerHTML =
+        '<div class="detail-head"><p class="detail-kicker">STAR · ' + esc(info.type) + '</p>' +
+        '<h3 class="detail-title">' + esc(info.name) + '</h3>' +
+        '<p class="detail-sub">落于 ' + esc(p.stem + p.branch) + ' · ' + esc(p.name) + (p.alias ? '（' + esc(p.alias) + '）' : '') + '</p></div>' +
+        '<div class="detail-sec"><h4>传统释义</h4><p>' + esc(info.text) + '</p></div>' +
+        '<div class="detail-sec"><h4>四化标记</h4><p>' +
+        (ms.length ? ms.map(m => '化' + m.label + '（' + ({ origin: '生年', decadal: '大限', flow: '流年' }[m.scope] || '生年') + '）').join('、') : '本盘未见四化引动') +
+        '</p></div>' +
+        '<div class="detail-sec"><h4>读法提醒</h4><p>星情看宫位性质，倾向而非判词；须合三方四正与同宫星群同看。</p></div>' +
+        '<button class="detail-back" id="detail-back">← 返回宫位</button>';
+      $('#detail-back').addEventListener('click', () => selectPalace(p.index));
+      return;
+    }
+    /* 宫位详情 */
+    const info = StarsInfo.get(p.name);
+    const chips = (arr, cls) => arr.length
+      ? '<div class="detail-stars">' + arr.map(s => '<span class="detail-chip ' + cls + '" data-star="' + esc(s.name) + '">' + esc(s.name) + '</span>').join('') + '</div>'
+      : '<p style="font-size:12px;color:var(--muted)">此宫暂无该组星曜</p>';
+    const rows = [
+      ['宫位干支', p.ganZhi], ['宫位别名', p.alias || '—'],
+      ['大限', p.decadal ? p.decadal.range[0] + '–' + p.decadal.range[1] + ' 岁' : '—'],
+      ['小限', (p.ages || []).slice(0, 6).join('、') + (p.ages && p.ages.length > 6 ? ' …' : '') + ' 岁'],
+      ['长生十二神', p.changsheng12 || '—'], ['博士十二神', p.boshi12 || '—'],
+      ['将前十二神', p.jiangqian12 || '—'], ['岁前十二神', p.suiqian12 || '—'],
+      ['三方四正', Ziwei.surrounding(chart, p.index).map(b => B[b]).join(' · ')]
+    ];
+    body.innerHTML =
+      '<div class="detail-head"><p class="detail-kicker">PALACE · ' + esc(p.stem + p.branch) + '</p>' +
+      '<h3 class="detail-title">' + esc(p.name) + '</h3>' +
+      '<p class="detail-sub">' + (p.isSoulPalace ? '命宫 · 全盘坐标原点' : p.isBodyPalace ? '身宫所落' : '十二宫之一') +
+      (flow && flow.palace && flow.palace.index === p.index ? ' · 本年流年命宫' : '') + '</p></div>' +
+      '<div class="detail-sec"><h4>宫位释义</h4><p>' + esc(info.text) + '</p></div>' +
+      '<div class="detail-sec"><h4>主星</h4>' + chips(p.majorStars, 'major') + '</div>' +
+      '<div class="detail-sec"><h4>辅佐煞曜</h4>' + chips(p.minorStars, '') + '</div>' +
+      '<div class="detail-sec"><h4>杂曜</h4>' + chips(p.adjectiveStars, '') + '</div>' +
+      '<div class="detail-sec"><h4>盘面资料</h4><div class="detail-rows">' +
+      rows.map(r => '<div class="detail-row"><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></div>').join('') +
+      '</div></div>' +
+      '<p class="trine-note">连线显示本宫与其三方四正：对宫、财帛位、官禄位，读盘时视为一组。</p>';
+    $$('.detail-chip', body).forEach(el => el.addEventListener('click', () => showStar(el.dataset.star, p.index)));
+  }
+
+  /* ============================================================ 流年 */
+  function initFlow() {
+    $('#flow-year').value = new Date().getFullYear();
+    $('#flow-prev').addEventListener('click', () => setFlow(+$('#flow-year').value - 1));
+    $('#flow-next').addEventListener('click', () => setFlow(+$('#flow-year').value + 1));
+    $('#flow-year').addEventListener('change', () => setFlow(+$('#flow-year').value));
+    $('#flow-reset').addEventListener('click', () => { state.flowYear = null; render(); });
+  }
+  function setFlow(y) {
+    y = Math.max(1900, Math.min(2100, y || new Date().getFullYear()));
+    $('#flow-year').value = y; state.flowYear = y; render();
+  }
+
+  /* ============================================================ 导出 */
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+  function download(name, content, type) {
+    const blob = new Blob([content], { type: type || 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+  function initTools() {
+    $('#btn-json').addEventListener('click', () => {
+      if (!state.chart) return;
+      const c = state.chart, f = currentFlow();
+      const data = {
+        generator: '木雁山人 · 紫微斗数排盘（星轨云海）', version: '1.0',
+        note: '仅供传统术数文化研究与教学使用；不含吉凶断言或预测。',
+        generatedAt: new Date().toISOString(),
+        input: c.meta.input, meta: c.meta, palaces: c.palaces,
+        flow: f ? { year: f.year, ganZhi: f.ganZhi, age: f.age, palace: f.palaceName,
+          sihua: f.sihua, decadal: f.decadal, decadalSihua: f.decadalSihua } : null
+      };
+      download('ziwei-chart-' + c.meta.yearGanZhi + '.json', JSON.stringify(data, null, 2), 'application/json;charset=utf-8');
+      toast('已导出完整命盘 JSON');
+    });
+    $('#btn-png').addEventListener('click', () => {
+      if (!state.chart) return;
+      try { const url = drawPNG(state.chart, currentFlow()); const a = document.createElement('a');
+        a.href = url; a.download = 'ziwei-chart-' + state.chart.meta.yearGanZhi + '.png';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); toast('已存为 PNG 图片'); }
+      catch (e) { toast('图片导出失败：' + e.message); }
+    });
+    $('#btn-share').addEventListener('click', () => {
+      const i = readForm();
+      const q = new URLSearchParams({ c: i.calendar, y: i.year, m: i.month, d: i.day,
+        t: $('#in-time').value, g: i.gender });
+      if (i.isLeap) q.set('l', '1');
+      if (i.longitude != null) q.set('lon', i.longitude);
+      if ($('#in-shichen').value !== '') q.set('s', $('#in-shichen').value);
+      if (state.flowYear) q.set('f', state.flowYear);
+      const url = location.origin + location.pathname + '?' + q.toString();
+      const done = () => toast('分享链接已复制');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => prompt('复制链接：', url));
+      else prompt('复制链接：', url);
+    });
+    $('#btn-print').addEventListener('click', () => window.print());
+  }
+
+  /* Canvas 绘制命盘 PNG（零依赖） */
+  function drawPNG(chart, flow) {
+    const SZ = 1200, cv = document.createElement('canvas');
+    cv.width = SZ; cv.height = SZ;
+    const x = cv.getContext('2d');
+    x.fillStyle = '#0a1726'; x.fillRect(0, 0, SZ, SZ);
+    const g = x.createRadialGradient(SZ / 2, SZ / 2, 0, SZ / 2, SZ / 2, SZ * 0.7);
+    g.addColorStop(0, 'rgba(201,169,107,.10)'); g.addColorStop(1, 'rgba(201,169,107,0)');
+    x.fillStyle = g; x.fillRect(0, 0, SZ, SZ);
+    const pad = 16, gap = 6, cell = (SZ - pad * 2 - gap * 3) / 4;
+    const pos = { '巳': [0, 0], '午': [1, 0], '未': [2, 0], '申': [3, 0], '辰': [0, 1], '酉': [3, 1],
+      '卯': [0, 2], '戌': [3, 2], '寅': [0, 3], '丑': [1, 3], '子': [2, 3], '亥': [3, 3] };
+    const serif = '"Songti SC","STSong","SimSun",serif';
+    chart.palaces.forEach(p => {
+      const q = pos[p.branch]; if (!q) return;
+      const px = pad + q[0] * (cell + gap), py = pad + q[1] * (cell + gap);
+      x.fillStyle = p.isSoulPalace ? 'rgba(30,55,82,.95)' : 'rgba(17,34,55,.9)';
+      x.fillRect(px, py, cell, cell);
+      x.strokeStyle = p.isSoulPalace ? 'rgba(201,169,107,.8)' : 'rgba(190,210,230,.18)';
+      x.lineWidth = p.isSoulPalace ? 2 : 1; x.strokeRect(px + .5, py + .5, cell - 1, cell - 1);
+      if (p.isBodyPalace) { x.fillStyle = '#a8402f'; x.fillRect(px, py, 3, cell); }
+      x.textBaseline = 'top';
+      x.fillStyle = '#e6cd96'; x.font = '17px ' + serif; x.fillText(p.name, px + 9, py + 8);
+      x.fillStyle = '#8ea3b6'; x.font = '12px ' + serif;
+      x.fillText(p.stem + p.branch, px + cell - 54, py + 10);
+      let yy = py + 34;
+      x.font = '19px ' + serif; x.fillStyle = '#eaf1f5';
+      p.majorStars.forEach(s => { x.fillText(s.name + (s.mutagen ? '〔' + s.mutagen + '〕' : ''), px + 9, yy); yy += 25; });
+      x.font = '13px ' + serif; x.fillStyle = '#c6d4de';
+      const minorLine = p.minorStars.map(s => s.name).join(' ');
+      if (minorLine) { x.fillText(minorLine, px + 9, yy + 2); yy += 20; }
+      x.font = '11px ' + serif; x.fillStyle = '#8ea3b6';
+      const adj = p.adjectiveStars.map(s => s.name);
+      for (let i = 0; i < adj.length; i += 7) { x.fillText(adj.slice(i, i + 7).join(' '), px + 9, yy + 2); yy += 16; }
+      x.strokeStyle = 'rgba(190,210,230,.12)'; x.beginPath();
+      x.moveTo(px + 8, py + cell - 26); x.lineTo(px + cell - 8, py + cell - 26); x.stroke();
+      x.fillStyle = '#8b754c'; x.font = '11px ' + serif;
+      x.fillText(p.decadal ? p.decadal.range[0] + '–' + p.decadal.range[1] : '', px + 9, py + cell - 22);
+      x.fillText(p.changsheng12 || '', px + cell - 46, py + cell - 22);
+    });
+    /* 中宫 */
+    const cx0 = pad + (cell + gap), cy0 = pad + (cell + gap), cw = cell * 2 + gap, ch = cell * 2 + gap;
+    x.fillStyle = 'rgba(12,26,42,.97)'; x.fillRect(cx0, cy0, cw, ch);
+    x.strokeStyle = 'rgba(201,169,107,.5)'; x.lineWidth = 1; x.strokeRect(cx0 + .5, cy0 + .5, cw - 1, ch - 1);
+    x.strokeStyle = 'rgba(201,169,107,.22)'; x.beginPath(); x.arc(cx0 + cw / 2, cy0 + ch / 2 - 12, cw * .33, 0, Math.PI * 2); x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    const m = chart.meta;
+    x.fillStyle = '#e6cd96'; x.font = '22px ' + serif; x.fillText('紫微斗数 · 命盘', cx0 + cw / 2, cy0 + 56);
+    x.fillStyle = '#eaf1f5'; x.font = '28px ' + serif; x.fillText(m.fiveElementsClass, cx0 + cw / 2, cy0 + 100);
+    x.fillStyle = '#c6d4de'; x.font = '17px ' + serif;
+    x.fillText(m.fourPillars.year + '　' + m.fourPillars.month, cx0 + cw / 2, cy0 + 146);
+    x.fillText(m.fourPillars.day + '　' + m.fourPillars.hour, cx0 + cw / 2, cy0 + 176);
+    x.fillStyle = '#8ea3b6'; x.font = '13px ' + serif;
+    x.fillText('命宫在' + m.soulPalace + '　身宫在' + m.bodyPalace, cx0 + cw / 2, cy0 + 220);
+    x.fillText('命主' + m.soul + '　身主' + m.body + '　' + (m.naYin || ''), cx0 + cw / 2, cy0 + 246);
+    x.fillText(flow ? '流年 ' + flow.ganZhi + ' · 虚岁 ' + flow.age : '本命盘', cx0 + cw / 2, cy0 + 272);
+    x.fillStyle = '#a8402f'; x.font = '14px ' + serif; x.fillText('木雁山人', cx0 + cw / 2, cy0 + ch - 34);
+    x.textAlign = 'left';
+    return cv.toDataURL('image/png');
+  }
+
+  /* ============================================================ 术语卡 / 双语 / 杂项 */
+  let glossaryDone = false;
+  function renderGlossaryOnce() {
+    if (glossaryDone) return; glossaryDone = true;
+    $('#glossary').innerHTML = StarsInfo.glossary().map(g =>
+      '<dl><dt>' + esc(g.term) + '</dt><dd>' + esc(g.text) + '</dd></dl>').join('');
+  }
+  function initI18n() {
+    const btn = $('#lang-toggle');
+    function apply(lang) {
+      const en = lang === 'en';
+      document.documentElement.lang = en ? 'en' : 'zh';
+      $$('[data-zh]').forEach(el => { el.textContent = en ? el.getAttribute('data-en') : el.getAttribute('data-zh'); });
+      btn.textContent = en ? '中文' : 'EN';
+      const lp = $('#in-long');
+      if (lp) lp.placeholder = en ? 'Leave blank to skip' : '留空则不修正';
+      try { localStorage.setItem('ziwei-lang', lang); } catch (e) {}
+      /* 由 JS 动态写入的固定文案 */
+      const note = $('.shichen-note');
+      if (note && $('#in-shichen').value === '') note.textContent = en ? 'auto from time' : '由时刻自动判定';
+    }
+    let saved = null; try { saved = localStorage.getItem('ziwei-lang'); } catch (e) {}
+    const init = saved || ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    apply(init);
+    btn.addEventListener('click', () => apply(document.documentElement.lang === 'en' ? 'zh' : 'en'));
+  }
+  function initCommon() {
+    const t = $('#nav-toggle');
+    if (t) t.addEventListener('click', () => {
+      const n = $('#main-nav'), open = n.classList.toggle('open'); t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    const bar = $('#read-progress');
+    if (bar) {
+      const prog = () => { const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%'; };
+      window.addEventListener('scroll', prog, { passive: true }); window.addEventListener('resize', prog); prog();
+    }
+    const top = $('#totop');
+    if (top) { window.addEventListener('scroll', () => { top.style.display = window.scrollY > 560 ? 'flex' : 'none'; }, { passive: true });
+      top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })); }
+    window.addEventListener('resize', () => drawTrine());
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { threshold: .06, rootMargin: '0px 0px -30px 0px' });
+      $$('.reveal').forEach(el => io.observe(el));
+    } else $$('.reveal').forEach(el => el.classList.add('in'));
+  }
+  function fromQuery() {
+    const q = new URLSearchParams(location.search);
+    if (!q.has('y')) return false;
+    setCal(q.get('c') === 'lunar' ? 'lunar' : 'solar');
+    $('#in-year').value = q.get('y'); $('#in-month').value = q.get('m'); $('#in-day').value = q.get('d');
+    $('#in-time').value = q.get('t') || '12:00';
+    $('#in-leap').checked = q.get('l') === '1';
+    setGender(q.get('g') === '女' ? '女' : '男');
+    if (q.has('lon')) $('#in-long').value = q.get('lon');
+    if (q.has('s')) $('#in-shichen').value = q.get('s');
+    if (q.has('f')) { $('#flow-year').value = q.get('f'); state.flowYear = +q.get('f'); }
+    updateShichen();
+    return true;
+  }
+
+  /* ============================================================ 启动 */
+  function boot() {
+    /* JS 正常加载：取消渐显兜底；脚本加载失败时内容仍默认可见 */
+    if (window.__revealFallback) clearTimeout(window.__revealFallback);
+    initForm(); initFlow(); initTools(); initI18n(); initCommon();
+    startAstro($('#hero-astro'), { starCount: 90 });
+    renderGlossaryOnce();
+    if (!fromQuery()) {
+      const s = SAMPLES[0];
+      $('#in-year').value = s.y; $('#in-month').value = s.m; $('#in-day').value = s.d;
+      $('#in-time').value = s.time; setGender(s.g); updateShichen();
+    }
+    doCast(false);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
