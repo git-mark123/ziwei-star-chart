@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>木雁山人 · 紫微斗数排盘 | 星轨云海</title>
-<meta name="description" content="开源紫微斗数排盘工具：十四主星、十二宫、十干四化、大限流年与杂曜，按传统安星诀逐颗落位。零依赖纯前端，仅供传统术数文化研究与教学使用。" />
+<meta name="description" content="开源紫微斗数排盘工具：十四主星、十二宫、十干四化、大限流年与流月流日流时，按传统安星诀与斗君法逐颗落位。零依赖纯前端，仅供传统术数文化研究与教学使用。" />
 <meta name="author" content="木雁山人" />
 <meta name="theme-color" content="#08121e" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -37,7 +37,7 @@
     <div class="wrap hero-inner">
       <p class="eyebrow">ZI WEI DOU SHU / 紫微斗数 · 星轨云海</p>
       <h1><span data-zh="排一张盘，" data-en="Cast a chart, ">排一张盘，</span><em data-zh="看清星曜的排布" data-en="see where the stars sit">看清星曜的排布</em></h1>
-      <p class="lead" data-zh="十四主星、十二宫、十干四化、大限流年与三十八颗杂曜，按传统安星诀逐颗落位。" data-en="Fourteen major stars, twelve palaces, ten-stem transformations, decade cycles and thirty-eight minor stars — each placed by the classical rules.">十四主星、十二宫、十干四化、大限流年与三十八颗杂曜，按传统安星诀逐颗落位。</p>
+      <p class="lead" data-zh="十四主星、十二宫、十干四化、大限流年与流月流日流时，加三十八颗杂曜，按传统安星诀逐颗落位。" data-en="Fourteen major stars, twelve palaces, ten-stem transformations, decade and yearly cycles, monthly/daily/hourly layers — each placed by the classical rules.">十四主星、十二宫、十干四化、大限流年与流月流日流时，加三十八颗杂曜，按传统安星诀逐颗落位。</p>
       <p class="sub" data-zh="一张盘是一套坐标，不是一句判词。这里只做排盘演算与术语释义：星在哪个宫、受哪颗四化引动、大限走到哪里，都摊开给你自己看。看与不看，取舍在人。" data-en="A chart is a coordinate system, not a verdict. This tool computes the chart and explains the terminology — nothing more. Read it or leave it; the choice stays with you.">一张盘是一套坐标，不是一句判词。这里只做排盘演算与术语释义：星在哪个宫、受哪颗四化引动、大限走到哪里，都摊开给你自己看。看与不看，取舍在人。</p>
       <div class="hero-stats">
         <div class="stat"><b>14</b><span data-zh="主星" data-en="MAJOR STARS">主星</span></div>
@@ -101,10 +101,21 @@
       <div class="chart-area">
         <div class="chart-toolbar">
           <div class="flow-ctrl">
-            <button type="button" class="mini" id="flow-prev" aria-label="上一年">‹</button>
-            <label class="flow-year"><span data-zh="流年" data-en="Flow year">流年</span><input type="number" id="flow-year" min="1900" max="2100" value="2026" /></label>
-            <button type="button" class="mini" id="flow-next" aria-label="下一年">›</button>
-            <button type="button" class="mini wide" id="flow-reset" data-zh="本命" data-en="Natal">本命</button>
+            <div class="seg flow-seg" id="flow-level" role="group" aria-label="运限层级">
+              <button type="button" class="on" data-level="chart" data-zh="本命" data-en="Natal">本命</button>
+              <button type="button" data-level="year" data-zh="流年" data-en="Year">流年</button>
+              <button type="button" data-level="month" data-zh="流月" data-en="Month">流月</button>
+              <button type="button" data-level="day" data-zh="流日" data-en="Day">流日</button>
+              <button type="button" data-level="hour" data-zh="流时" data-en="Hour">流时</button>
+            </div>
+            <div class="flow-inputs" id="flow-inputs" hidden>
+              <button type="button" class="mini" id="flow-prev" aria-label="上一">‹</button>
+              <label class="flow-year"><span data-zh="年" data-en="Y">年</span><input type="number" id="flow-year" min="1900" max="2100" value="2026" /></label>
+              <label class="flow-year" id="flow-month-wrap" hidden><span data-zh="农历月" data-en="Lunar M">月</span><input type="number" id="flow-month" min="1" max="12" value="10" /></label>
+              <label class="flow-year" id="flow-day-wrap" hidden><span data-zh="农历日" data-en="Lunar D">日</span><input type="number" id="flow-day" min="1" max="30" value="20" /></label>
+              <label class="flow-year" id="flow-hour-wrap" hidden><span data-zh="时辰" data-en="Hour">时</span><select id="flow-hour"></select></label>
+              <button type="button" class="mini" id="flow-next" aria-label="下一">›</button>
+            </div>
             <span class="flow-tag" id="flow-tag">—</span>
           </div>
           <div class="tool-btns">
@@ -149,7 +160,7 @@
     <div class="grid">
       <div class="card reveal"><span class="card-idx">01</span><h3 data-zh="先定坐标：命宫与身宫" data-en="Fix the coordinates">先定坐标：命宫与身宫</h3><p data-zh="寅宫起正月顺数生月，从该宫起子时，逆数生时安命宫、顺数生时安身宫。十二宫由命宫逆行排布，整张盘由此展开。" data-en="From Yin, count months forward; from that palace, count the birth hour backward for the Soul palace and forward for the Body palace. The twelve palaces then run counterclockwise.">寅宫起正月顺数生月，从该宫起子时，逆数生时安命宫、顺数生时安身宫。十二宫由命宫逆行排布，整张盘由此展开。</p></div>
       <div class="card reveal"><span class="card-idx">02</span><h3 data-zh="再看星群：主星与四化" data-en="Read the star groups">再看星群：主星与四化</h3><p data-zh="紫微、天府两系共十四主星，按五行局与生日定位；生年天干引出禄、权、科、忌四化。星情要看所落宫位与三方四正，不单独下判词。" data-en="Fourteen major stars are placed by the five-elements class and lunar day; the year stem adds four transformations. Star temperament always depends on its palace and trine.">紫微、天府两系共十四主星，按五行局与生日定位；生年天干引出禄、权、科、忌四化。星情要看所落宫位与三方四正，不单独下判词。</p></div>
-      <div class="card reveal"><span class="card-idx">03</span><h3 data-zh="最后看推移：大限与流年" data-en="Then the cycles">最后看推移：大限与流年</h3><p data-zh="大限十年一宫，阳男阴女顺行、阴男阳女逆行，起运岁数由五行局定；小限一年一宫，流年按当年干支落宫并带一组流年四化。" data-en="Decade cycles move one palace every ten years (clockwise for yang males / yin females), starting at the five-elements class number. Annual cycles bring their own stem transformations.">大限十年一宫，阳男阴女顺行、阴男阳女逆行，起运岁数由五行局定；小限一年一宫，流年按当年干支落宫并带一组流年四化。</p></div>
+      <div class="card reveal"><span class="card-idx">03</span><h3 data-zh="最后看推移：大限与流年" data-en="Then the cycles">最后看推移：大限与流年</h3><p data-zh="大限十年一宫，阳男阴女顺行、阴男阳女逆行，起运岁数由五行局定；小限一年一宫，流年按当年干支落宫并带一组流年四化。工具栏可切换本命、流年、流月、流日、流时五层。" data-en="Decade cycles move one palace every ten years (clockwise for yang males / yin females), starting at the five-elements class number. Annual cycles bring their own stem transformations. Switch between natal, yearly, monthly, daily and hourly layers in the toolbar.">大限十年一宫，阳男阴女顺行、阴男阳女逆行，起运岁数由五行局定；小限一年一宫，流年按当年干支落宫并带一组流年四化。工具栏可切换本命、流年、流月、流日、流时五层。</p></div>
     </div>
 
     <div class="glossary" id="glossary"></div>

@@ -388,6 +388,89 @@
     };
   }
 
+  /* ==========================================================================
+   * 流月 / 流日 / 流时（斗君法，口径见 docs/ALGORITHM.md）
+   * 依据《紫微斗数全书》卷二「安斗君诀」：
+   *   于流年太岁宫起正月，逆至本生月；又从本生月起子时，顺数至本生时安斗君。
+   * 流月命宫＝斗君起正月顺行；流日命宫＝流月宫起初一顺行；流时命宫＝流日宫起子时顺行。
+   * 五虎遁定月干、五鼠遁定时干，六甲旬定日干；四化按各层天干另起一组。
+   * 注：本层只算「命宫落宫 + 干支 + 四化」，不叠流曜星（与 iztro 分层口径一致）。
+   * ========================================================================== */
+
+  /** 五虎遁：年干定寅月正月天干（甲己丙作首，乙庚戊为头，丙辛庚上求，丁壬壬寅，戊癸甲寅） */
+  var WUHU = [2, 4, 6, 8, 0]; /* 年干%5 → 正月(寅)天干索引：甲→丙,乙→戊,丙→庚,丁→壬,戊→甲 */
+  /** 五鼠遁：日干定子时天干（甲己甲子，乙庚丙子，丙辛戊子，丁壬庚子，戊癸壬子） */
+  var WUSHU = [0, 2, 4, 6, 8]; /* 日干%5 → 子时天干索引 */
+
+  /**
+   * 流月/流日/流时叠盘（斗君法）
+   * @param {Object} chart compute() 返回值
+   * @param {Object} o { year, month, day, shichen }
+   *   year      : 公历年份（取该年农历干支为流年）
+   *   month     : 农历月 1–12（闰月以本月数入算，半月归属见文档）
+   *   day       : 农历日 1–30
+   *   shichen   : 时辰序 0–11（子=0）
+   * @returns {Object|null} 含 year/month/day/hour 四层；任一层缺参则为 null
+   */
+  function flowDetail(chart, o) {
+    if (!chart || !o) return null;
+    var year = Number(o.year), lMonth = Number(o.month), lDay = Number(o.day), shichen = Number(o.shichen);
+    var meta = chart.meta;
+    var birthMonth = Number(meta.lunar.month), birthHour = Number(meta.shichen);
+    if (!year || !lMonth || !lDay || isNaN(shichen)) return null;
+
+    /* 流年干支（与 flow() 同口径：取该年中已过春节的夏历年） */
+    var gz = Lunar.yearGanZhi(Lunar.solarToLunar(year, 6, 15).year);
+    var yearStemIdx = gz.stem, yearBranch = gz.branch;
+    var yearStem = S[yearStemIdx];
+
+    /* 斗君：流年太岁宫起正月逆数到生月 → 从生月宫起子时顺数到生时 */
+    var monthPalace = mod(yearBranch - (birthMonth - 1), 12);
+    var doujun = mod(monthPalace + birthHour, 12);
+    /* 星格捷径复核：斗君 = 流年命宫 + (寅 - 本命命宫) */
+    var shortcut = mod(yearBranch + (2 - Number(meta.soulPalaceIndex)), 12);
+    if (shortcut !== doujun) doujun = shortcut; /* 两法等价，取捷径为准 */
+
+    /* 流月命宫：斗君起正月顺行 */
+    var monthBranch = mod(doujun + (lMonth - 1), 12);
+    /* 流月干支：五虎遁月干 + 月建地支（正月寅、二月卯…） */
+    var monthStemIdx = mod(WUHU[mod(yearStemIdx, 5)] + (lMonth - 1), 10);
+    var monthBranchJian = mod(2 + (lMonth - 1), 12);
+    var monthStem = S[monthStemIdx];
+
+    /* 流日命宫：流月宫起初一顺行 */
+    var dayBranch = mod(monthBranch + (lDay - 1), 12);
+    /* 流日干支：公历该日干支（万年历口径，日干主四化） */
+    var solarOfLunar = Lunar.lunarToSolar(year, lMonth, lDay, false);
+    var dayGz = Lunar.dayGanZhi(solarOfLunar.year, solarOfLunar.month, solarOfLunar.day);
+    var dayStemIdx = dayGz.stem, dayStem = S[dayStemIdx];
+
+    /* 流时命宫：流日宫起子时顺行 */
+    var hourBranch = mod(dayBranch + shichen, 12);
+    /* 流时干支：五鼠遁时干 + 时辰地支 */
+    var hourStemIdx = mod(WUSHU[mod(dayStemIdx, 5)] + shichen, 10);
+    var hourStem = S[hourStemIdx];
+
+    function layer(label, stemIdx, ganzhiBranch, palaceBranch, gzText) {
+      var stem = S[stemIdx];
+      return {
+        label: label, ganZhi: gzText || (stem + B[ganzhiBranch]),
+        stem: stem, branch: B[ganzhiBranch], branchIndex: ganzhiBranch,
+        /* 命宫落宫（标记盘面用），与干支地支分开，避免月建/落宫混淆 */
+        palaceBranch: palaceBranch, palace: chart.palaces[palaceBranch],
+        palaceName: chart.palaces[palaceBranch].name,
+        sihua: SIHUA[stem] ? SIHUA[stem].map(function (n, i) { return { star: n, label: SIHUA_LABEL[i] }; }) : []
+      };
+    }
+    return {
+      year: year, lunarMonth: lMonth, lunarDay: lDay, shichen: shichen,
+      doujun: B[doujun], doujunIndex: doujun,
+      monthly: layer('流月', monthStemIdx, monthBranchJian, monthBranch),
+      daily: layer('流日', dayStemIdx, dayGz.branch, dayBranch, dayGz.text),
+      hourly: layer('流时', hourStemIdx, shichen, hourBranch)
+    };
+  }
+
   /** 星曜在盘中的定位（用于飞星 / 三方四正） */
   function starPalace(chart, name) {
     var found = null;
@@ -407,7 +490,7 @@
     PALACE_NAMES: PALACE_NAMES, MAJOR_STARS: MAJOR_STARS, MINOR: MINOR,
     SIHUA: SIHUA, SIHUA_LABEL: SIHUA_LABEL,
     CHANGSHENG12: CHANGSHENG12, BOSHI12: BOSHI12, JIANGQIAN12: JIANGQIAN12, SUIQIAN12: SUIQIAN12,
-    compute: compute, flow: flow, starPalace: starPalace, surrounding: surrounding,
+    compute: compute, flow: flow, flowDetail: flowDetail, starPalace: starPalace, surrounding: surrounding,
     applySihua: applySihua, triad: triad, mod: mod
   };
 });

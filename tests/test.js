@@ -89,6 +89,46 @@ for (const a of anchors) {
   eq('  回转换 ' + a[7], [s.year, s.month, s.day], [a[0], a[1], a[2]]);
 }
 
+console.log('\n── 流月/流日/流时（斗君法，对照《全书》卷二安斗君诀与星格全年斗君表）');
+{
+  /* 教学盘：农历三月辰时生、命宫在子 → 星格资料给出 2026 丙午年斗君在申，
+     正月申 财帛、二月酉 子女、三月戌 夫妻、…、五月子 命宫、十月巳 交友。 */
+  const c = Ziwei.compute({ calendar: 'lunar', year: 1990, month: 3, day: 12, hour: 8, gender: '女', isLeap: false });
+  eq('  教学盘命宫在子', c.meta.soulPalace, '子');
+  const expectPalace = ['申','酉','戌','亥','子','丑','寅','卯','辰','巳','午','未'];
+  const expectName = ['财帛','子女','夫妻','兄弟','命宫','父母','福德','田宅','官禄','仆役','迁移','疾厄'];
+  const expectGz = ['庚寅','辛卯','壬辰','癸巳','甲午','乙未','丙申','丁酉','戊戌','己亥','庚子','辛丑'];
+  for (let m = 1; m <= 12; m++) {
+    const d = Ziwei.flowDetail(c, { year: 2026, month: m, day: 1, shichen: 4 });
+    eq('  2026斗君', d.doujun, '申');
+    eq('  流月' + m + '命宫地支', d.monthly.palace.branch, expectPalace[m - 1]);
+    eq('  流月' + m + '本命宫名', d.monthly.palaceName, expectName[m - 1]);
+    eq('  流月' + m + '干支(五虎遁)', d.monthly.ganZhi, expectGz[m - 1]);
+  }
+  /* 流日：流月宫起初一顺行；流时：流日宫起子时顺行 */
+  const d5 = Ziwei.flowDetail(c, { year: 2026, month: 5, day: 1, shichen: 0 });
+  eq('  五月初一流日命宫＝流月命宫', d5.daily.palaceBranch, d5.monthly.palaceBranch);
+  const d5d15 = Ziwei.flowDetail(c, { year: 2026, month: 5, day: 15, shichen: 0 });
+  eq('  五月十五流日顺行14宫', d5d15.daily.palaceBranch, (d5.monthly.palaceBranch + 14) % 12);
+  eq('  子时流时命宫＝流日命宫', d5.hourly.palaceBranch, d5.daily.palaceBranch);
+  const d5h6 = Ziwei.flowDetail(c, { year: 2026, month: 5, day: 15, shichen: 6 });
+  eq('  午时流时顺行6宫', d5h6.hourly.palaceBranch, (d5d15.daily.palaceBranch + 6) % 12);
+  /* 五鼠遁：日干甲己→甲子、乙庚→丙子、丙辛→戊子、丁壬→庚子、戊癸→壬子 */
+  const WUSHU = { '甲':'甲','己':'甲','乙':'丙','庚':'丙','丙':'戊','辛':'戊','丁':'庚','壬':'庚','戊':'壬','癸':'壬' };
+  [1,5,9,13,17,21,25].forEach(day => {
+    const d = Ziwei.flowDetail(c, { year: 2026, month: 6, day: day, shichen: 0 });
+    eq('  五鼠遁 ' + day + '日子时干', d.hourly.stem, WUSHU[d.daily.stem]);
+  });
+  /* 四化完整性：每层四颗，标签禄权科忌 */
+  const dAll = Ziwei.flowDetail(c, { year: 2026, month: 10, day: 20, shichen: 5 });
+  ['monthly','daily','hourly'].forEach(k => {
+    eq('  ' + k + ' 四化数', dAll[k].sihua.length, 4);
+    eq('  ' + k + ' 四化标签', dAll[k].sihua.map(x => x.label).join(''), '禄权科忌');
+  });
+  /* 边界：缺参返回 null */
+  eq('  缺月参数', Ziwei.flowDetail(c, { year: 2026 }), null);
+}
+
 console.log('\n════════════════════════════════════════');
 console.log(`  通过 ${pass} 项，失败 ${fail} 项`);
 if (fail) {

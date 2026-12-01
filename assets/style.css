@@ -194,6 +194,13 @@ section.block + section.block::after{content:"";position:absolute;left:50%;top:-
 .chart-area{min-width:0}
 .chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .flow-ctrl,.tool-btns{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.flow-seg{margin-bottom:0;flex:0 0 auto}
+.flow-seg button{padding:7px 10px;font-size:11.5px;letter-spacing:.08em}
+.flow-inputs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.flow-year select{padding:7px 6px;border:1px solid var(--line2);border-radius:2px;
+  background:rgba(13,29,47,.85);color:var(--gold-lt);font-size:12px}
+.flow-year input[type=number]{width:56px}
+.flow-tag{font-size:11.5px}
 .mini{padding:7px 12px;border:1px solid var(--line);border-radius:2px;background:rgba(18,36,57,.8);
   color:var(--text2);font-size:11.5px;letter-spacing:.06em;cursor:pointer;transition:.2s;white-space:nowrap}
 .mini:hover{border-color:var(--gold);color:var(--gold-lt);background:rgba(201,169,107,.1)}
@@ -267,6 +274,12 @@ section.block + section.block::after{content:"";position:absolute;left:50%;top:-
 .mutagen[data-h="忌"]{background:rgba(192,90,72,.2);color:var(--ji);border:1px solid rgba(192,90,72,.55)}
 .mutagen[data-scope="flow"]{border-style:dashed}
 .mutagen[data-scope="decadal"]{border-style:dotted}
+.mutagen[data-scope="monthly"],.mutagen[data-scope="daily"],.mutagen[data-scope="hourly"]{border-style:solid;font-weight:700}
+.mutagen[data-scope="monthly"]{box-shadow:0 0 0 1px rgba(201,169,107,.35)}
+.mutagen[data-scope="daily"]{box-shadow:0 0 0 1px rgba(127,182,174,.35)}
+.mutagen[data-scope="hourly"]{box-shadow:0 0 0 1px rgba(192,90,72,.35)}
+.palace.is-active-flow{border-color:var(--gold-lt)!important;box-shadow:inset 0 0 18px rgba(201,169,107,.18),0 0 10px rgba(201,169,107,.22)}
+.flag-flow.flag-active{background:linear-gradient(135deg,#c9a96b,#a8864d);color:#0a1420;font-weight:700}
 
 /* 中宫 */
 .center-palace{grid-area:2/2/4/4;position:relative;display:flex;flex-direction:column;align-items:center;

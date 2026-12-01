@@ -17,8 +17,8 @@
 本项目把「排盘」这件事做完整、做可核查：
 
 - **14 颗主星**（紫微、天府两系）＋ **14 颗辅佐煞曜** ＋ **38 颗杂曜**
-- **十干四化**（生年 / 大限 / 流年三组）、**十二宫**、**命宫身宫**、**五行局**、**纳音**、**命主身主**
-- **大限**（十年一宫）、**小限**（一年一宫）、**流年**（含流年四化与流年命宫）
+- **十干四化**（生年 / 大限 / 流年 / 流月 / 流日 / 流时六组）、**十二宫**、**命宫身宫**、**五行局**、**纳音**、**命主身主**
+- **大限**（十年一宫）、**小限**（一年一宫）、**流年**；**流月**（斗君法）、**流日**、**流时**，各层独立命宫与四化
 - **长生 / 博士 / 将前 / 岁前**四组十二神
 - **三方四正**连线、星曜术语释义、四柱、夏历与公历互转
 
@@ -47,10 +47,10 @@ python -m http.server 8000
 | 公历 / 夏历输入 | 夏历支持闰月勾选；时刻自动判定十二时辰，可手动覆盖 |
 | 平太阳时修正 | 可选填出生地经度，按 120°E 标准经线每度 4 分钟折算（不含均时差） |
 | 经典方图 | 4×4 十二宫 + 中央中宫星轨；命宫 / 身宫 / 流年宫 / 大限宫分别标记 |
-| 四化徽标 | 禄 / 权 / 科 / 忌分色，实线＝生年、虚线＝流年、点线＝大限 |
+| 四化徽标 | 禄 / 权 / 科 / 忌分色；实线＝生年、虚线＝流年、点线＝大限，流月 / 流日 / 流时另加描边区分 |
 | 宫位详情 | 点击宫位看干支、星群、大限小限、四组十二神与三方四正连线 |
 | 星曜释义 | 点击星名看传统象意与安星口诀，只讲坐标与术语，不下断语 |
-| 流年叠盘 | 年份步进 / 回本命，显示流年干支、虚岁、流年四化与大限四化 |
+| 五层运限 | 本命 / 流年 / 流月 / 流日 / 流时一键切换；流年含虚岁与大限四化，流月用斗君法起正月，各层独立标出命宫与四化 |
 | 导出 | 完整命盘 JSON、Canvas 绘制的 PNG 图片、打印 / 存 PDF、分享链接 |
 | 无障碍 | 键盘可达、跳转链接、reduced-motion 降级、语义化标签、打印样式 |
 
@@ -67,7 +67,7 @@ ziwei-star-chart/
 │   └── favicon.svg
 ├── js/
 │   ├── lunar.js               夏历 / 干支 / 纳音 / 四柱（UMD，可单独 require）
-│   ├── ziwei.js               排盘引擎：安星、十二宫、四化、大限流年（UMD）
+│   ├── ziwei.js               排盘引擎：安星、十二宫、四化、大限流年、流月流日流时（UMD）
 │   └── stars-info.js          星曜与术语释义（科普口径）
 ├── tests/
 │   ├── fixtures.json          5 组基准盘快照（由 iztro 生成）
@@ -88,6 +88,15 @@ const chart = Ziwei.compute({
 });
 console.log(chart.meta.fiveElementsClass);  // 木三局
 console.log(chart.meta.soulPalace);         // 午
+
+// 流年 / 流月 / 流日 / 流时（斗君法）
+console.log(Ziwei.flow(chart, 2026).ganZhi);   // 丙午
+const detail = Ziwei.flowDetail(chart, {
+  year: 2026, month: 10, day: 20, shichen: 5
+});
+console.log(detail.doujun);                   // 该年正月落宫
+console.log(detail.monthly.ganZhi, detail.monthly.palaceName); // 流月干支与命宫
+console.log(detail.hourly.ganZhi, detail.hourly.palaceName);   // 流时干支与命宫
 ```
 
 ## 校验
@@ -106,7 +115,7 @@ node tests/test.js
 - 长生 / 博士 / 将前 / 岁前四组十二神
 - 夏历⇄公历转换与闰月锚点
 
-**结果：647 项严格断言全部通过，5 组基准盘十二宫星曜逐宫 100% 一致。**
+**结果：714 项严格断言全部通过，5 组基准盘十二宫星曜逐宫 100% 一致；流月命宫对照星格全年斗君表 12/12 一致。**
 
 > 本项目不依赖 iztro：它只用于离线生成基准快照，运行时零依赖。
 
@@ -156,7 +165,7 @@ It computes star placement by the classical rules and explains the terminology. 
 - 14 major stars, 14 auxiliary stars, 38 minor stars, ten-stem four transformations, twelve palaces, decade / annual cycles, four sets of twelve gods
 - Solar or Chinese-lunar input, leap months, true-solar-time longitude correction
 - Classic 4×4 square chart with an animated star-trail center, trine lines, star glossary, JSON / PNG / print / share export
-- Verified against five reference charts from [iztro](https://github.com/SylarLong/iztro): **647 assertions, zero differences**
+- Verified against five reference charts from [iztro](https://github.com/SylarLong/iztro): **714 assertions, zero differences**; monthly palaces match the classical Doujun table 12/12
 
 Open `index.html` directly, or run `python -m http.server`. No build step. Lunar data covers 1900–2100. Everything runs locally — nothing is uploaded or stored.
 

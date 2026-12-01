@@ -20,7 +20,8 @@
     { c: 'solar', y: 1984, m: 2, d: 2, time: '00:30', g: '女', label: '甲子 · 正月初一 · 子时 · 女' },
     { c: 'solar', y: 1976, m: 9, d: 9, time: '16:00', g: '男', label: '丙辰 · 八月十六 · 申时 · 男' }
   ];
-  const state = { cal: 'solar', gender: '男', chart: null, flowYear: null, selected: null, detail: null };
+  const state = { cal: 'solar', gender: '男', chart: null, flowLevel: 'chart',
+    flowYear: null, flowMonth: 1, flowDay: 1, flowHour: 2, selected: null, detail: null };
 
   /* ============================================================ 星轨动画 */
   /* 沿用官网 assets/app.js 的金线旋转星球，封装为可多实例 */
@@ -219,13 +220,32 @@
     }
   }
   function currentFlow() {
-    return state.flowYear ? Ziwei.flow(state.chart, state.flowYear) : null;
+    if (!state.chart || state.flowLevel === 'chart' || !state.flowYear) return null;
+    return {
+      year: Ziwei.flow(state.chart, state.flowYear),
+      detail: state.flowLevel === 'year' ? null : Ziwei.flowDetail(state.chart, {
+        year: state.flowYear, month: state.flowMonth, day: state.flowDay, shichen: state.flowHour
+      })
+    };
   }
+  /** 当前层级实际生效的运限（流年或流月/流日/流时） */
+  const LEVEL_KEY = { year: 'year', month: 'monthly', day: 'daily', hour: 'hourly' };
+  function activeLayer(flow) {
+    if (!flow || !flow.detail) return null;
+    return { year: flow.year, level: state.flowLevel, layer: flow.detail[LEVEL_KEY[state.flowLevel]], detail: flow.detail };
+  }
+  const SCOPE_CN = { origin: '生年', decadal: '大限', flow: '流年', monthly: '流月', daily: '流日', hourly: '流时' };
   function starMutagens(star, flow) {
     const out = (star.mutagens || []).slice();
     if (flow) {
-      flow.sihua.forEach(x => { if (x.star === star.name) out.push({ scope: 'flow', label: x.label }); });
-      flow.decadalSihua.forEach(x => { if (x.star === star.name) out.push({ scope: 'decadal', label: x.label }); });
+      flow.year.sihua.forEach(x => { if (x.star === star.name) out.push({ scope: 'flow', label: x.label }); });
+      flow.year.decadalSihua.forEach(x => { if (x.star === star.name) out.push({ scope: 'decadal', label: x.label }); });
+      if (flow.detail) {
+        ['monthly', 'daily', 'hourly'].forEach(k => {
+          const layer = flow.detail[k];
+          layer.sihua.forEach(x => { if (x.star === star.name) out.push({ scope: k, label: x.label }); });
+        });
+      }
     }
     return out;
   }
@@ -235,13 +255,18 @@
     return '<span class="star ' + cls + '" data-star="' + esc(star.name) + '">' + esc(star.name) + ms + '</span>';
   }
   function palaceHTML(p, chart, flow) {
+    const act = activeLayer(flow);
+    const levelName = { year: '流年', month: '流月', day: '流日', hour: '流时' }[state.flowLevel];
+    const isYearPalace = flow && flow.year.palace.index === p.index;
+    const isActive = act && act.layer && act.layer.palaceBranch === p.index;
     const cls = [
       'palace',
       p.isSoulPalace ? 'is-soul' : '',
       p.isBodyPalace ? 'is-body' : '',
       state.selected === p.index ? 'is-selected' : '',
-      flow && flow.palace && flow.palace.index === p.index ? 'is-flow' : '',
-      flow && flow.decadalPalace && flow.decadalPalace.index === p.index ? 'is-decadal' : ''
+      isYearPalace ? 'is-flow' : '',
+      flow && flow.year.decadalPalace && flow.year.decadalPalace.index === p.index ? 'is-decadal' : '',
+      isActive && state.flowLevel !== 'year' ? 'is-active-flow' : ''
     ].filter(Boolean).join(' ');
     const majors = p.majorStars.map(s => starHTML(s, 'star-major', flow)).join('');
     const minors = p.minorStars.map(s => starHTML(s, 'star-minor', flow)).join('');
@@ -249,7 +274,8 @@
     const flags = [
       p.isSoulPalace ? '<span class="flag-soul">命</span>' : '',
       p.isBodyPalace ? '<span class="flag-body">身</span>' : '',
-      flow && flow.palace && flow.palace.index === p.index ? '<span class="flag-flow">流年</span>' : ''
+      isYearPalace && state.flowLevel === 'year' ? '<span class="flag-flow">流年</span>' : '',
+      isActive && state.flowLevel !== 'year' ? '<span class="flag-flow flag-active">' + levelName + '</span>' : ''
     ].join('');
     return '<div class="' + cls + '" data-branch="' + p.branch + '" data-index="' + p.index + '" role="button" tabindex="0" ' +
       'aria-label="' + p.branch + '宫 · ' + p.name + '">' +
@@ -276,7 +302,7 @@
       '命宫在<b>' + esc(m.soulPalace) + '</b>　身宫在<b>' + esc(m.bodyPalace) + '</b><br/>' +
       '命主<b>' + esc(m.soul) + '</b>　身主<b>' + esc(m.body) + '</b><br/>' +
       '纳音<b>' + esc(m.naYin || '') + '</b>　' + esc(m.shichenName) + '<br/>' +
-      (flow ? '流年<b>' + esc(flow.ganZhi) + '</b>　虚岁<b>' + flow.age + '</b>' : '本命盘') +
+      (flow ? '流年<b>' + esc(flow.year.ganZhi) + '</b>　虚岁<b>' + flow.year.age + '</b>' : '本命盘') +
       '</div></div><div class="center-seal">木雁山人</div></div>';
   }
   function render() {
@@ -302,12 +328,17 @@
     });
     startAstro($('#center-astro'), { starCount: 60 });
 
-    /* 流年标记 */
-    $('#flow-tag').textContent = flow
-      ? flow.ganZhi + ' · 虚岁 ' + flow.age + ' · 流年命宫 ' + flow.palace.name + '（' + flow.branch + '）'
-      : '本命盘';
-    $('#flow-reset').classList.toggle('on', !flow);
-    $$('.mini.wide').forEach(() => {});
+    /* 运限标记 */
+    const act = activeLayer(flow);
+    let tag = '本命盘';
+    if (flow) {
+      tag = flow.year.ganZhi + ' · 虚岁 ' + flow.year.age + ' · 流年命宫 ' + flow.year.palace.name;
+      if (act && act.layer) {
+        const lv = { month: '流月', day: '流日', hour: '流时' }[state.flowLevel];
+        tag += ' ｜ ' + lv + ' ' + act.layer.ganZhi + ' · 命宫 ' + act.layer.palaceName;
+      }
+    }
+    $('#flow-tag').textContent = tag;
     drawTrine();
     if (state.detail) renderDetail();
     renderGlossaryOnce();
@@ -367,7 +398,7 @@
         '<p class="detail-sub">落于 ' + esc(p.stem + p.branch) + ' · ' + esc(p.name) + (p.alias ? '（' + esc(p.alias) + '）' : '') + '</p></div>' +
         '<div class="detail-sec"><h4>传统释义</h4><p>' + esc(info.text) + '</p></div>' +
         '<div class="detail-sec"><h4>四化标记</h4><p>' +
-        (ms.length ? ms.map(m => '化' + m.label + '（' + ({ origin: '生年', decadal: '大限', flow: '流年' }[m.scope] || '生年') + '）').join('、') : '本盘未见四化引动') +
+        (ms.length ? ms.map(m => '化' + m.label + '（' + (SCOPE_CN[m.scope] || '生年') + '）').join('、') : '本盘未见四化引动') +
         '</p></div>' +
         '<div class="detail-sec"><h4>读法提醒</h4><p>星情看宫位性质，倾向而非判词；须合三方四正与同宫星群同看。</p></div>' +
         '<button class="detail-back" id="detail-back">← 返回宫位</button>';
@@ -391,7 +422,7 @@
       '<div class="detail-head"><p class="detail-kicker">PALACE · ' + esc(p.stem + p.branch) + '</p>' +
       '<h3 class="detail-title">' + esc(p.name) + '</h3>' +
       '<p class="detail-sub">' + (p.isSoulPalace ? '命宫 · 全盘坐标原点' : p.isBodyPalace ? '身宫所落' : '十二宫之一') +
-      (flow && flow.palace && flow.palace.index === p.index ? ' · 本年流年命宫' : '') + '</p></div>' +
+      (flow && activeLayer(flow) && activeLayer(flow).layer.palaceBranch === p.index ? ' · 当前运限命宫' : '') + '</p></div>' +
       '<div class="detail-sec"><h4>宫位释义</h4><p>' + esc(info.text) + '</p></div>' +
       '<div class="detail-sec"><h4>主星</h4>' + chips(p.majorStars, 'major') + '</div>' +
       '<div class="detail-sec"><h4>辅佐煞曜</h4>' + chips(p.minorStars, '') + '</div>' +
@@ -403,17 +434,71 @@
     $$('.detail-chip', body).forEach(el => el.addEventListener('click', () => showStar(el.dataset.star, p.index)));
   }
 
-  /* ============================================================ 流年 */
-  function initFlow() {
-    $('#flow-year').value = new Date().getFullYear();
-    $('#flow-prev').addEventListener('click', () => setFlow(+$('#flow-year').value - 1));
-    $('#flow-next').addEventListener('click', () => setFlow(+$('#flow-year').value + 1));
-    $('#flow-year').addEventListener('change', () => setFlow(+$('#flow-year').value));
-    $('#flow-reset').addEventListener('click', () => { state.flowYear = null; render(); });
+  /* ============================================================ 运限（本命/流年/流月/流日/流时） */
+  const SHICHEN_CN = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  function syncFlowUI() {
+    const lv = state.flowLevel, on = lv !== 'chart';
+    $('#flow-inputs').hidden = !on;
+    $('#flow-month-wrap').hidden = !(lv === 'month' || lv === 'day' || lv === 'hour');
+    $('#flow-day-wrap').hidden = !(lv === 'day' || lv === 'hour');
+    $('#flow-hour-wrap').hidden = lv !== 'hour';
+    $$('#flow-level button').forEach(b => b.classList.toggle('on', b.dataset.level === lv));
+    $('#flow-year').value = state.flowYear || new Date().getFullYear();
+    $('#flow-month').value = state.flowMonth;
+    $('#flow-day').value = state.flowDay;
+    $('#flow-hour').value = state.flowHour;
+    $('#flow-prev').setAttribute('aria-label', '上' + ({ year: '年', month: '月', day: '日', hour: '时辰' }[lv] || '一'));
+    $('#flow-next').setAttribute('aria-label', '下' + ({ year: '年', month: '月', day: '日', hour: '时辰' }[lv] || '一'));
   }
-  function setFlow(y) {
-    y = Math.max(1900, Math.min(2100, y || new Date().getFullYear()));
-    $('#flow-year').value = y; state.flowYear = y; render();
+  function setLevel(lv) {
+    state.flowLevel = lv;
+    if (lv !== 'chart' && !state.flowYear) state.flowYear = new Date().getFullYear();
+    syncFlowUI(); render();
+  }
+  function stepFlow(dir) {
+    const lv = state.flowLevel;
+    if (lv === 'month') {
+      state.flowMonth += dir;
+      if (state.flowMonth > 12) { state.flowMonth = 1; state.flowYear++; }
+      if (state.flowMonth < 1) { state.flowMonth = 12; state.flowYear--; }
+    } else if (lv === 'day') {
+      state.flowDay += dir;
+      const dim = state.flowMonth === 2 ? 29 : ([4,6,9,11].indexOf(state.flowMonth) >= 0 ? 30 : 31);
+      if (state.flowDay > dim) { state.flowDay = 1; stepMonth(dir); }
+      if (state.flowDay < 1) { state.flowDay = dim; stepMonth(-dir); }
+    } else if (lv === 'hour') {
+      state.flowHour = (state.flowHour + dir + 12) % 12;
+      if (dir > 0 && state.flowHour === 0) stepDay(1);
+      if (dir < 0 && state.flowHour === 11) stepDay(-1);
+    } else {
+      state.flowYear = Math.max(1900, Math.min(2100, (state.flowYear || new Date().getFullYear()) + dir));
+    }
+    syncFlowUI(); render();
+  }
+  function stepMonth(d) {
+    state.flowMonth += d;
+    if (state.flowMonth > 12) { state.flowMonth = 1; state.flowYear++; }
+    if (state.flowMonth < 1) { state.flowMonth = 12; state.flowYear--; }
+  }
+  function stepDay(d) {
+    state.flowDay += d;
+    const dim = state.flowMonth === 2 ? 29 : ([4,6,9,11].indexOf(state.flowMonth) >= 0 ? 30 : 31);
+    if (state.flowDay > dim) { state.flowDay = 1; stepMonth(d); }
+    if (state.flowDay < 1) { state.flowDay = dim; stepMonth(d); }
+  }
+  function initFlow() {
+    SHICHEN_CN.forEach((n, i) => {
+      const opt = document.createElement('option'); opt.value = i; opt.textContent = n + '时'; $('#flow-hour').appendChild(opt);
+    });
+    state.flowYear = new Date().getFullYear();
+    $$('#flow-level button').forEach(b => b.addEventListener('click', () => setLevel(b.dataset.level)));
+    $('#flow-prev').addEventListener('click', () => stepFlow(-1));
+    $('#flow-next').addEventListener('click', () => stepFlow(1));
+    $('#flow-year').addEventListener('change', () => { state.flowYear = Math.max(1900, Math.min(2100, +$('#flow-year').value || 2026)); render(); });
+    $('#flow-month').addEventListener('change', () => { state.flowMonth = Math.max(1, Math.min(12, +$('#flow-month').value || 1)); render(); });
+    $('#flow-day').addEventListener('change', () => { state.flowDay = Math.max(1, Math.min(30, +$('#flow-day').value || 1)); render(); });
+    $('#flow-hour').addEventListener('change', () => { state.flowHour = +$('#flow-hour').value || 0; render(); });
+    syncFlowUI();
   }
 
   /* ============================================================ 导出 */
@@ -437,8 +522,17 @@
         note: '仅供传统术数文化研究与教学使用；不含吉凶断言或预测。',
         generatedAt: new Date().toISOString(),
         input: c.meta.input, meta: c.meta, palaces: c.palaces,
-        flow: f ? { year: f.year, ganZhi: f.ganZhi, age: f.age, palace: f.palaceName,
-          sihua: f.sihua, decadal: f.decadal, decadalSihua: f.decadalSihua } : null
+        flow: f ? {
+          level: state.flowLevel,
+          year: { ganZhi: f.year.ganZhi, age: f.year.age, palace: f.year.palaceName,
+            sihua: f.year.sihua, decadal: f.year.decadal, decadalSihua: f.year.decadalSihua },
+          detail: f.detail ? {
+            doujun: f.detail.doujun,
+            monthly: { ganZhi: f.detail.monthly.ganZhi, palace: f.detail.monthly.palaceName, sihua: f.detail.monthly.sihua },
+            daily: { ganZhi: f.detail.daily.ganZhi, palace: f.detail.daily.palaceName, sihua: f.detail.daily.sihua },
+            hourly: { ganZhi: f.detail.hourly.ganZhi, palace: f.detail.hourly.palaceName, sihua: f.detail.hourly.sihua }
+          } : null
+        } : null
       };
       download('ziwei-chart-' + c.meta.yearGanZhi + '.json', JSON.stringify(data, null, 2), 'application/json;charset=utf-8');
       toast('已导出完整命盘 JSON');
@@ -457,7 +551,12 @@
       if (i.isLeap) q.set('l', '1');
       if (i.longitude != null) q.set('lon', i.longitude);
       if ($('#in-shichen').value !== '') q.set('s', $('#in-shichen').value);
-      if (state.flowYear) q.set('f', state.flowYear);
+      if (state.flowLevel !== 'chart' && state.flowYear) {
+        q.set('lv', state.flowLevel); q.set('f', state.flowYear);
+        if (state.flowLevel !== 'year') q.set('fm', state.flowMonth);
+        if (state.flowLevel === 'day' || state.flowLevel === 'hour') q.set('fd', state.flowDay);
+        if (state.flowLevel === 'hour') q.set('fh', state.flowHour);
+      }
       const url = location.origin + location.pathname + '?' + q.toString();
       const done = () => toast('分享链接已复制');
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => prompt('复制链接：', url));
@@ -521,7 +620,13 @@
     x.fillStyle = '#8ea3b6'; x.font = '13px ' + serif;
     x.fillText('命宫在' + m.soulPalace + '　身宫在' + m.bodyPalace, cx0 + cw / 2, cy0 + 220);
     x.fillText('命主' + m.soul + '　身主' + m.body + '　' + (m.naYin || ''), cx0 + cw / 2, cy0 + 246);
-    x.fillText(flow ? '流年 ' + flow.ganZhi + ' · 虚岁 ' + flow.age : '本命盘', cx0 + cw / 2, cy0 + 272);
+    const actPNG = activeLayer(flow);
+    let pngFlow = '本命盘';
+    if (flow) {
+      pngFlow = '流年 ' + flow.year.ganZhi + ' · 虚岁 ' + flow.year.age;
+      if (actPNG && actPNG.layer) pngFlow += '\n' + actPNG.layer.label + ' ' + actPNG.layer.ganZhi + ' · 命宫 ' + actPNG.layer.palaceName;
+    }
+    pngFlow.split('\n').forEach((line, i) => x.fillText(line, cx0 + cw / 2, cy0 + 272 + i * 18));
     x.fillStyle = '#a8402f'; x.font = '14px ' + serif; x.fillText('木雁山人', cx0 + cw / 2, cy0 + ch - 34);
     x.textAlign = 'left';
     return cv.toDataURL('image/png');
@@ -584,7 +689,14 @@
     setGender(q.get('g') === '女' ? '女' : '男');
     if (q.has('lon')) $('#in-long').value = q.get('lon');
     if (q.has('s')) $('#in-shichen').value = q.get('s');
-    if (q.has('f')) { $('#flow-year').value = q.get('f'); state.flowYear = +q.get('f'); }
+    if (q.has('f')) { $('#flow-year').value = q.get('f'); state.flowYear = +q.get('f'); state.flowLevel = 'year'; }
+    if (['chart','year','month','day','hour'].indexOf(q.get('lv')) >= 0) state.flowLevel = q.get('lv');
+    if (state.flowLevel !== 'chart') {
+      if (q.has('fm')) state.flowMonth = Math.max(1, Math.min(12, +q.get('fm') || 1));
+      if (q.has('fd')) state.flowDay = Math.max(1, Math.min(30, +q.get('fd') || 1));
+      if (q.has('fh')) state.flowHour = Math.max(0, Math.min(11, +q.get('fh') || 0));
+      syncFlowUI();
+    }
     updateShichen();
     return true;
   }
