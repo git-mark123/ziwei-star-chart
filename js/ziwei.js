@@ -505,6 +505,30 @@
     };
   }
 
+  /**
+   * 全盘飞化表：十二宫各起本宫天干，列出四化星与其落宫。
+   * 盘面飞化线、宫格自化标、导出图片共用这一份数据。
+   * @param {Object} chart compute() 返回值
+   */
+  function flightMap(chart) {
+    return chart.palaces.map(function (p) {
+      var items = (SIHUA[p.stem] || []).map(function (name, i) {
+        var t = starPalace(chart, name);
+        return {
+          label: SIHUA_LABEL[i], star: name,
+          target: t ? t.index : null, targetName: t ? t.name : null,
+          targetBranch: t ? t.branch : null,
+          self: !!t && t.index === p.index
+        };
+      });
+      return {
+        index: p.index, stem: p.stem, name: p.name, branch: p.branch,
+        items: items, selfItems: items.filter(function (x) { return x.self; }),
+        selfLabels: items.filter(function (x) { return x.self; }).map(function (x) { return x.label; })
+      };
+    });
+  }
+
   /** 三方四正：本宫 + 对宫 + 财帛位（三合）+ 官禄位（三合） */
   function surrounding(chart, branch) {
     return [branch, mod(branch + 6, 12), mod(branch + 4, 12), mod(branch + 8, 12)];
@@ -514,7 +538,8 @@
     PALACE_NAMES: PALACE_NAMES, MAJOR_STARS: MAJOR_STARS, MINOR: MINOR,
     SIHUA: SIHUA, SIHUA_LABEL: SIHUA_LABEL,
     CHANGSHENG12: CHANGSHENG12, BOSHI12: BOSHI12, JIANGQIAN12: JIANGQIAN12, SUIQIAN12: SUIQIAN12,
-    compute: compute, flow: flow, flowDetail: flowDetail, starPalace: starPalace, palaceSihua: palaceSihua, surrounding: surrounding,
+    compute: compute, flow: flow, flowDetail: flowDetail, starPalace: starPalace, palaceSihua: palaceSihua,
+    flightMap: flightMap, surrounding: surrounding,
     applySihua: applySihua, triad: triad, mod: mod
   };
 });

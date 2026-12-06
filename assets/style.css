@@ -12,12 +12,13 @@
   --line:rgba(201,169,107,.22); --line2:rgba(190,210,230,.10);
   --gold:#c9a96b; --gold-lt:#e6cd96; --gold-dim:#8b754c;
   --text:#eaf1f5; --text2:#c6d4de; --muted:#8ea3b6; --seal:#a8402f;
-  --lu:#e6cd96; --quan:#d9a25f; --ke:#7fb6ae; --ji:#c05a48;
+  /* 四化一套色：星曜徽标、宫干自化、飞化线共用，禄绿 / 权朱 / 科蓝 / 忌墨 */
+  --lu:#7fc79b; --quan:#e0916a; --ke:#8fb8e6; --ji:#dfe3e4;
   --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   /* 主题色板：星轨云海（经典） */
   --gold-rgb:201,169,107; --goldlt-rgb:230,205,150;
-  --quan-rgb:217,162,95; --ke-rgb:127,182,174; --ji-rgb:192,90,72;
+  --lu-rgb:127,199,155; --quan-rgb:224,145,106; --ke-rgb:143,184,230; --ji-rgb:223,227,228;
   --panel-a-rgb:23,44,69; --panel-b-rgb:11,25,41;
   --field-rgb:13,29,47; --chart-a-rgb:18,36,57; --night-rgb:8,18,30;
   --on-gold:#0a1420; --text-alt:#adc0cf;
@@ -41,9 +42,9 @@ html[data-theme="light"]{
   --line:rgba(184,148,80,.24); --line2:rgba(184,148,80,.11);
   --gold:#b89450; --gold-lt:#9c7a38; --gold-dim:#ceb47a;
   --text:#2a2a26; --text2:#55534b; --muted:#8a8578; --seal:#b04a32;
-  --lu:#b89450; --quan:#c08b3c; --ke:#4c8c82; --ji:#b04a32;
+  --lu:#2f7d4f; --quan:#b4502c; --ke:#2f6493; --ji:#3a3a34;
   --gold-rgb:184,148,80; --goldlt-rgb:156,122,56;
-  --quan-rgb:192,139,60; --ke-rgb:76,140,130; --ji-rgb:176,74,50;
+  --lu-rgb:47,125,79; --quan-rgb:180,80,44; --ke-rgb:47,100,147; --ji-rgb:58,58,52;
   --panel-a-rgb:255,255,255; --panel-b-rgb:251,250,247;
   --field-rgb:255,255,255; --chart-a-rgb:255,255,255; --chart-b-rgb:250,249,246;
   --night-rgb:250,249,246; --on-gold:#2a2118; --text-alt:#55534b;
@@ -233,6 +234,18 @@ section.block + section.block::after{content:"";position:absolute;left:50%;top:-
 .seg button + button{border-left:1px solid var(--line)}
 .seg button:hover{background:rgba(var(--gold-rgb),.08);color:var(--gold-lt)}
 .seg button.on{background:linear-gradient(135deg,var(--seg-a),var(--seg-b));color:var(--on-gold);font-weight:600}
+
+/* 飞化图层开关：跟在运限控件后面，做成紧凑分段 */
+.flight-ctrl{display:flex;align-items:center;gap:7px}
+.flight-label{font-size:11px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.flight-seg{margin-bottom:0;border-color:var(--line2)}
+.flight-seg button{flex:none;padding:6px 9px;font-size:11px;letter-spacing:.06em;min-width:32px}
+.flight-seg button[data-mode="禄"]{color:var(--lu)}
+.flight-seg button[data-mode="权"]{color:var(--quan)}
+.flight-seg button[data-mode="科"]{color:var(--ke)}
+.flight-seg button[data-mode="忌"]{color:var(--ji)}
+.flight-seg button[data-mode="禄"].on,.flight-seg button[data-mode="权"].on,
+.flight-seg button[data-mode="科"].on,.flight-seg button[data-mode="忌"].on{color:var(--on-gold)}
 .field-row{display:grid;grid-template-columns:1.25fr .8fr .8fr;gap:8px;margin-bottom:14px}
 .field{display:block;margin-bottom:14px}
 .field > span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.1em;margin-bottom:6px}
@@ -324,7 +337,16 @@ section.block + section.block::after{content:"";position:absolute;left:50%;top:-
 .palace[data-branch="子"]{grid-area:4/3}.palace[data-branch="亥"]{grid-area:4/4}
 .palace-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px;margin-bottom:4px}
 .palace-name{font-family:var(--serif);font-size:clamp(10px,1.05vw,13px);color:var(--gold-lt);letter-spacing:.08em;white-space:nowrap}
-.palace-gz{font-size:clamp(8px,.72vw,10px);color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.palace-gz{font-size:clamp(8px,.72vw,10px);color:var(--muted);letter-spacing:.04em;white-space:nowrap;
+  display:inline-flex;align-items:center;overflow:hidden}
+/* 自化：紧贴宫干，四色与飞化线一致 */
+.palace-self{display:inline-flex;align-items:center;gap:2px;margin-left:3px}
+.palace-self i{font-style:normal;font-size:.94em;line-height:1.35;padding:0 2px;border-radius:1px;
+  border:1px solid currentColor;white-space:nowrap}
+.palace-self i[data-h="禄"]{color:var(--lu)}
+.palace-self i[data-h="权"]{color:var(--quan)}
+.palace-self i[data-h="科"]{color:var(--ke)}
+.palace-self i[data-h="忌"]{color:var(--ji)}
 .palace-flags{position:absolute;right:5px;bottom:3px;display:flex;gap:3px;font-size:8px}
 .palace-flags span{padding:0 3px;border-radius:1px;line-height:1.5}
 .flag-soul{background:var(--gold);color:var(--on-gold)}.flag-body{background:var(--seal);color:#fff}
@@ -343,7 +365,7 @@ section.block + section.block::after{content:"";position:absolute;left:50%;top:-
 .palace-foot .dec{color:var(--gold-lt)}
 .mutagen{display:inline-block;margin-left:2px;padding:0 3px;border-radius:1px;font-family:var(--sans);
   font-size:.66em;font-weight:600;vertical-align:2px;line-height:1.5}
-.mutagen[data-h="禄"]{background:rgba(var(--goldlt-rgb),.2);color:var(--lu);border:1px solid rgba(var(--goldlt-rgb),.5)}
+.mutagen[data-h="禄"]{background:rgba(var(--lu-rgb),.16);color:var(--lu);border:1px solid rgba(var(--lu-rgb),.5)}
 .mutagen[data-h="权"]{background:rgba(var(--quan-rgb),.18);color:var(--quan);border:1px solid rgba(var(--quan-rgb),.5)}
 .mutagen[data-h="科"]{background:rgba(var(--ke-rgb),.16);color:var(--ke);border:1px solid rgba(var(--ke-rgb),.45)}
 .mutagen[data-h="忌"]{background:rgba(var(--ji-rgb),.2);color:var(--ji);border:1px solid rgba(var(--ji-rgb),.55)}
@@ -383,6 +405,8 @@ section.block + section.block::after{content:"";position:absolute;left:50%;top:-
 .lg{display:inline-block;width:9px;height:9px;border-radius:1px}
 .lg-zhu{background:var(--gold-lt)}.lg-fu{background:var(--text2)}.lg-za{background:var(--muted)}
 .lg-lu{background:var(--lu)}.lg-quan{background:var(--quan)}.lg-ke{background:var(--ke)}.lg-ji{background:var(--ji)}
+.lg-self{background:transparent;border:1px dashed var(--muted)}
+.legend-note{color:var(--muted);opacity:.75}
 .chart-tip{font-size:12px;color:var(--muted);margin:8px 0 0}
 
 /* ---------------------------------------------------------- 详情面板 */
@@ -505,10 +529,12 @@ footer a{color:var(--muted)}footer a:hover{color:var(--gold-lt)}
   .star-minor{font-size:8px}
   .star-adj{font-size:7px}
   .palace-foot{font-size:6.5px}
-  .center-title{font-size:11px}
-  .center-ju{font-size:12px}
-  .center-pillars{font-size:9px}
-  .center-meta{font-size:8px}
+  .center-title{font-size:11px;letter-spacing:.18em;margin-bottom:2px}
+  .center-ju{font-size:12px;padding:2px 10px}
+  .center-pillars{font-size:9px;line-height:1.6;margin-top:4px}
+  .center-meta{font-size:8px;line-height:1.6;margin-top:3px}
+  .center-palace{padding:8px}
+  .center-seal{font-size:9px;padding:4px 3px;right:8px;bottom:6px}
   .chart-toolbar{flex-direction:column;align-items:stretch}
   .tool-btns{justify-content:flex-start}
   .grid,.glossary{grid-template-columns:1fr}

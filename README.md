@@ -20,7 +20,7 @@
 - **十干四化**（生年 / 大限 / 流年 / 流月 / 流日 / 流时六组）、**十二宫**、**命宫身宫**、**五行局**、**纳音**、**命主身主**
 - **大限**（十年一宫）、**小限**（一年一宫）、**流年**；**流月**（斗君法）、**流日**、**流时**，各层独立命宫与四化
 - **长生 / 博士 / 将前 / 岁前**四组十二神
-- **三方四正**连线、星曜术语释义、四柱、夏历与公历互转
+- **三方四正**连线、**宫干飞化**（禄权科忌四色飞线＋落宫箭头）、**自化**标记、星曜术语释义、四柱、夏历与公历互转
 
 界面提供两种风格，顶栏一键切换，选择记在本机：
 
@@ -52,7 +52,9 @@ python -m http.server 8000
 | 公历 / 夏历输入 | 夏历支持闰月勾选；时刻自动判定十二时辰，可手动覆盖 |
 | 平太阳时修正 | 可选填出生地经度，按 120°E 标准经线每度 4 分钟折算（不含均时差） |
 | 经典方图 | 4×4 十二宫 + 中央中宫星轨；命宫 / 身宫 / 流年宫 / 大限宫分别标记 |
-| 四化徽标 | 禄 / 权 / 科 / 忌分色；实线＝生年、虚线＝流年、点线＝大限，流月 / 流日 / 流时另加描边区分 |
+| 四化徽标 | 禄绿 / 权朱 / 科蓝 / 忌墨，与飞化线同一套色；实线＝生年、虚线＝流年、点线＝大限，流月 / 流日 / 流时另加描边区分 |
+| 飞化图层 | 工具栏「飞化」：关 / 全 / 禄 / 权 / 科 / 忌。关＝选中宫时显示它飞出的四条与飞入的线；单选某化＝全盘只看该化的十二条飞线，用来读忌网、禄网 |
+| 自化标记 | 本宫宫干化出的星若落回本宫，在宫干旁标「自禄 / 自权 / 自科 / 自忌」，不需开图层也常显 |
 | 宫位详情 | 点击宫位看干支、星群、大限小限、四组十二神与三方四正连线；含**宫干飞化**（本宫天干起禄权科忌，标出四化星飞入之宫，落回本宫记自化），点飞化行可跳到目标宫 |
 | 星曜释义 | 点击星名看传统象意与安星口诀，只讲坐标与术语，不下断语 |
 | 五层运限 | 本命 / 流年 / 流月 / 流日 / 流时一键切换；流年含虚岁与大限四化，流月用斗君法起正月，各层独立标出命宫与四化 |
@@ -120,7 +122,7 @@ node tests/test.js
 - 长生 / 博士 / 将前 / 岁前四组十二神
 - 夏历⇄公历转换与闰月锚点
 
-**结果：3,478 项严格断言全部通过，11 组基准盘（覆盖生年支四组三合）十二宫星曜逐宫 100% 一致；天马另设显式断言，只落四马地；宫干飞化逐宫校验四化星落宫与自化标记；流月命宫对照星格全年斗君表 12/12 一致。**
+**结果：3,600 项严格断言全部通过，11 组基准盘（覆盖生年支四组三合）十二宫星曜逐宫 100% 一致；天马另设显式断言，只落四马地；宫干飞化逐宫校验四化星落宫与自化标记；流月命宫对照星格全年斗君表 12/12 一致。**
 
 > 本项目不依赖 iztro：它只用于离线生成基准快照，运行时零依赖。
 
@@ -173,7 +175,7 @@ It computes star placement by the classical rules and explains the terminology. 
 - 14 major stars, 14 auxiliary stars, 38 minor stars, ten-stem four transformations, twelve palaces, decade / annual cycles, four sets of twelve gods
 - Solar or Chinese-lunar input, leap months, true-solar-time longitude correction
 - Classic 4×4 square chart with an animated star-trail center, trine lines, star glossary, JSON / PNG / print / share export
-- Verified against eleven reference charts from [iztro](https://github.com/SylarLong/iztro), covering all four year-branch triads: **3,478 assertions, zero differences**; Tianma is separately asserted to fall only in the four horse palaces (Yin/Shen/Si/Hai); palace-stem fly-transformations are checked per palace (target palace and self-transformation); monthly palaces match the classical Doujun table 12/12
+- Verified against eleven reference charts from [iztro](https://github.com/SylarLong/iztro), covering all four year-branch triads: **3,600 assertions, zero differences**; Tianma is separately asserted to fall only in the four horse palaces (Yin/Shen/Si/Hai); palace-stem fly-transformations are checked per palace (target palace and self-transformation); monthly palaces match the classical Doujun table 12/12
 
 Open `index.html` directly, or run `python -m http.server`. No build step. Lunar data covers 1900–2100. Everything runs locally — nothing is uploaded or stored.
 

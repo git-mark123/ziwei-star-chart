@@ -94,6 +94,44 @@ for (const f of fixtures) {
   console.log(`  杂曜覆盖：${adjHit}/${adjWant}（${rate}%）`);
 }
 
+/* 全盘飞化表：盘面飞化线与宫格自化标共用这一份数据 */
+console.log('\n── 全盘飞化表（盘面飞化线 / 自化标）');
+{
+  const f0 = fixtures[0];
+  const c0 = Ziwei.compute({
+    calendar: 'solar', year: f0.solar.year, month: f0.solar.month, day: f0.solar.day,
+    shichen: f0.shichen, gender: f0.gender
+  });
+  const fm = Ziwei.flightMap(c0);
+  eq('  飞化表十二宫', fm.length, 12);
+  eq('  每宫四项', fm.every(p => p.items.length === 4), true);
+  eq('  每宫化序', fm.map(p => p.items.map(i => i.label).join('')).join('|'),
+    new Array(12).fill('禄权科忌').join('|'));
+  eq('  飞化星＝宫干四化', fm.every(p => p.items.map(i => i.star).join('') === Ziwei.SIHUA[p.stem].join('')), true);
+  eq('  自化总数', fm.reduce((n, p) => n + p.selfItems.length, 0), 6);
+  fm.forEach(p => {
+    const own = [].concat(c0.palaces[p.index].majorStars, c0.palaces[p.index].minorStars,
+      c0.palaces[p.index].adjectiveStars).map(s => s.name);
+    eq('  [' + p.stem + p.branch + '] 自化子集', p.selfItems.every(x => own.indexOf(x.star) >= 0), true);
+    eq('  [' + p.stem + p.branch + '] 自化标签', p.selfLabels.join(''),
+      p.items.filter(x => x.self).map(x => x.label).join(''));
+    p.items.forEach(it => {
+      eq('  [' + p.stem + p.branch + '] ' + it.label + '自化与落宫一致',
+        it.self ? it.target === p.index : it.target !== p.index, true);
+      if (!it.self) eq('  [' + p.stem + p.branch + '] ' + it.star + '落宫地支', it.targetBranch, c0.palaces[it.target].branch);
+    });
+  });
+  /* 三处手工核对：壬干紫微权、丙干廉贞忌、戊干贪狼禄均落本宫 */
+  const selfStar = (branch, label) => {
+    const p = fm.find(x => x.branch === branch);
+    const it = p ? p.selfItems.find(x => x.label === label) : null;
+    return it ? it.star : null;
+  };
+  eq('  壬午命宫自权', selfStar('午', '权'), '紫微');
+  eq('  丙戌官禄自忌', selfStar('戌', '忌'), '廉贞');
+  eq('  戊子迁移自禄', selfStar('子', '禄'), '贪狼');
+}
+
 /* 农历转换自检：几个已知锚点 */
 console.log('\n── 夏历转换锚点');
 const anchors = [
