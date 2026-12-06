@@ -120,7 +120,7 @@ node tests/test.js
 - 长生 / 博士 / 将前 / 岁前四组十二神
 - 夏历⇄公历转换与闰月锚点
 
-**结果：714 项严格断言全部通过，5 组基准盘十二宫星曜逐宫 100% 一致；流月命宫对照星格全年斗君表 12/12 一致。**
+**结果：1,498 项严格断言全部通过，11 组基准盘（覆盖生年支四组三合）十二宫星曜逐宫 100% 一致；天马另设显式断言，只落四马地；流月命宫对照星格全年斗君表 12/12 一致。**
 
 > 本项目不依赖 iztro：它只用于离线生成基准快照，运行时零依赖。
 
@@ -173,7 +173,7 @@ It computes star placement by the classical rules and explains the terminology. 
 - 14 major stars, 14 auxiliary stars, 38 minor stars, ten-stem four transformations, twelve palaces, decade / annual cycles, four sets of twelve gods
 - Solar or Chinese-lunar input, leap months, true-solar-time longitude correction
 - Classic 4×4 square chart with an animated star-trail center, trine lines, star glossary, JSON / PNG / print / share export
-- Verified against five reference charts from [iztro](https://github.com/SylarLong/iztro): **714 assertions, zero differences**; monthly palaces match the classical Doujun table 12/12
+- Verified against eleven reference charts from [iztro](https://github.com/SylarLong/iztro), covering all four year-branch triads: **1,498 assertions, zero differences**; Tianma is separately asserted to fall only in the four horse palaces (Yin/Shen/Si/Hai); monthly palaces match the classical Doujun table 12/12
 
 Open `index.html` directly, or run `python -m http.server`. No build step. Lunar data covers 1900–2100. Everything runs locally — nothing is uploaded or stored.
 

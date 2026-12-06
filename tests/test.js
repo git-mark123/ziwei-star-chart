@@ -46,6 +46,16 @@ for (const f of fixtures) {
   eq('  生肖', m.zodiac, f.meta.zodiac);
   eq('  四柱', [m.fourPillars.year, m.fourPillars.month, m.fourPillars.day, m.fourPillars.hour].join(' '), f.meta.chineseDate);
 
+  /* 天马：只落四马地（寅申巳亥），按生年支三合定位 */
+  const maPalace = c.palaces.find(p => p.minorStars.some(s => s.name === '天马'));
+  const yearBranch = m.fourPillars.year[1];
+  const MA_BY_YEAR = {
+    '寅': '申', '午': '申', '戌': '申', '申': '寅', '子': '寅', '辰': '寅',
+    '巳': '亥', '酉': '亥', '丑': '亥', '亥': '巳', '卯': '巳', '未': '巳'
+  };
+  eq('  天马宫', maPalace ? maPalace.branch : null, MA_BY_YEAR[yearBranch]);
+  eq('  天马在四马地', !!maPalace && ['寅', '申', '巳', '亥'].includes(maPalace.branch), true);
+
   /* 逐宫 */
   let adjHit = 0, adjWant = 0;
   for (const want of f.palaces) {
