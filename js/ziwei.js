@@ -4,7 +4,7 @@
  * 零依赖，UMD：浏览器 <script> 与 Node.js require 均可。
  * 依赖 Lunar（js/lunar.js）。
  *
- * 署名：木雁山人 · 紫微斗数与风水笔记
+ * 署名：木雁山人
  * Copyright (c) 2026 木雁山人   SPDX-License-Identifier: MIT
  *
  * 口径说明（详见 docs/ALGORITHM.md）：

@@ -345,4 +345,4 @@ JDN = d + ⌊(153·mm+2)/5⌋ + 365·yy + ⌊yy/4⌋ − ⌊yy/100⌋ + ⌊yy/40
 - 文墨天机 / 星格排盘工具的运限分层口径（本命→大限→流年→流月→流日→流时）
 - 公开万年历 `lunarInfo` 编码表（1900–2100）
 - [iztro](https://github.com/SylarLong/iztro) — 开源紫微斗数排盘库，用于基准盘交叉校验
-- 视觉主题：[木雁山人 · 紫微斗数与风水笔记](https://muyanshanren.pages.dev/)
+- 视觉主题：[木雁山人主站](https://muyanshanren.pages.dev/)
