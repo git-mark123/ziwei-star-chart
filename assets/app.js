@@ -21,8 +21,7 @@
     { c: 'solar', y: 1976, m: 9, d: 9, time: '16:00', g: '男', label: '丙辰 · 八月十六 · 申时 · 男' }
   ];
   const state = { cal: 'solar', gender: '男', chart: null, flowLevel: 'chart',
-    flowYear: null, flowMonth: 1, flowDay: 1, flowHour: 2, selected: null, detail: null,
-    flightMode: 'off' };
+    flowYear: null, flowMonth: 1, flowDay: 1, flowHour: 2, selected: null, detail: null };
 
   /* 两套主题共用的绘图色板：CSS 负责页面，这里负责 Canvas 与 PNG */
   const PALETTES = {
@@ -32,7 +31,7 @@
       border: 'rgba(201,169,107,.8)', border2: 'rgba(190,210,230,.18)', rule: 'rgba(190,210,230,.12)',
       seal: '#a8402f', goldText: '#e6cd96', text: '#eaf1f5', text2: '#c6d4de',
       muted: '#8ea3b6', dim: '#8b754c', center: 'rgba(12,26,42,.97)',
-      fl: { lu: '#7fc79b', quan: '#e0916a', ke: '#8fb8e6', ji: '#dfe3e4' }
+      fl: { lu: '#6ec48c', quan: '#b79ae8', ke: '#7cb1e6', ji: '#e8705f' }
     },
     light: {
       gold: '184,148,80', goldlt: '156,122,56', line: '#b89450', bright: '#9c7a38',
@@ -40,7 +39,7 @@
       border: 'rgba(184,148,80,.7)', border2: 'rgba(184,148,80,.18)', rule: 'rgba(184,148,80,.14)',
       seal: '#b04a32', goldText: '#9c7a38', text: '#2a2a26', text2: '#55534b',
       muted: '#8a8578', dim: '#9c7a38', center: 'rgba(250,249,246,1)',
-      fl: { lu: '#2f7d4f', quan: '#b4502c', ke: '#2f6493', ji: '#3a3a34' }
+      fl: { lu: '#2f8a55', quan: '#7a4fa8', ke: '#2b6a9e', ji: '#b3372a' }
     }
   };
   const palette = () => PALETTES[document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'classic'];
@@ -384,8 +383,6 @@
   }
 
   /* ============================================================ 连线层：三方四正 + 宫干飞化 */
-  const FLIGHT_MODE_KEY = 'ziwei-flight';
-  const FLIGHT_MODES = ['off', 'all', '禄', '权', '科', '忌'];
   const r1 = v => Math.round(v * 10) / 10;
   /** 宫位中心坐标（相对连线层） */
   function palaceCenters() {
@@ -417,24 +414,16 @@
     const bx = g.ex - c * size, by = g.ey - s * size;
     return [g.ex, g.ey, bx - s * w, by + c * w, bx + s * w, by - c * w].map(r1).join(',');
   }
-  /** 当前该画哪些飞化：图层设定 + 选中宫的出飞与入飞 */
+  /** 飞宫四化：只画选中这一宫宫干飞出的四条，落回本宫的离心自化不画线（宫干旁已有标记） */
   function flightLines() {
-    const mode = state.flightMode, sel = state.selected, out = [];
-    const narrow = window.innerWidth < 720;
-    if (!state.chart) return out;
-    Ziwei.flightMap(state.chart).forEach(f => f.items.forEach(it => {
-      if (it.self || it.target == null) return;
-      const isSrc = sel === f.index, isDst = sel === it.target;
-      const inMode = mode !== 'off' && (mode === 'all' || mode === it.label);
-      if (!inMode && !isSrc && !isDst) return;
-      /* 窄屏宫格小，全网线再淡一点，免得盖住星名 */
-      const dim = narrow && !isSrc && !isDst ? 0.78 : 1;
-      out.push({
-        label: it.label, src: f.index, target: it.target, isSrc: isSrc, isDst: isDst,
-        width: (isSrc ? 1.9 : (isDst ? 1.4 : (mode === 'all' ? 0.7 : 1.15))) * (dim === 1 ? 1 : 0.9),
-        opacity: Math.min(1, (isSrc ? 0.95 : (isDst ? 0.62 : (mode === 'all' ? 0.15 : 0.7))) * dim)
-      });
-    }));
+    const out = [];
+    if (!state.chart || state.selected == null) return out;
+    const f = Ziwei.flightMap(state.chart)[state.selected];
+    if (!f) return out;
+    f.items.forEach(it => {
+      if (it.self || it.target == null || it.target === f.index) return;
+      out.push({ label: it.label, src: f.index, target: it.target, isSrc: true, isDst: false, width: 1.6, opacity: 0.9 });
+    });
     return out;
   }
   /** 二次贝塞尔曲线上 t 处坐标（用于摆放四化标签） */
@@ -447,7 +436,7 @@
     if (!svg) return;
     if (!state.chart) { svg.innerHTML = ''; return; }
     const { centers, W, H } = palaceCenters();
-    const P = palette(), sel = state.selected, showAll = state.flightMode !== 'off';
+    const P = palette(), sel = state.selected;
     const CH = { '禄': P.fl.lu, '权': P.fl.quan, '科': P.fl.ke, '忌': P.fl.ji };
     /* 中宫挖空：飞化线只走宫位之间，不压中心文字（连宫格外的边距一起让开） */
     const ce = $('.center-palace');
@@ -464,7 +453,7 @@
     if (sel != null && centers[sel]) {
       const pts = Ziwei.surrounding(state.chart, sel)
         .map(b => centers[b] ? { x: centers[b].x, y: centers[b].y, b: b } : null).filter(Boolean);
-      const op = showAll ? 0.3 : 0.62;
+      const op = 0.38;
       for (let i = 1; i < pts.length; i++) {
         lines += '<line x1="' + r1(pts[0].x) + '" y1="' + r1(pts[0].y) + '" x2="' + r1(pts[i].x) + '" y2="' + r1(pts[i].y) +
           '" stroke="' + P.bright + '" stroke-opacity="' + op + '" stroke-width="1" stroke-dasharray="5 5"/>';
@@ -522,6 +511,12 @@
 
   /* ============================================================ 详情面板 */
   function selectPalace(idx) {
+    /* 再点同一宫＝收起飞化与详情，回到干净盘面 */
+    if (state.selected === idx && state.detail && state.detail.type === 'palace') {
+      state.selected = null; state.detail = null;
+      $$('.palace').forEach(el => el.classList.remove('is-selected'));
+      drawLines(); renderDetail(); return;
+    }
     state.selected = idx; state.detail = { type: 'palace', idx: idx };
     $$('.palace').forEach(el => el.classList.toggle('is-selected', +el.dataset.index === idx));
     drawLines(); renderDetail();
@@ -663,22 +658,6 @@
     $('#flow-day').addEventListener('change', () => { state.flowDay = Math.max(1, Math.min(30, +$('#flow-day').value || 1)); render(); });
     $('#flow-hour').addEventListener('change', () => { state.flowHour = +$('#flow-hour').value || 0; render(); });
     syncFlowUI();
-  }
-
-  /* 飞化图层：关 / 全 / 只看一种化；选择记在本机 */
-  function initFlight() {
-    const box = $('#flight-mode');
-    if (!box) return;
-    const btns = $$('button', box);
-    function apply(mode, persist) {
-      state.flightMode = FLIGHT_MODES.indexOf(mode) >= 0 ? mode : 'off';
-      btns.forEach(b => b.classList.toggle('on', b.dataset.mode === state.flightMode));
-      if (persist) { try { localStorage.setItem(FLIGHT_MODE_KEY, state.flightMode); } catch (e) {} }
-      drawLines();
-    }
-    btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.mode, true)));
-    let saved = null; try { saved = localStorage.getItem(FLIGHT_MODE_KEY); } catch (e) {}
-    apply(saved || 'off', false);
   }
 
   /* ============================================================ 导出 */
@@ -833,26 +812,37 @@
     /* 飞化线：与盘面同步，裁掉中宫区域免得压住中心文字 */
     const lines = flightLines();
     if (lines.length) {
+      const CHpng = { '禄': P.fl.lu, '权': P.fl.quan, '科': P.fl.ke, '忌': P.fl.ji };
+      /* 先铺一层极淡余线：跨中宫的线不会看起来断掉，又不压住中心文字 */
+      x.save();
+      x.globalAlpha = 0.09; x.lineWidth = 1.2;
+      lines.forEach(it => {
+        const a = pngCenters[it.src], b = pngCenters[it.target];
+        if (!a || !b) return;
+        const g = flightGeom(a, b);
+        x.strokeStyle = CHpng[it.label];
+        x.beginPath(); x.moveTo(g.sx, g.sy); x.quadraticCurveTo(g.mx, g.my, g.ex, g.ey); x.stroke();
+      });
+      x.restore();
       x.save();
       x.beginPath(); x.rect(0, 0, SZ, SZ); x.rect(cx0, cy0, cw, ch); x.clip('evenodd');
-      const CHpng = { '禄': P.fl.lu, '权': P.fl.quan, '科': P.fl.ke, '忌': P.fl.ji };
       lines.forEach(it => {
         const a = pngCenters[it.src], b = pngCenters[it.target];
         if (!a || !b) return;
         const g = flightGeom(a, b), col = CHpng[it.label];
-        x.globalAlpha = it.opacity;
-        x.strokeStyle = col; x.lineWidth = it.width;
+        x.globalAlpha = Math.min(0.8, it.opacity);
+        x.strokeStyle = col; x.lineWidth = Math.max(1, it.width * 0.68);
         x.setLineDash(it.label === '忌' ? [3, 8] : it.label === '科' ? [14, 8] : []);
         x.beginPath(); x.moveTo(g.sx, g.sy); x.quadraticCurveTo(g.mx, g.my, g.ex, g.ey); x.stroke();
         x.setLineDash([]);
-        const c = Math.cos(g.angle), s2 = Math.sin(g.angle), sz = Math.max(9, it.width * 9), hw = sz * 0.46;
+        const c = Math.cos(g.angle), s2 = Math.sin(g.angle), sz = Math.max(8, it.width * 7), hw = sz * 0.46;
         const bx = g.ex - c * sz, by = g.ey - s2 * sz;
         x.beginPath(); x.moveTo(g.ex, g.ey); x.lineTo(bx - s2 * hw, by + c * hw); x.lineTo(bx + s2 * hw, by - c * hw);
         x.closePath(); x.fillStyle = col; x.fill();
         if (it.isSrc || it.isDst) {
-          x.globalAlpha = 1; x.fillStyle = P.bg; x.beginPath(); x.arc(g.mid.x, g.mid.y, 15, 0, Math.PI * 2); x.fill();
-          x.strokeStyle = col; x.lineWidth = 1.6; x.stroke();
-          x.textAlign = 'center'; x.fillStyle = col; x.font = '16px ' + serif;
+          x.globalAlpha = 1; x.fillStyle = P.bg; x.beginPath(); x.arc(g.mid.x, g.mid.y, 13, 0, Math.PI * 2); x.fill();
+          x.strokeStyle = col; x.lineWidth = 1.4; x.stroke();
+          x.textAlign = 'center'; x.fillStyle = col; x.font = '14px ' + serif;
           x.fillText(it.label, g.mid.x, g.mid.y + 1);
         }
         x.globalAlpha = 1; x.textAlign = 'left';
@@ -952,7 +942,7 @@
   function boot() {
     /* JS 正常加载：取消渐显兜底；脚本加载失败时内容仍默认可见 */
     if (window.__revealFallback) clearTimeout(window.__revealFallback);
-    initTheme(); initForm(); initFlow(); initFlight(); initTools(); initI18n(); initCommon();
+    initTheme(); initForm(); initFlow(); initTools(); initI18n(); initCommon();
     startAstro($('#hero-astro'), { starCount: 90 });
     renderGlossaryOnce();
     if (!fromQuery()) {

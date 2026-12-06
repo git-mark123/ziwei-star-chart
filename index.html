@@ -130,17 +130,6 @@
             </div>
             <span class="flow-tag" id="flow-tag">—</span>
           </div>
-          <div class="flight-ctrl">
-            <span class="flight-label" data-zh="飞化" data-en="Fly">飞化</span>
-            <div class="seg flight-seg" id="flight-mode" role="group" aria-label="飞化图层">
-              <button type="button" class="on" data-mode="off" data-zh="关" data-en="Off">关</button>
-              <button type="button" data-mode="all" data-zh="全" data-en="All">全</button>
-              <button type="button" data-mode="禄" data-zh="禄" data-en="Lu">禄</button>
-              <button type="button" data-mode="权" data-zh="权" data-en="Quan">权</button>
-              <button type="button" data-mode="科" data-zh="科" data-en="Ke">科</button>
-              <button type="button" data-mode="忌" data-zh="忌" data-en="Ji">忌</button>
-            </div>
-          </div>
           <div class="tool-btns">
             <button type="button" class="mini" id="btn-json" data-zh="导出 JSON" data-en="JSON">导出 JSON</button>
             <button type="button" class="mini" id="btn-png" data-zh="存为图片" data-en="PNG">存为图片</button>
@@ -160,9 +149,9 @@
           <span><i class="lg lg-za"></i><span data-zh="杂曜" data-en="Others">杂曜</span></span>
           <span><i class="lg lg-lu"></i>化禄</span><span><i class="lg lg-quan"></i>化权</span><span><i class="lg lg-ke"></i>化科</span><span><i class="lg lg-ji"></i>化忌</span>
           <span><i class="lg lg-self"></i><span data-zh="宫干自化" data-en="Self-hua">宫干自化</span></span>
-          <span class="legend-note" data-zh="飞化线：同色即同一种化，箭头为落宫" data-en="Flight lines are coloured by transformation; the arrow marks the target palace">飞化线：同色即同一种化，箭头为落宫</span>
+          <span class="legend-note" data-zh="点宫位出宫干飞化，再点收起" data-en="Click a palace for its stem flights; click again to clear">点宫位出宫干飞化，再点收起</span>
         </div>
-        <p class="chart-tip" data-zh="点宫位看三方四正与宫干飞化，点星名看术语释义；飞化图层可只显某一种化。" data-en="Click a palace for its trine and stem flights; click a star for its entry. The flight layer can show one transformation at a time.">点宫位看三方四正与宫干飞化，点星名看术语释义；飞化图层可只显某一种化。</p>
+        <p class="chart-tip" data-zh="点宫位看宫干四化与三方四正，点星名看术语释义。" data-en="Click a palace for its stem flights and trine; click a star for its entry.">点宫位看宫干四化与三方四正，点星名看术语释义。</p>
       </div>
 
       <!-- 详情面板 -->
@@ -184,7 +173,7 @@
     <p class="sec-note" data-zh="紫微斗数把星曜排进十二个宫位，先看坐标，再谈星情。下面三件事是最基础的读法。" data-en="Zi Wei Dou Shu places stars into twelve palaces. Start with coordinates, then star temperament. Three basics below.">紫微斗数把星曜排进十二个宫位，先看坐标，再谈星情。下面三件事是最基础的读法。</p>
     <div class="grid">
       <div class="card reveal"><span class="card-idx">01</span><h3 data-zh="先定坐标：命宫与身宫" data-en="Fix the coordinates">先定坐标：命宫与身宫</h3><p data-zh="寅宫起正月顺数生月，从该宫起子时，逆数生时安命宫、顺数生时安身宫。十二宫由命宫逆行排布，整张盘由此展开。" data-en="From Yin, count months forward; from that palace, count the birth hour backward for the Soul palace and forward for the Body palace. The twelve palaces then run counterclockwise.">寅宫起正月顺数生月，从该宫起子时，逆数生时安命宫、顺数生时安身宫。十二宫由命宫逆行排布，整张盘由此展开。</p></div>
-      <div class="card reveal"><span class="card-idx">02</span><h3 data-zh="再看星群：主星与四化" data-en="Read the star groups">再看星群：主星与四化</h3><p data-zh="紫微、天府两系共十四主星，按五行局与生日定位；生年天干引出禄、权、科、忌四化。每一宫的宫干同样起一组四化：四化星落在哪一宫，就是飞入哪一宫；落回本宫即自化。盘面把自化标在宫干旁，飞化线按禄权科忌分色，箭头指落宫。星情要看所落宫位与三方四正，不单独下判词。" data-en="Fourteen major stars are placed by the five-elements class and lunar day; the year stem adds four transformations. Each palace stem also raises its own set: the transformed star lands in another palace (flying in), or back in its own palace (self-transformation). Self-hua is marked beside the palace stem, flights are coloured by Lu/Quan/Ke/Ji and the arrow marks the target. Star temperament always depends on its palace and trine.">紫微、天府两系共十四主星，按五行局与生日定位；生年天干引出禄、权、科、忌四化。每一宫的宫干同样起一组四化：四化星落在哪一宫，就是飞入哪一宫；落回本宫即自化。盘面把自化标在宫干旁，飞化线按禄权科忌分色，箭头指落宫。星情要看所落宫位与三方四正，不单独下判词。</p></div>
+      <div class="card reveal"><span class="card-idx">02</span><h3 data-zh="再看星群：主星与四化" data-en="Read the star groups">再看星群：主星与四化</h3><p data-zh="紫微、天府两系共十四主星，按五行局与生日定位；生年天干引出禄、权、科、忌四化。每一宫的宫干同样起一组四化：四化星落在哪一宫，就是飞入哪一宫；落回本宫即自化。点某一宫，盘面才画出这一宫飞出的四化线，箭头指落宫，再点收起。星情要看所落宫位与三方四正，不单独下判词。" data-en="Fourteen major stars are placed by the five-elements class and lunar day; the year stem adds four transformations. Each palace stem also raises its own set: the transformed star lands in another palace (flying in), or back in its own palace (self-transformation). Click a palace and only that palace's four flights are drawn, arrows marking the targets; click again to clear. Star temperament always depends on its palace and trine.">紫微、天府两系共十四主星，按五行局与生日定位；生年天干引出禄、权、科、忌四化。每一宫的宫干同样起一组四化：四化星落在哪一宫，就是飞入哪一宫；落回本宫即自化。点某一宫，盘面才画出这一宫飞出的四化线，箭头指落宫，再点收起。星情要看所落宫位与三方四正，不单独下判词。</p></div>
       <div class="card reveal"><span class="card-idx">03</span><h3 data-zh="最后看推移：大限与流年" data-en="Then the cycles">最后看推移：大限与流年</h3><p data-zh="大限十年一宫，阳男阴女顺行、阴男阳女逆行，起运岁数由五行局定；小限一年一宫，流年按当年干支落宫并带一组流年四化。工具栏可切换本命、流年、流月、流日、流时五层。" data-en="Decade cycles move one palace every ten years (clockwise for yang males / yin females), starting at the five-elements class number. Annual cycles bring their own stem transformations. Switch between natal, yearly, monthly, daily and hourly layers in the toolbar.">大限十年一宫，阳男阴女顺行、阴男阳女逆行，起运岁数由五行局定；小限一年一宫，流年按当年干支落宫并带一组流年四化。工具栏可切换本命、流年、流月、流日、流时五层。</p></div>
     </div>
 

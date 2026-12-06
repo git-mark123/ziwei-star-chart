@@ -12,13 +12,13 @@
   --line:rgba(201,169,107,.22); --line2:rgba(190,210,230,.10);
   --gold:#c9a96b; --gold-lt:#e6cd96; --gold-dim:#8b754c;
   --text:#eaf1f5; --text2:#c6d4de; --muted:#8ea3b6; --seal:#a8402f;
-  /* 四化一套色：星曜徽标、宫干自化、飞化线共用，禄绿 / 权朱 / 科蓝 / 忌墨 */
-  --lu:#7fc79b; --quan:#e0916a; --ke:#8fb8e6; --ji:#dfe3e4;
+  /* 四化一套色（同文墨口径）：禄绿 / 权紫 / 科蓝 / 忌红，徽标、自化、飞化线共用 */
+  --lu:#6ec48c; --quan:#b79ae8; --ke:#7cb1e6; --ji:#e8705f;
   --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   /* 主题色板：星轨云海（经典） */
   --gold-rgb:201,169,107; --goldlt-rgb:230,205,150;
-  --lu-rgb:127,199,155; --quan-rgb:224,145,106; --ke-rgb:143,184,230; --ji-rgb:223,227,228;
+  --lu-rgb:110,196,140; --quan-rgb:183,154,232; --ke-rgb:124,177,230; --ji-rgb:232,112,95;
   --panel-a-rgb:23,44,69; --panel-b-rgb:11,25,41;
   --field-rgb:13,29,47; --chart-a-rgb:18,36,57; --night-rgb:8,18,30;
   --on-gold:#0a1420; --text-alt:#adc0cf;
@@ -42,9 +42,9 @@ html[data-theme="light"]{
   --line:rgba(184,148,80,.24); --line2:rgba(184,148,80,.11);
   --gold:#b89450; --gold-lt:#9c7a38; --gold-dim:#ceb47a;
   --text:#2a2a26; --text2:#55534b; --muted:#8a8578; --seal:#b04a32;
-  --lu:#2f7d4f; --quan:#b4502c; --ke:#2f6493; --ji:#3a3a34;
+  --lu:#2f8a55; --quan:#7a4fa8; --ke:#2b6a9e; --ji:#b3372a;
   --gold-rgb:184,148,80; --goldlt-rgb:156,122,56;
-  --lu-rgb:47,125,79; --quan-rgb:180,80,44; --ke-rgb:47,100,147; --ji-rgb:58,58,52;
+  --lu-rgb:47,138,85; --quan-rgb:122,79,168; --ke-rgb:43,106,158; --ji-rgb:179,55,42;
   --panel-a-rgb:255,255,255; --panel-b-rgb:251,250,247;
   --field-rgb:255,255,255; --chart-a-rgb:255,255,255; --chart-b-rgb:250,249,246;
   --night-rgb:250,249,246; --on-gold:#2a2118; --text-alt:#55534b;
@@ -235,17 +235,7 @@ section.block + section.block::after{content:"";position:absolute;left:50%;top:-
 .seg button:hover{background:rgba(var(--gold-rgb),.08);color:var(--gold-lt)}
 .seg button.on{background:linear-gradient(135deg,var(--seg-a),var(--seg-b));color:var(--on-gold);font-weight:600}
 
-/* 飞化图层开关：跟在运限控件后面，做成紧凑分段 */
-.flight-ctrl{display:flex;align-items:center;gap:7px}
-.flight-label{font-size:11px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
-.flight-seg{margin-bottom:0;border-color:var(--line2)}
-.flight-seg button{flex:none;padding:6px 9px;font-size:11px;letter-spacing:.06em;min-width:32px}
-.flight-seg button[data-mode="禄"]{color:var(--lu)}
-.flight-seg button[data-mode="权"]{color:var(--quan)}
-.flight-seg button[data-mode="科"]{color:var(--ke)}
-.flight-seg button[data-mode="忌"]{color:var(--ji)}
-.flight-seg button[data-mode="禄"].on,.flight-seg button[data-mode="权"].on,
-.flight-seg button[data-mode="科"].on,.flight-seg button[data-mode="忌"].on{color:var(--on-gold)}
+/* 表单 */
 .field-row{display:grid;grid-template-columns:1.25fr .8fr .8fr;gap:8px;margin-bottom:14px}
 .field{display:block;margin-bottom:14px}
 .field > span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.1em;margin-bottom:6px}
