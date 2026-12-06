@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>木雁山人 · 紫微斗数排盘 | 星轨云海</title>
+<title>木雁山人 · 紫微斗数排盘</title>
 <meta name="description" content="开源紫微斗数排盘工具：十四主星、十二宫、十干四化、大限流年与流月流日流时，按传统安星诀与斗君法逐颗落位。零依赖纯前端，仅供传统术数文化研究与教学使用。" />
 <meta name="author" content="木雁山人" />
 <meta name="theme-color" content="#08121e" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<script>
+/* 主题在样式加载前落定，避免首屏闪色；默认保留「星轨云海」 */
+(function(){var t='classic';try{t=localStorage.getItem('ziwei-theme')||'classic'}catch(e){}
+  if(t!=='light')t='classic';
+  document.documentElement.setAttribute('data-theme',t);
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',t==='light'?'#ffffff':'#08121e');})();
+</script>
 <link rel="stylesheet" href="assets/style.css" />
 <script>document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},6000);</script>
 </head>
@@ -16,7 +24,7 @@
 
 <header class="topbar"><div class="wrap">
   <a class="brand" href="./" aria-label="木雁山人 · 紫微斗数排盘">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="17" fill="none" stroke="#c9a96b" stroke-width="1" opacity=".85"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#c9a96b" stroke-width=".6" opacity=".5"/><circle cx="20" cy="20" r="3.2" fill="#e6cd96"/><path d="M20 3 L20 9 M20 31 L20 37 M3 20 L9 20 M31 20 L37 20" stroke="#c9a96b" stroke-width=".8"/><path d="M8 8 L12.5 12.5 M32 8 L27.5 12.5 M8 32 L12.5 27.5 M32 32 L27.5 27.5" stroke="#c9a96b" stroke-width=".5" opacity=".6"/></svg></span>
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1" opacity=".85"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5"/><circle cx="20" cy="20" r="3.2" fill="currentColor"/><path d="M20 3 L20 9 M20 31 L20 37 M3 20 L9 20 M31 20 L37 20" stroke="currentColor" stroke-width=".8"/><path d="M8 8 L12.5 12.5 M32 8 L27.5 12.5 M8 32 L12.5 27.5 M32 32 L27.5 27.5" stroke="currentColor" stroke-width=".5" opacity=".6"/></svg></span>
     <span><b>木雁山人</b><small>ZI WEI DOU SHU · 紫微斗数排盘</small></span>
   </a>
   <button class="nav-toggle" id="nav-toggle" aria-label="展开导航" aria-expanded="false" data-zh="菜单" data-en="Menu">菜单</button>
@@ -26,6 +34,10 @@
     <a href="#about" data-zh="关于" data-en="About">关于</a>
     <a href="https://github.com/git-mark123/ziwei-star-chart" id="gh-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </nav>
+  <div class="theme-pick" id="theme-pick" role="group" aria-label="界面风格">
+    <button type="button" data-theme-set="classic" class="on" data-zh="星轨云海" data-en="Starfall" title="星轨云海">星轨云海</button>
+    <button type="button" data-theme-set="light" data-zh="白底金线" data-en="Gold on white" title="白底金线">白底金线</button>
+  </div>
   <button class="lang-toggle" id="lang-toggle" type="button" aria-label="切换语言">EN</button>
 </div><div class="read-progress" id="read-progress" aria-hidden="true"></div></header>
 
@@ -35,7 +47,7 @@
   <section class="hero">
     <canvas id="hero-astro" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
-      <p class="eyebrow">ZI WEI DOU SHU / 紫微斗数 · 星轨云海</p>
+      <p class="eyebrow">ZI WEI DOU SHU / 紫微斗数 · 排盘</p>
       <h1><span data-zh="排一张盘，" data-en="Cast a chart, ">排一张盘，</span><em data-zh="看清星曜的排布" data-en="see where the stars sit">看清星曜的排布</em></h1>
       <p class="lead" data-zh="十四主星、十二宫、十干四化、大限流年与流月流日流时，加三十八颗杂曜，按传统安星诀逐颗落位。" data-en="Fourteen major stars, twelve palaces, ten-stem transformations, decade and yearly cycles, monthly/daily/hourly layers — each placed by the classical rules.">十四主星、十二宫、十干四化、大限流年与流月流日流时，加三十八颗杂曜，按传统安星诀逐颗落位。</p>
       <p class="sub" data-zh="一张盘是一套坐标，不是一句判词。这里只做排盘演算与术语释义：星在哪个宫、受哪颗四化引动、大限走到哪里，都摊开给你自己看。看与不看，取舍在人。" data-en="A chart is a coordinate system, not a verdict. This tool computes the chart and explains the terminology — nothing more. Read it or leave it; the choice stays with you.">一张盘是一套坐标，不是一句判词。这里只做排盘演算与术语释义：星在哪个宫、受哪颗四化引动、大限走到哪里，都摊开给你自己看。看与不看，取舍在人。</p>

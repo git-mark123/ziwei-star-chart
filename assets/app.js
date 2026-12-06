@@ -23,6 +23,25 @@
   const state = { cal: 'solar', gender: '男', chart: null, flowLevel: 'chart',
     flowYear: null, flowMonth: 1, flowDay: 1, flowHour: 2, selected: null, detail: null };
 
+  /* 两套主题共用的绘图色板：CSS 负责页面，这里负责 Canvas 与 PNG */
+  const PALETTES = {
+    classic: {
+      gold: '201,169,107', goldlt: '230,205,150', line: '#c9a96b', bright: '#e6cd96',
+      bg: '#0a1726', panel: 'rgba(30,55,82,.95)', panel2: 'rgba(17,34,55,.9)',
+      border: 'rgba(201,169,107,.8)', border2: 'rgba(190,210,230,.18)', rule: 'rgba(190,210,230,.12)',
+      seal: '#a8402f', goldText: '#e6cd96', text: '#eaf1f5', text2: '#c6d4de',
+      muted: '#8ea3b6', dim: '#8b754c', center: 'rgba(12,26,42,.97)'
+    },
+    light: {
+      gold: '184,148,80', goldlt: '156,122,56', line: '#b89450', bright: '#9c7a38',
+      bg: '#ffffff', panel: 'rgba(255,255,255,.96)', panel2: 'rgba(250,249,246,.95)',
+      border: 'rgba(184,148,80,.7)', border2: 'rgba(184,148,80,.18)', rule: 'rgba(184,148,80,.14)',
+      seal: '#b04a32', goldText: '#9c7a38', text: '#2a2a26', text2: '#55534b',
+      muted: '#8a8578', dim: '#9c7a38', center: 'rgba(250,249,246,1)'
+    }
+  };
+  const palette = () => PALETTES[document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'classic'];
+
   /* ============================================================ 星轨动画 */
   /* 沿用官网 assets/app.js 的金线旋转星球，封装为可多实例 */
   function startAstro(canvas, opts) {
@@ -30,7 +49,6 @@
     opts = opts || {};
     const ctx = canvas.getContext('2d');
     let W = 400, H = 400, cx = 200, cy = 200, R = 200, dpr = 1;
-    const COL = { line: '#c9a96b', bright: '#e6cd96' };
     function resize() {
       const r = canvas.getBoundingClientRect();
       W = r.width || 400; H = r.height || 400;
@@ -56,26 +74,27 @@
       { rf: 0.62, ang: 3.6, spd: 0.15, size: 2.6, glow: 9 },
       { rf: 0.78, ang: 5.2, spd: -0.10, size: 3.6, glow: 12 }
     ];
-    function spark(x, y, s, op) {
-      ctx.globalAlpha = op; ctx.strokeStyle = COL.bright; ctx.lineWidth = 0.8;
+    function spark(x, y, s, op, bright) {
+      ctx.globalAlpha = op; ctx.strokeStyle = bright; ctx.lineWidth = 0.8;
       ctx.beginPath(); ctx.moveTo(x - s, y); ctx.lineTo(x + s, y);
       ctx.moveTo(x, y - s); ctx.lineTo(x, y + s); ctx.stroke(); ctx.globalAlpha = 1;
     }
     function draw(t) {
+      const P = palette();
       ctx.clearRect(0, 0, W, H);
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.05);
-      g.addColorStop(0, 'rgba(201,169,107,0.16)');
-      g.addColorStop(0.55, 'rgba(201,169,107,0.05)');
-      g.addColorStop(1, 'rgba(201,169,107,0)');
+      g.addColorStop(0, `rgba(${P.gold},0.16)`);
+      g.addColorStop(0.55, `rgba(${P.gold},0.05)`);
+      g.addColorStop(1, `rgba(${P.gold},0)`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.05, 0, Math.PI * 2); ctx.fill();
       const rings = [0.30, 0.46, 0.62, 0.78];
       ctx.lineWidth = 1;
       rings.forEach((rr, i) => {
         ctx.beginPath(); ctx.arc(cx, cy, R * rr, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(201,169,107,' + (0.32 - i * 0.05) + ')'; ctx.stroke();
+        ctx.strokeStyle = `rgba(${P.gold},` + (0.32 - i * 0.05) + ')'; ctx.stroke();
       });
       const tickRot = t * 0.05;
-      ctx.strokeStyle = 'rgba(230,205,150,0.5)';
+      ctx.strokeStyle = `rgba(${P.goldlt},0.5)`;
       for (let k = 0; k < 12; k++) {
         const a = tickRot + k * Math.PI / 6;
         const r1 = R * 0.78, r2 = (k % 3 === 0) ? R * 0.84 : R * 0.815;
@@ -83,7 +102,7 @@
         ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); ctx.stroke();
       }
       const spokeRot = -t * 0.12;
-      ctx.strokeStyle = 'rgba(201,169,107,0.16)'; ctx.lineWidth = 0.8;
+      ctx.strokeStyle = `rgba(${P.gold},0.16)`; ctx.lineWidth = 0.8;
       for (let s = 0; s < 8; s++) {
         const sa = spokeRot + s * Math.PI / 4;
         ctx.beginPath(); ctx.moveTo(cx, cy);
@@ -93,25 +112,25 @@
         const rr = R * st.r, x = cx + Math.cos(st.ang) * rr, y = cy + Math.sin(st.ang) * rr;
         let op = st.base + st.amp * Math.sin(t * st.spd + st.phase);
         op = Math.max(0, Math.min(1, op));
-        if (st.spark) spark(x, y, st.size * 2.4, op);
-        else { ctx.globalAlpha = op; ctx.fillStyle = COL.bright; ctx.beginPath(); ctx.arc(x, y, st.size, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+        if (st.spark) spark(x, y, st.size * 2.4, op, P.bright);
+        else { ctx.globalAlpha = op; ctx.fillStyle = P.bright; ctx.beginPath(); ctx.arc(x, y, st.size, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
       });
       planets.forEach(pl => {
         const a = pl.ang + t * pl.spd, x = cx + Math.cos(a) * R * pl.rf, y = cy + Math.sin(a) * R * pl.rf;
         const gg = ctx.createRadialGradient(x, y, 0, x, y, pl.glow);
-        gg.addColorStop(0, 'rgba(230,205,150,0.55)'); gg.addColorStop(1, 'rgba(230,205,150,0)');
+        gg.addColorStop(0, `rgba(${P.goldlt},0.55)`); gg.addColorStop(1, `rgba(${P.goldlt},0)`);
         ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, pl.glow, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = COL.bright; ctx.beginPath(); ctx.arc(x, y, pl.size, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(201,169,107,0.9)'; ctx.lineWidth = 0.8;
+        ctx.fillStyle = P.bright; ctx.beginPath(); ctx.arc(x, y, pl.size, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = `rgba(${P.gold},0.9)`; ctx.lineWidth = 0.8;
         ctx.beginPath(); ctx.arc(x, y, pl.size, 0, Math.PI * 2); ctx.stroke();
       });
       const coreR = R * 0.085;
       const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 4);
-      cg.addColorStop(0, 'rgba(230,205,150,0.9)'); cg.addColorStop(0.4, 'rgba(201,169,107,0.35)');
-      cg.addColorStop(1, 'rgba(201,169,107,0)');
+      cg.addColorStop(0, `rgba(${P.goldlt},0.9)`); cg.addColorStop(0.4, `rgba(${P.gold},0.35)`);
+      cg.addColorStop(1, `rgba(${P.gold},0)`);
       ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, coreR * 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = COL.bright; ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(201,169,107,0.5)'; ctx.lineWidth = 0.8;
+      ctx.fillStyle = P.bright; ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = `rgba(${P.gold},0.5)`; ctx.lineWidth = 0.8;
       ctx.beginPath(); ctx.arc(cx, cy, R * 0.14, 0, Math.PI * 2); ctx.stroke();
       for (let c = 0; c < 4; c++) {
         const ca = t * 0.18 + c * Math.PI / 2;
@@ -123,6 +142,8 @@
     resize();
     if ('ResizeObserver' in window) new ResizeObserver(() => { resize(); if (reduce) draw(0); }).observe(canvas);
     else window.addEventListener('resize', () => { resize(); if (reduce) draw(0); });
+    /* 静态星轨（减少动态效果）换主题时重绘一次 */
+    window.addEventListener('ziwei-themechange', () => { if (reduce) draw(0); });
     if (reduce) { draw(0); return; }
     let running = false, raf = 0, t0 = 0, elapsed = 0;
     function loop(now) { if (!running) return; draw((now - t0) / 1000); raf = requestAnimationFrame(loop); }
@@ -357,16 +378,17 @@
       return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2, b: b };
     }).filter(Boolean);
     if (pts.length < 4) { svg.innerHTML = ''; return; }
+    const P = palette();
     const W = sr.width, H = sr.height;
     let out = '';
     for (let i = 1; i < pts.length; i++) {
       out += '<line x1="' + pts[0].x + '" y1="' + pts[0].y + '" x2="' + pts[i].x + '" y2="' + pts[i].y +
-        '" stroke="rgba(230,205,150,.65)" stroke-width="1" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line>';
+        '" stroke="rgba(' + P.goldlt + ',.65)" stroke-width="1" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/></line>';
     }
     pts.forEach((p, i) => {
       out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (i === 0 ? 5 : 3.5) + '" fill="' +
-        (i === 0 ? '#e6cd96' : 'rgba(230,205,150,.35)') + '" stroke="#c9a96b" stroke-width="1"/>';
-      out += '<text x="' + p.x + '" y="' + (p.y - 10) + '" text-anchor="middle" fill="#e6cd96" font-size="10" font-family="serif">' + B[p.b] + '</text>';
+        (i === 0 ? P.bright : 'rgba(' + P.goldlt + ',.35)') + '" stroke="' + P.line + '" stroke-width="1"/>';
+      out += '<text x="' + p.x + '" y="' + (p.y - 10) + '" text-anchor="middle" fill="' + P.bright + '" font-size="10" font-family="serif">' + B[p.b] + '</text>';
     });
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = out;
@@ -570,9 +592,10 @@
     const SZ = 1200, cv = document.createElement('canvas');
     cv.width = SZ; cv.height = SZ;
     const x = cv.getContext('2d');
-    x.fillStyle = '#0a1726'; x.fillRect(0, 0, SZ, SZ);
+    const P = palette();
+    x.fillStyle = P.bg; x.fillRect(0, 0, SZ, SZ);
     const g = x.createRadialGradient(SZ / 2, SZ / 2, 0, SZ / 2, SZ / 2, SZ * 0.7);
-    g.addColorStop(0, 'rgba(201,169,107,.10)'); g.addColorStop(1, 'rgba(201,169,107,0)');
+    g.addColorStop(0, `rgba(${P.gold},.10)`); g.addColorStop(1, `rgba(${P.gold},0)`);
     x.fillStyle = g; x.fillRect(0, 0, SZ, SZ);
     const pad = 16, gap = 6, cell = (SZ - pad * 2 - gap * 3) / 4;
     const pos = { '巳': [0, 0], '午': [1, 0], '未': [2, 0], '申': [3, 0], '辰': [0, 1], '酉': [3, 1],
@@ -581,43 +604,43 @@
     chart.palaces.forEach(p => {
       const q = pos[p.branch]; if (!q) return;
       const px = pad + q[0] * (cell + gap), py = pad + q[1] * (cell + gap);
-      x.fillStyle = p.isSoulPalace ? 'rgba(30,55,82,.95)' : 'rgba(17,34,55,.9)';
+      x.fillStyle = p.isSoulPalace ? P.panel : P.panel2;
       x.fillRect(px, py, cell, cell);
-      x.strokeStyle = p.isSoulPalace ? 'rgba(201,169,107,.8)' : 'rgba(190,210,230,.18)';
+      x.strokeStyle = p.isSoulPalace ? P.border : P.border2;
       x.lineWidth = p.isSoulPalace ? 2 : 1; x.strokeRect(px + .5, py + .5, cell - 1, cell - 1);
-      if (p.isBodyPalace) { x.fillStyle = '#a8402f'; x.fillRect(px, py, 3, cell); }
+      if (p.isBodyPalace) { x.fillStyle = P.seal; x.fillRect(px, py, 3, cell); }
       x.textBaseline = 'top';
-      x.fillStyle = '#e6cd96'; x.font = '17px ' + serif; x.fillText(p.name, px + 9, py + 8);
-      x.fillStyle = '#8ea3b6'; x.font = '12px ' + serif;
+      x.fillStyle = P.goldText; x.font = '17px ' + serif; x.fillText(p.name, px + 9, py + 8);
+      x.fillStyle = P.muted; x.font = '12px ' + serif;
       x.fillText(p.stem + p.branch, px + cell - 54, py + 10);
       let yy = py + 34;
-      x.font = '19px ' + serif; x.fillStyle = '#eaf1f5';
+      x.font = '19px ' + serif; x.fillStyle = P.text;
       p.majorStars.forEach(s => { x.fillText(s.name + (s.mutagen ? '〔' + s.mutagen + '〕' : ''), px + 9, yy); yy += 25; });
-      x.font = '13px ' + serif; x.fillStyle = '#c6d4de';
+      x.font = '13px ' + serif; x.fillStyle = P.text2;
       const minorLine = p.minorStars.map(s => s.name).join(' ');
       if (minorLine) { x.fillText(minorLine, px + 9, yy + 2); yy += 20; }
-      x.font = '11px ' + serif; x.fillStyle = '#8ea3b6';
+      x.font = '11px ' + serif; x.fillStyle = P.muted;
       const adj = p.adjectiveStars.map(s => s.name);
       for (let i = 0; i < adj.length; i += 7) { x.fillText(adj.slice(i, i + 7).join(' '), px + 9, yy + 2); yy += 16; }
-      x.strokeStyle = 'rgba(190,210,230,.12)'; x.beginPath();
+      x.strokeStyle = P.rule; x.beginPath();
       x.moveTo(px + 8, py + cell - 26); x.lineTo(px + cell - 8, py + cell - 26); x.stroke();
-      x.fillStyle = '#8b754c'; x.font = '11px ' + serif;
+      x.fillStyle = P.dim; x.font = '11px ' + serif;
       x.fillText(p.decadal ? p.decadal.range[0] + '–' + p.decadal.range[1] : '', px + 9, py + cell - 22);
       x.fillText(p.changsheng12 || '', px + cell - 46, py + cell - 22);
     });
     /* 中宫 */
     const cx0 = pad + (cell + gap), cy0 = pad + (cell + gap), cw = cell * 2 + gap, ch = cell * 2 + gap;
-    x.fillStyle = 'rgba(12,26,42,.97)'; x.fillRect(cx0, cy0, cw, ch);
-    x.strokeStyle = 'rgba(201,169,107,.5)'; x.lineWidth = 1; x.strokeRect(cx0 + .5, cy0 + .5, cw - 1, ch - 1);
-    x.strokeStyle = 'rgba(201,169,107,.22)'; x.beginPath(); x.arc(cx0 + cw / 2, cy0 + ch / 2 - 12, cw * .33, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = P.center; x.fillRect(cx0, cy0, cw, ch);
+    x.strokeStyle = `rgba(${P.gold},.5)`; x.lineWidth = 1; x.strokeRect(cx0 + .5, cy0 + .5, cw - 1, ch - 1);
+    x.strokeStyle = `rgba(${P.gold},.22)`; x.beginPath(); x.arc(cx0 + cw / 2, cy0 + ch / 2 - 12, cw * .33, 0, Math.PI * 2); x.stroke();
     x.textAlign = 'center'; x.textBaseline = 'middle';
     const m = chart.meta;
-    x.fillStyle = '#e6cd96'; x.font = '22px ' + serif; x.fillText('紫微斗数 · 命盘', cx0 + cw / 2, cy0 + 56);
-    x.fillStyle = '#eaf1f5'; x.font = '28px ' + serif; x.fillText(m.fiveElementsClass, cx0 + cw / 2, cy0 + 100);
-    x.fillStyle = '#c6d4de'; x.font = '17px ' + serif;
+    x.fillStyle = P.goldText; x.font = '22px ' + serif; x.fillText('紫微斗数 · 命盘', cx0 + cw / 2, cy0 + 56);
+    x.fillStyle = P.text; x.font = '28px ' + serif; x.fillText(m.fiveElementsClass, cx0 + cw / 2, cy0 + 100);
+    x.fillStyle = P.text2; x.font = '17px ' + serif;
     x.fillText(m.fourPillars.year + '　' + m.fourPillars.month, cx0 + cw / 2, cy0 + 146);
     x.fillText(m.fourPillars.day + '　' + m.fourPillars.hour, cx0 + cw / 2, cy0 + 176);
-    x.fillStyle = '#8ea3b6'; x.font = '13px ' + serif;
+    x.fillStyle = P.muted; x.font = '13px ' + serif;
     x.fillText('命宫在' + m.soulPalace + '　身宫在' + m.bodyPalace, cx0 + cw / 2, cy0 + 220);
     x.fillText('命主' + m.soul + '　身主' + m.body + '　' + (m.naYin || ''), cx0 + cw / 2, cy0 + 246);
     const actPNG = activeLayer(flow);
@@ -627,7 +650,7 @@
       if (actPNG && actPNG.layer) pngFlow += '\n' + actPNG.layer.label + ' ' + actPNG.layer.ganZhi + ' · 命宫 ' + actPNG.layer.palaceName;
     }
     pngFlow.split('\n').forEach((line, i) => x.fillText(line, cx0 + cw / 2, cy0 + 272 + i * 18));
-    x.fillStyle = '#a8402f'; x.font = '14px ' + serif; x.fillText('木雁山人', cx0 + cw / 2, cy0 + ch - 34);
+    x.fillStyle = P.seal; x.font = '14px ' + serif; x.fillText('木雁山人', cx0 + cw / 2, cy0 + ch - 34);
     x.textAlign = 'left';
     return cv.toDataURL('image/png');
   }
@@ -638,6 +661,22 @@
     if (glossaryDone) return; glossaryDone = true;
     $('#glossary').innerHTML = StarsInfo.glossary().map(g =>
       '<dl><dt>' + esc(g.term) + '</dt><dd>' + esc(g.text) + '</dd></dl>').join('');
+  }
+  /* 主题选择：两种风格并存，选择记在本机，不随分享链接外传 */
+  function initTheme() {
+    const defs = $$('#theme-pick button');
+    function apply(theme, persist) {
+      const t = theme === 'light' ? 'light' : 'classic';
+      document.documentElement.setAttribute('data-theme', t);
+      defs.forEach(b => b.classList.toggle('on', b.getAttribute('data-theme-set') === t));
+      const meta = $('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', t === 'light' ? '#ffffff' : '#08121e');
+      if (persist) { try { localStorage.setItem('ziwei-theme', t); } catch (e) {} }
+      window.dispatchEvent(new CustomEvent('ziwei-themechange', { detail: { theme: t } }));
+    }
+    defs.forEach(b => b.addEventListener('click', () => apply(b.getAttribute('data-theme-set'), true)));
+    window.addEventListener('ziwei-themechange', () => drawTrine());
+    apply(document.documentElement.getAttribute('data-theme'), false);
   }
   function initI18n() {
     const btn = $('#lang-toggle');
@@ -705,7 +744,7 @@
   function boot() {
     /* JS 正常加载：取消渐显兜底；脚本加载失败时内容仍默认可见 */
     if (window.__revealFallback) clearTimeout(window.__revealFallback);
-    initForm(); initFlow(); initTools(); initI18n(); initCommon();
+    initTheme(); initForm(); initFlow(); initTools(); initI18n(); initCommon();
     startAstro($('#hero-astro'), { starCount: 90 });
     renderGlossaryOnce();
     if (!fromQuery()) {
