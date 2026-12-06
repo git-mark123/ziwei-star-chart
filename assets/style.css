@@ -1,9 +1,9 @@
 /* =============================================================================
- * 木雁山人 · 紫微斗数排盘 | 双主题：星轨云海（默认）/ 白底金线
+ * 木雁山人 · 紫微斗数排盘 | 双主题：日照雷门（默认）/ 星轨云海
  * -----------------------------------------------------------------------------
- * 「星轨云海」：深墨蓝夜空 / 雾白 / 暖金星轨 / 朱砂印章。
- * 「白底金线」：沿用官网 https://muyanshanren.pages.dev/ 更新后的
- *              白底金线主题：纯白底 / 金色点缀 / 青绿题头 / 朱砂印章。
+ * 「日照雷门」：沿用官网 https://muyanshanren.pages.dev/ 更新后的
+ *              白底金线配色：纯白底 / 金色点缀 / 朱砂印章；星盘无阴影。
+ * 「星轨云海」：深墨蓝夜空 / 雾白 / 暖金星轨 / 朱砂印章，原样保留。
  * 全部颜色经 CSS 变量切换，零外部字体、零框架、纯 CSS。
  * Copyright (c) 2026 木雁山人   SPDX-License-Identifier: MIT
  * ========================================================================== */
@@ -35,7 +35,7 @@
   --shadow-rgba:rgba(0,0,0,.42); --shadow-rgba-lg:rgba(0,0,0,.5); --shadow-rgba-sm:rgba(0,0,0,.4);
 }
 
-/* ---------------------------------------------------------- 主题：白底金线 */
+/* ---------------------------------------------------------- 主题：日照雷门 */
 html[data-theme="light"]{
   --bg:#ffffff; --bg2:#faf9f6; --panel:#ffffff; --panel2:#fbfaf7;
   --line:rgba(184,148,80,.24); --line2:rgba(184,148,80,.11);
@@ -70,6 +70,10 @@ html[data-theme="light"]{
   #hero-astro{opacity:.68}
   .center-seal{opacity:.8}
   ::selection{color:#2a2a26}
+  /* 日照雷门：星盘与星轨不要阴影、不要柔光；云海主题不受影响 */
+  .chart-frame,.palace:hover,.palace.is-soul,.palace.is-selected,.palace.is-active-flow{box-shadow:none}
+  .chart-frame::before{background:none}
+  .palace.is-flow{animation:none}
 }
 
 *{box-sizing:border-box}
@@ -127,7 +131,7 @@ nav.main a:hover::after,nav.main a.on::after{right:0}
   background:rgba(var(--gold-rgb),.10);color:var(--gold-lt);font-size:13px;cursor:pointer;
   letter-spacing:.5px;transition:.2s;align-self:center}
 .lang-toggle:hover{background:rgba(var(--gold-rgb),.22);border-color:var(--gold)}
-/* 风格选择：星轨云海 / 白底金线 */
+/* 风格选择：日照雷门（默认）/ 星轨云海 */
 .theme-pick{display:flex;align-items:center;gap:0;border:1px solid var(--line);
   border-radius:999px;overflow:hidden;align-self:center;background:rgba(var(--gold-rgb),.06)}
 .theme-pick button{padding:6px 11px;border:0;background:transparent;color:var(--muted);

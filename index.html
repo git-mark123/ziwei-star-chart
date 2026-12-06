@@ -6,11 +6,11 @@
 <title>木雁山人 · 紫微斗数排盘</title>
 <meta name="description" content="开源紫微斗数排盘工具：十四主星、十二宫、十干四化、大限流年与流月流日流时，按传统安星诀与斗君法逐颗落位。零依赖纯前端，仅供传统术数文化研究与教学使用。" />
 <meta name="author" content="木雁山人" />
-<meta name="theme-color" content="#08121e" />
+<meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <script>
-/* 主题在样式加载前落定，避免首屏闪色；默认保留「星轨云海」 */
-(function(){var t='classic';try{t=localStorage.getItem('ziwei-theme')||'classic'}catch(e){}
+/* 主题在样式加载前落定，避免首屏闪色；默认进入「日照雷门」 */
+(function(){var t='light';try{t=localStorage.getItem('ziwei-theme')||'light'}catch(e){}
   if(t!=='light')t='classic';
   document.documentElement.setAttribute('data-theme',t);
   var m=document.querySelector('meta[name="theme-color"]');
@@ -36,7 +36,7 @@
   </nav>
   <div class="theme-pick" id="theme-pick" role="group" aria-label="界面风格">
     <button type="button" data-theme-set="classic" class="on" data-zh="星轨云海" data-en="Starfall" title="星轨云海">星轨云海</button>
-    <button type="button" data-theme-set="light" data-zh="白底金线" data-en="Gold on white" title="白底金线">白底金线</button>
+    <button type="button" data-theme-set="light" data-zh="日照雷门" data-en="Sunlit Thunder Gate" title="日照雷门">日照雷门</button>
   </div>
   <button class="lang-toggle" id="lang-toggle" type="button" aria-label="切换语言">EN</button>
 </div><div class="read-progress" id="read-progress" aria-hidden="true"></div></header>

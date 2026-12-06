@@ -81,12 +81,16 @@
     }
     function draw(t) {
       const P = palette();
+      /* 日照雷门：星盘与星轨不画柔光；星轨云海维持原有绘制 */
+      const flat = document.documentElement.getAttribute('data-theme') === 'light';
       ctx.clearRect(0, 0, W, H);
-      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.05);
-      g.addColorStop(0, `rgba(${P.gold},0.16)`);
-      g.addColorStop(0.55, `rgba(${P.gold},0.05)`);
-      g.addColorStop(1, `rgba(${P.gold},0)`);
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.05, 0, Math.PI * 2); ctx.fill();
+      if (!flat) {
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.05);
+        g.addColorStop(0, `rgba(${P.gold},0.16)`);
+        g.addColorStop(0.55, `rgba(${P.gold},0.05)`);
+        g.addColorStop(1, `rgba(${P.gold},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.05, 0, Math.PI * 2); ctx.fill();
+      }
       const rings = [0.30, 0.46, 0.62, 0.78];
       ctx.lineWidth = 1;
       rings.forEach((rr, i) => {
@@ -117,18 +121,22 @@
       });
       planets.forEach(pl => {
         const a = pl.ang + t * pl.spd, x = cx + Math.cos(a) * R * pl.rf, y = cy + Math.sin(a) * R * pl.rf;
-        const gg = ctx.createRadialGradient(x, y, 0, x, y, pl.glow);
-        gg.addColorStop(0, `rgba(${P.goldlt},0.55)`); gg.addColorStop(1, `rgba(${P.goldlt},0)`);
-        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, pl.glow, 0, Math.PI * 2); ctx.fill();
+        if (!flat) {
+          const gg = ctx.createRadialGradient(x, y, 0, x, y, pl.glow);
+          gg.addColorStop(0, `rgba(${P.goldlt},0.55)`); gg.addColorStop(1, `rgba(${P.goldlt},0)`);
+          ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, pl.glow, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.fillStyle = P.bright; ctx.beginPath(); ctx.arc(x, y, pl.size, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = `rgba(${P.gold},0.9)`; ctx.lineWidth = 0.8;
         ctx.beginPath(); ctx.arc(x, y, pl.size, 0, Math.PI * 2); ctx.stroke();
       });
       const coreR = R * 0.085;
-      const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 4);
-      cg.addColorStop(0, `rgba(${P.goldlt},0.9)`); cg.addColorStop(0.4, `rgba(${P.gold},0.35)`);
-      cg.addColorStop(1, `rgba(${P.gold},0)`);
-      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, coreR * 4, 0, Math.PI * 2); ctx.fill();
+      if (!flat) {
+        const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 4);
+        cg.addColorStop(0, `rgba(${P.goldlt},0.9)`); cg.addColorStop(0.4, `rgba(${P.gold},0.35)`);
+        cg.addColorStop(1, `rgba(${P.gold},0)`);
+        ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, coreR * 4, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.fillStyle = P.bright; ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = `rgba(${P.gold},0.5)`; ctx.lineWidth = 0.8;
       ctx.beginPath(); ctx.arc(cx, cy, R * 0.14, 0, Math.PI * 2); ctx.stroke();
@@ -594,9 +602,12 @@
     const x = cv.getContext('2d');
     const P = palette();
     x.fillStyle = P.bg; x.fillRect(0, 0, SZ, SZ);
-    const g = x.createRadialGradient(SZ / 2, SZ / 2, 0, SZ / 2, SZ / 2, SZ * 0.7);
-    g.addColorStop(0, `rgba(${P.gold},.10)`); g.addColorStop(1, `rgba(${P.gold},0)`);
-    x.fillStyle = g; x.fillRect(0, 0, SZ, SZ);
+    /* 日照雷门导出的盘面同样不铺柔光 */
+    if (document.documentElement.getAttribute('data-theme') !== 'light') {
+      const g = x.createRadialGradient(SZ / 2, SZ / 2, 0, SZ / 2, SZ / 2, SZ * 0.7);
+      g.addColorStop(0, `rgba(${P.gold},.10)`); g.addColorStop(1, `rgba(${P.gold},0)`);
+      x.fillStyle = g; x.fillRect(0, 0, SZ, SZ);
+    }
     const pad = 16, gap = 6, cell = (SZ - pad * 2 - gap * 3) / 4;
     const pos = { '巳': [0, 0], '午': [1, 0], '未': [2, 0], '申': [3, 0], '辰': [0, 1], '酉': [3, 1],
       '卯': [0, 2], '戌': [3, 2], '寅': [0, 3], '丑': [1, 3], '子': [2, 3], '亥': [3, 3] };
@@ -676,7 +687,8 @@
     }
     defs.forEach(b => b.addEventListener('click', () => apply(b.getAttribute('data-theme-set'), true)));
     window.addEventListener('ziwei-themechange', () => drawTrine());
-    apply(document.documentElement.getAttribute('data-theme'), false);
+    const initial = document.documentElement.getAttribute('data-theme');
+    apply(initial === 'classic' ? 'classic' : 'light', false);
   }
   function initI18n() {
     const btn = $('#lang-toggle');

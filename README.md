@@ -1,6 +1,6 @@
 # 木雁山人 · 紫微斗数排盘
 
-> **双主题（星轨云海 / 白底金线）· 开源 · 零依赖 · 纯前端**
+> **双主题（日照雷门 / 星轨云海）· 开源 · 零依赖 · 纯前端**
 > 一件传统术数文化的**排盘与教学工具**：按口诀把星曜排进宫位，解释这些术语从哪里来。
 > 不提供吉凶断言、命运预测、性格定论，也不提供任何操作建议或效果承诺。
 
@@ -24,8 +24,8 @@
 
 界面提供两种风格，顶栏一键切换，选择记在本机：
 
-- **星轨云海**（默认）：深墨蓝夜空、暖金星轨、朱砂印章、宋体标题。
-- **白底金线**：官网 [木雁山人 · 紫微斗数与风水笔记](https://muyanshanren.pages.dev/) 更新后的白底金线视觉，纯白底、金色点缀、朱砂印章。
+- **日照雷门**（默认）：官网 [木雁山人 · 紫微斗数与风水笔记](https://muyanshanren.pages.dev/) 更新后的白底金线视觉，纯白底、金色点缀、朱砂印章；星盘与星轨不绘阴影、柔光。
+- **星轨云海**：深墨蓝夜空、暖金星轨、朱砂印章、宋体标题，原样保留。
 
 两者共用同一套排盘逻辑，星轨动画、三方四正连线与 PNG 导出都会跟随主题换色。零外部字体、零框架、纯 CSS。
 
@@ -67,7 +67,7 @@ python -m http.server 8000
 ziwei-star-chart/
 ├── index.html                 单页入口（零构建）
 ├── assets/
-│   ├── style.css              双主题色板（星轨云海 / 白底金线）+ 命盘方图样式
+│   ├── style.css              双主题色板（日照雷门 / 星轨云海）+ 命盘方图样式
 │   ├── app.js                 渲染、交互、星轨动画、导出
 │   └── favicon.svg
 ├── js/
@@ -150,7 +150,7 @@ node tests/test.js
 两套主题都来自 [木雁山人 · 紫微斗数与风水笔记](https://muyanshanren.pages.dev/)：
 
 - **星轨云海**（旧版保留）：`深墨蓝夜空 #08121e` / `暖金星轨 #c9a96b` / `雾白 #eaf1f5` / `朱砂印章 #a8402f`。
-- **白底金线**（官网更新后）：`纯白 #ffffff` / `金色 #b89450` / `墨字 #2a2a26` / `朱砂印章 #b04a32`。
+- **日照雷门**（官网更新后的白底金线）：`纯白 #ffffff` / `金色 #b89450` / `墨字 #2a2a26` / `朱砂印章 #b04a32`。
 
 宋体标题、零外部字体、零框架、纯 CSS，星轨由 Canvas 绘制；全部颜色经 CSS 变量切换。
 
@@ -166,7 +166,7 @@ node tests/test.js
 
 ## English
 
-**Zi Wei Dou Shu Chart · two selectable themes (Star-trail & Sea-of-Clouds / Gold on white)** — an open-source, zero-dependency, client-side charting tool for traditional Chinese astrology as cultural heritage.
+**Zi Wei Dou Shu Chart · two selectable themes (Sunlit Thunder Gate / Star-trail & Sea-of-Clouds)** — an open-source, zero-dependency, client-side charting tool for traditional Chinese astrology as cultural heritage.
 
 It computes star placement by the classical rules and explains the terminology. **It offers no fortune predictions, no character verdicts and no remedies.** A chart is a coordinate system, not a verdict.
 
@@ -177,4 +177,4 @@ It computes star placement by the classical rules and explains the terminology. 
 
 Open `index.html` directly, or run `python -m http.server`. No build step. Lunar data covers 1900–2100. Everything runs locally — nothing is uploaded or stored.
 
-Switch between the original deep ink-blue "Star-trail & Sea-of-Clouds" theme and the site's new white-and-gold theme from the top bar; the choice is saved locally. Both follow the [木雁山人 site](https://muyanshanren.pages.dev/) (vermilion seal, Song serif, animated star trails). MIT licensed, credited to **木雁山人**. See [docs/ALGORITHM.md](docs/ALGORITHM.md) for the full placement rules.
+"Sunlit Thunder Gate" is the default, using the site's new white-and-gold palette with a shadow-free chart; the original deep ink-blue "Star-trail & Sea-of-Clouds" theme stays available from the top bar. The choice is saved locally. Both follow the [木雁山人 site](https://muyanshanren.pages.dev/) (vermilion seal, Song serif, animated star trails). MIT licensed, credited to **木雁山人**. See [docs/ALGORITHM.md](docs/ALGORITHM.md) for the full placement rules.
