@@ -67,7 +67,13 @@ html[data-theme="light"]{
   .btn,.nav-toggle,.seg,.panel,.chart-frame{border-radius:8px}
   .palace,.center-palace,.field input,.field select,.mini{border-radius:3px}
   .card::before,.panel::before,.palace::before{opacity:.45}
-  #hero-astro{opacity:.68}
+  /* 星轨只作装饰：压到文字下方的部分渐隐，保证字能读清 */
+  #hero-astro{opacity:.58;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 12%,rgba(0,0,0,.5) 46%,#000 78%);
+    mask-image:linear-gradient(90deg,transparent 0%,transparent 12%,rgba(0,0,0,.5) 46%,#000 78%)}
+  #center-astro{opacity:.5;
+    -webkit-mask-image:radial-gradient(ellipse 66% 62% at 50% 44%,transparent 0%,transparent 46%,rgba(0,0,0,.7) 78%,#000 100%);
+    mask-image:radial-gradient(ellipse 66% 62% at 50% 44%,transparent 0%,transparent 46%,rgba(0,0,0,.7) 78%,#000 100%)}
   .center-seal{opacity:.8}
   ::selection{color:#2a2a26}
   /* 日照雷门：星盘与星轨不要阴影、不要柔光；云海主题不受影响 */
