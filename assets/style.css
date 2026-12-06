@@ -417,6 +417,19 @@ section.block + section.block::after{content:"";position:absolute;left:50%;top:-
 .detail-back{margin-top:8px;padding:7px 12px;border:1px solid var(--line);border-radius:2px;
   background:transparent;color:var(--text2);font-size:11.5px;cursor:pointer}
 .detail-back:hover{border-color:var(--gold);color:var(--gold-lt)}
+/* ---------------------------------------------------------- 宫干飞化 */
+.sihua-list{border-top:1px solid var(--line2)}
+.sihua-row{display:flex;align-items:center;gap:8px;width:100%;padding:7px 0;
+  border:0;border-bottom:1px solid var(--line2);background:none;color:inherit;font:inherit;
+  text-align:left;cursor:pointer}
+.sihua-row .mutagen{vertical-align:middle;margin-left:0;flex:none}
+.sihua-star{font-family:var(--serif);font-size:12.5px;color:var(--text);min-width:3em}
+.sihua-arrow{color:var(--gold-dim);font-size:11px;flex:none;margin-left:auto}
+.sihua-target{font-size:12px;color:var(--text2);text-align:right}
+.sihua-row:hover .sihua-target{color:var(--gold-lt)}
+.sihua-target em{font-style:normal;font-size:10px;color:var(--seal);
+  border:1px solid var(--seal);border-radius:2px;padding:0 3px;margin-left:5px}
+.detail-sec .sihua-note{font-size:11px;color:var(--muted);line-height:1.8;margin:8px 0 0}
 .trine-note{font-size:11.5px;color:var(--muted);line-height:1.9;margin:10px 0 0;padding-left:12px;border-left:2px solid var(--line)}
 
 /* ---------------------------------------------------------- 术语卡 */

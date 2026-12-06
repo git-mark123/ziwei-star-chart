@@ -481,6 +481,30 @@
     });
     return found;
   }
+  /**
+   * 宫干飞化：以本宫天干起禄权科忌，四化星落在哪一宫即「飞入」哪一宫。
+   * 落回本宫记「自化」。只呈现落宫坐标，不作吉凶判断。
+   * @param {Object} chart compute() 返回值
+   * @param {Number} branch 宫位地支序（0=子）
+   */
+  function palaceSihua(chart, branch) {
+    var p = chart.palaces[branch];
+    if (!p) return { stem: '', palaceName: '', items: [] };
+    var list = SIHUA[p.stem] || [];
+    return {
+      stem: p.stem, palaceName: p.name,
+      items: list.map(function (name, i) {
+        var t = starPalace(chart, name);
+        return {
+          star: name, label: SIHUA_LABEL[i],
+          branch: t ? t.branch : null, palaceName: t ? t.name : null,
+          palaceIndex: t ? t.index : null,
+          self: !!t && t.index === p.index
+        };
+      })
+    };
+  }
+
   /** 三方四正：本宫 + 对宫 + 财帛位（三合）+ 官禄位（三合） */
   function surrounding(chart, branch) {
     return [branch, mod(branch + 6, 12), mod(branch + 4, 12), mod(branch + 8, 12)];
@@ -490,7 +514,7 @@
     PALACE_NAMES: PALACE_NAMES, MAJOR_STARS: MAJOR_STARS, MINOR: MINOR,
     SIHUA: SIHUA, SIHUA_LABEL: SIHUA_LABEL,
     CHANGSHENG12: CHANGSHENG12, BOSHI12: BOSHI12, JIANGQIAN12: JIANGQIAN12, SUIQIAN12: SUIQIAN12,
-    compute: compute, flow: flow, flowDetail: flowDetail, starPalace: starPalace, surrounding: surrounding,
+    compute: compute, flow: flow, flowDetail: flowDetail, starPalace: starPalace, palaceSihua: palaceSihua, surrounding: surrounding,
     applySihua: applySihua, triad: triad, mod: mod
   };
 });

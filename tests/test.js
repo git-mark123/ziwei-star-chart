@@ -63,6 +63,19 @@ for (const f of fixtures) {
     const tag = '  [' + want.stem + want.branch + ' ' + want.name + '] ';
     eq(tag + '宫干', p.stem, want.stem);
     eq(tag + '宫名', p.name, want.name);
+
+    /* 宫干飞化：四化星按宫干起，落宫与自化标记都要对 */
+    const fh = Ziwei.palaceSihua(c, p.index);
+    eq(tag + '宫干飞化项数', fh.items.length, 4);
+    eq(tag + '宫干飞化序', fh.items.map(x => x.label).join(''), '禄权科忌');
+    eq(tag + '宫干飞化星', fh.items.map(x => x.star), Ziwei.SIHUA[p.stem]);
+    fh.items.forEach(it => {
+      const target = it.branch == null ? null : c.palaces.find(x => x.branch === it.branch);
+      const has = !!target && [].concat(target.majorStars, target.minorStars).some(s => s.name === it.star);
+      eq(tag + it.star + '飞入宫存在', !!target, true);
+      eq(tag + it.star + '确在所飞宫', has, true);
+      eq(tag + it.star + '自化标记', it.self, !!target && target.index === p.index);
+    });
     eq(tag + '主星(含四化)', withMutagen(p.majorStars), withMutagen(want.major));
     eq(tag + '辅佐煞曜(含四化)', withMutagen(p.minorStars), withMutagen(want.minor));
     eq(tag + '长生十二神', p.changsheng12, want.changsheng);

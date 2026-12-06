@@ -410,6 +410,7 @@
   }
   function showStar(name, palaceIdx) {
     state.selected = palaceIdx; state.detail = { type: 'star', name: name, idx: palaceIdx };
+    $$('.palace').forEach(el => el.classList.toggle('is-selected', +el.dataset.index === palaceIdx));
     drawTrine(); renderDetail();
   }
   function renderDetail() {
@@ -440,6 +441,14 @@
     const chips = (arr, cls) => arr.length
       ? '<div class="detail-stars">' + arr.map(s => '<span class="detail-chip ' + cls + '" data-star="' + esc(s.name) + '">' + esc(s.name) + '</span>').join('') + '</div>'
       : '<p style="font-size:12px;color:var(--muted)">此宫暂无该组星曜</p>';
+    const fh = Ziwei.palaceSihua(chart, p.index);
+    const fhRows = fh.items.map(it =>
+      '<button type="button" class="sihua-row" data-jump="' + (it.palaceIndex == null ? '' : it.palaceIndex) + '">' +
+      '<span class="mutagen" data-h="' + it.label + '">' + it.label + '</span>' +
+      '<span class="sihua-star">' + esc(it.star) + '</span>' +
+      '<span class="sihua-arrow">→</span>' +
+      '<span class="sihua-target">' + (it.palaceName ? esc(it.palaceName) + ' · ' + esc(it.branch) : '盘中未见') +
+      (it.self ? '<em>自化</em>' : '') + '</span></button>').join('');
     const rows = [
       ['宫位干支', p.ganZhi], ['宫位别名', p.alias || '—'],
       ['大限', p.decadal ? p.decadal.range[0] + '–' + p.decadal.range[1] + ' 岁' : '—'],
@@ -454,6 +463,9 @@
       '<p class="detail-sub">' + (p.isSoulPalace ? '命宫 · 全盘坐标原点' : p.isBodyPalace ? '身宫所落' : '十二宫之一') +
       (flow && activeLayer(flow) && activeLayer(flow).layer.palaceBranch === p.index ? ' · 当前运限命宫' : '') + '</p></div>' +
       '<div class="detail-sec"><h4>宫位释义</h4><p>' + esc(info.text) + '</p></div>' +
+      '<div class="detail-sec"><h4>宫干飞化 · ' + esc(p.stem) + '干</h4>' +
+      '<div class="sihua-list">' + fhRows + '</div>' +
+      '<p class="sihua-note">本命宫干按十干四化起禄权科忌，四化星落于何宫即飞入何宫，落回本宫为自化。只标落宫坐标，不作吉凶判断。</p></div>' +
       '<div class="detail-sec"><h4>主星</h4>' + chips(p.majorStars, 'major') + '</div>' +
       '<div class="detail-sec"><h4>辅佐煞曜</h4>' + chips(p.minorStars, '') + '</div>' +
       '<div class="detail-sec"><h4>杂曜</h4>' + chips(p.adjectiveStars, '') + '</div>' +
@@ -462,6 +474,10 @@
       '</div></div>' +
       '<p class="trine-note">连线显示本宫与其三方四正：对宫、财帛位、官禄位，读盘时视为一组。</p>';
     $$('.detail-chip', body).forEach(el => el.addEventListener('click', () => showStar(el.dataset.star, p.index)));
+    $$('.sihua-row', body).forEach(el => el.addEventListener('click', () => {
+      const j = el.dataset.jump;
+      if (j !== '') selectPalace(+j);
+    }));
   }
 
   /* ============================================================ 运限（本命/流年/流月/流日/流时） */
